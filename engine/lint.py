@@ -1,0 +1,110 @@
+"""Static checks on a role's output (analysis markdown, claims, factor rows). Violations are
+returned as data so an agent can be sent back once with the exact list."""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from .factors import Registry, math_ok, role_factors
+from .numbers import extract_numbers
+
+BANNED = [
+    r"\bhuge market\b", r"\bmassive opportunity\b", r"\bsignificant tam\b",
+    r"\bai-powered\b", r"\bml-driven\b", r"\bdifferentiated by ai\b",
+    r"\bstudies show\b", r"\bresearch indicates\b", r"\bindustry experts agree\b",
+    r"\bpromising opportunity in an attractive market\b",
+    r"\b(substantial|considerable|meaningful) (market )?opportunity\b",
+    r"\bcould partner with\b",
+]
+SCRATCH = re.compile(r"^\s*(wait\b|hmm\b|let me (re-?do|re-?check|redo)|actually,? (let me|re-?check|that's))", re.I | re.M)
+REQUIRED_HEADINGS = ["base rate", "findings", "could not find", "would change"]
+MATH_LINE = re.compile(r"^\s*MATH:\s*(.+?)\s*=\s*([-\d.,]+\s*[kKmM%]?)\s*$", re.M)
+CITE = re.compile(r"\[(?:c:[^\]]+|E:[^\]]+|E\d+)\]")
+STRENGTHS = {"talk", "intent", "money"}
+
+
+def _sentences(text: str):
+    for line in text.splitlines():
+        if line.lstrip().startswith(("#", "|", "MATH:", "```")):
+            continue
+        for s in re.split(r"(?<=[.!?])\s+", line):
+            if s.strip():
+                yield s
+
+
+def lint_analysis(md: str) -> list[dict]:
+    v = []
+    low = md.lower()
+    for h in REQUIRED_HEADINGS:
+        if not re.search(rf"^#+\s.*{re.escape(h)}", low, re.M):
+            v.append({"kind": "missing_section", "detail": h})
+    for pat in BANNED:
+        m = re.search(pat, low)
+        if m:
+            v.append({"kind": "banned_phrase", "detail": m.group(0)})
+    for m in SCRATCH.finditer(md):
+        v.append({"kind": "scratch_reasoning", "detail": m.group(0).strip()[:60]})
+    for m in MATH_LINE.finditer(md):
+        expr, res = m.group(1), m.group(2)
+        try:
+            rv = float(re.sub(r"[kKmM%,]", "", res)) * (1e3 if res.strip().lower().endswith("k") else 1e6 if res.strip().lower().endswith("m") else 1)
+        except ValueError:
+            v.append({"kind": "math_unparsable", "detail": m.group(0).strip()})
+            continue
+        if not math_ok(expr, rv):
+            v.append({"kind": "math_mismatch", "detail": m.group(0).strip()})
+    uncited = 0
+    for s in _sentences(md):
+        if CITE.search(s):
+            continue
+        nums = [n for n in extract_numbers(s) if n.currency or n.percent or n.magnitude]
+        if nums:
+            uncited += 1
+            if uncited <= 5:
+                v.append({"kind": "number_without_receipt", "detail": s.strip()[:140]})
+    if uncited > 5:
+        v.append({"kind": "number_without_receipt", "detail": f"... and {uncited - 5} more sentences"})
+    return v
+
+
+def lint_result(role: str, result: dict, reg: Registry) -> list[dict]:
+    v: list[dict] = []
+    allowed = set(role_factors(reg, role))
+    claims = result.get("claims") or []
+    ids = [c.get("id") for c in claims]
+    if len(ids) != len(set(ids)):
+        v.append({"kind": "duplicate_claim_id", "detail": "claim ids must be unique"})
+    for c in claims:
+        cid = c.get("id", "?")
+        if not str(c.get("url", "")).startswith(("http://", "https://")):
+            v.append({"kind": "claim_bad_url", "detail": cid})
+        if not c.get("quote") or not str(c.get("value", "")).strip():
+            v.append({"kind": "claim_missing_field", "detail": f"{cid}: quote and value are required"})
+        if c.get("strength", "talk") not in STRENGTHS:
+            v.append({"kind": "claim_bad_strength", "detail": f"{cid}: {c.get('strength')}"})
+        if c.get("factor") and c["factor"] not in reg.factors:
+            v.append({"kind": "claim_unknown_factor", "detail": f"{cid}: {c['factor']}"})
+        elif c.get("factor") and c["factor"] not in allowed:
+            v.append({"kind": "claim_wrong_role", "detail": f"{cid}: {c['factor']} is not a {role} factor"})
+    for fid, e in (result.get("factors") or {}).items():
+        if fid not in reg.factors:
+            v.append({"kind": "unknown_factor", "detail": fid})
+        elif fid not in allowed:
+            v.append({"kind": "wrong_role_factor", "detail": f"{fid} is not a {role} factor"})
+        for cid in (e.get("claims") or []):
+            if cid not in ids:
+                v.append({"kind": "dangling_claim", "detail": f"{fid} cites {cid}, which is not in claims"})
+        if e.get("value") is not None and not (e.get("claims") or e.get("assumptions") or e.get("math")):
+            v.append({"kind": "factor_no_basis", "detail": f"{fid}: give claims, math or assumptions"})
+        for m in e.get("math") or []:
+            try:
+                ok = math_ok(m["expr"], float(m["result"]))
+            except Exception:
+                ok = False
+            if not ok:
+                v.append({"kind": "math_mismatch", "detail": f"{fid}: {m}"})
+    missing = [f for f in allowed if f not in (result.get("factors") or {})]
+    if missing:
+        v.append({"kind": "missing_rows", "detail": "no row for: " + ", ".join(sorted(missing))
+                  + " (give a value, or value null with a note saying what was searched)"})
+    return v

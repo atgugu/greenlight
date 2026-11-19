@@ -1,0 +1,363 @@
+# greenlight factor registry — the single source of truth for what is measured, who may assess it,
+# what evidence it needs, and how it moves the verdict.
+#
+# kind      gate       numeric go/no-go KPI, appears in the scorecard
+#           profile    further factor in the dimension profile (can raise WATCH; only code-evaluable
+#                      values can produce GO/NO-GO)
+# assessor  computed   engine derives the value (from verified claims or the money model)
+#           agent      a research agent proposes a value with receipts
+#           founder    only the founder can answer; asked once in greenlight.yaml or per idea
+#           experiment a real-world test result recorded with `gl evidence`
+# bands     first match wins; res = GO | WATCH | NOGO; tag = FATAL | BLOCKER | RISK | ADVANTAGE
+#           FATAL requires a verified/derived/computed value (an estimate is demoted to RISK)
+#
+# THRESHOLDS: L1/L2/L3 values below come from the assay CLAUDE.md scale table. Rows marked
+# `policy: true` have no empirical source; they are the owner's policy choices.
+# Benchmark-based changes are listed in README "Proposed threshold changes" and are NOT applied here.
+
+version: 1
+scales: [L1, L2, L3]
+dimensions: [demand, reach, money, build, durability, rules, founder, timing]
+
+groups:
+  wants: DO PEOPLE WANT IT?
+  reach: CAN I REACH THEM?
+  money: DOES THE MONEY WORK?
+  build: CAN I BUILD IT?
+  kills: WHAT KILLS IT?
+  investors: INVESTOR GATES (L3 only)
+
+# Gates that must be assessed for a verdict other than DEFER.
+required_gates: [buyer_voices, paying_today, qualified_buyers, weeks_to_first_customer, ltv_cac, revenue_year3, mvp_cash_eur]
+
+# Evidence strength a verified claim can carry, weakest first.
+strengths: [talk, intent, money]
+
+# Which research role may write which factor rows. A role cannot add, drop or write another role's rows.
+# Rows with no role are computed by the engine (money model, claims) or answered by the founder.
+roles:
+  demand: [buyer_voices, paying_today, why_now_triggers, pain_acuity, category_searched, education_needed, trigger_dated, hype_risk]
+  market: [qualified_buyers, buyer_tier, market_direction]
+  competition: [direct_competitors, incumbent_bundles, moat_type, incumbent_response_months, price_trend]
+  channels: [first_customers_named, weeks_to_first_customer, channel_250]
+  economics: [ltv_cac, cac_payback_months, gross_margin_pct, revenue_year3, pricing_model_fit, better_by_x, churn_monthly_pct]
+  build: [mvp_cash_eur, cash_to_breakeven_eur, mvp_weeks, support_load, platform_dependency, data_access, ops_hours_per_week]
+  rules: [legal_class, compliance_cost_eur, months_to_clearance, gdpr_exposure]
+  redteam: [redteam_open_fatals]
+
+factors:
+  # ───────────────────────── GATES ─────────────────────────
+  - id: buyer_voices
+    label: Buyer voices quoting the pain
+    group: wants
+    dimension: demand
+    kind: gate
+    assessor: computed          # count of distinct verified claims tagged to this factor
+    count_claims: true
+    unit: count
+    policy: true
+    bands: &voices
+      L1: [{when: "<3", res: WATCH, tag: BLOCKER}, {when: "<5", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L2: [{when: "<3", res: WATCH, tag: BLOCKER}, {when: "<5", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L3: [{when: "<3", res: WATCH, tag: BLOCKER}, {when: "<5", res: WATCH, tag: RISK}, {when: else, res: GO}]
+    bar: ">= 5"
+
+  - id: paying_today
+    label: Already paying for a fix (€/yr per buyer, vs planned price)
+    group: wants
+    dimension: demand
+    kind: gate
+    assessor: agent
+    unit: ratio_to_price        # workaround spend per buyer per year ÷ planned price per year
+    requires_strength: money
+    bands:
+      L1: &pay [{when: "<0.5", res: NOGO, tag: BLOCKER}, {when: "<1", res: WATCH, tag: RISK}, {when: ">=2", res: GO, tag: ADVANTAGE}, {when: else, res: GO}]
+      L2: *pay
+      L3: *pay
+    bar: ">= 1× planned price"
+
+  - id: why_now_triggers
+    label: Why-now triggers that hold (dated, verified)
+    group: wants
+    dimension: timing
+    kind: gate
+    assessor: computed
+    count_claims: true
+    unit: count
+    bands:
+      L1: &why [{when: "<1", res: WATCH, tag: BLOCKER}, {when: ">=2", res: GO, tag: ADVANTAGE}, {when: else, res: GO}]
+      L2: *why
+      L3: *why
+    bar: ">= 1"
+
+  - id: qualified_buyers
+    label: Qualified buyers reachable (count)
+    group: reach
+    dimension: reach
+    kind: gate
+    assessor: agent
+    unit: count
+    bands:
+      L1: [{when: "<30", res: NOGO, tag: BLOCKER}, {when: "<100", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L2: [{when: "<300", res: NOGO, tag: BLOCKER}, {when: "<1000", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L3: [{when: "<3000", res: NOGO, tag: BLOCKER}, {when: "<10000", res: WATCH, tag: RISK}, {when: else, res: GO}]
+    bar: ">= 100 (L1) / 1,000 (L2) / 10,000 (L3)"
+
+  - id: first_customers_named
+    label: First 10 customers named, with an access path
+    group: reach
+    dimension: reach
+    kind: gate
+    assessor: agent
+    unit: count
+    bands:
+      L1: &named [{when: "<3", res: WATCH, tag: BLOCKER}, {when: "<10", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L2: *named
+      L3: *named
+    bar: "10"
+
+  - id: weeks_to_first_customer
+    label: Weeks to first paying customer
+    group: reach
+    dimension: reach
+    kind: gate
+    assessor: agent
+    unit: weeks
+    policy: true
+    bands:
+      L1: [{when: ">26", res: NOGO, tag: BLOCKER}, {when: "<6", res: GO, tag: ADVANTAGE}, {when: "<12", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L2: [{when: ">52", res: NOGO, tag: BLOCKER}, {when: "<12", res: GO, tag: ADVANTAGE}, {when: "<26", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L3: [{when: ">26", res: WATCH, tag: RISK}, {when: "<8", res: GO, tag: ADVANTAGE}, {when: "<16", res: GO}, {when: else, res: WATCH, tag: RISK}]
+    bar: "< 12 (> 26 no-go) at L1"
+
+  - id: ltv_cac
+    label: LTV / CAC
+    group: money
+    dimension: money
+    kind: gate
+    assessor: agent
+    unit: ratio
+    policy: true
+    bands:
+      L1: &ltv [{when: "<1", res: NOGO, tag: FATAL}, {when: "<2", res: NOGO, tag: BLOCKER}, {when: ">=5", res: GO, tag: ADVANTAGE}, {when: "<3", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L2: *ltv
+      L3: *ltv
+    bar: ">= 3 good · < 2 blocker · < 1 fatal"
+
+  - id: cac_payback_months
+    label: CAC payback (months)
+    group: money
+    dimension: money
+    kind: gate
+    assessor: agent
+    unit: months
+    bands:
+      L1: [{when: ">24", res: NOGO, tag: BLOCKER}, {when: "<12", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L2: [{when: ">36", res: NOGO, tag: BLOCKER}, {when: "<18", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L3: [{when: ">24", res: NOGO, tag: BLOCKER}, {when: "<12", res: GO}, {when: else, res: WATCH, tag: RISK}]
+    bar: "< 12 (> 24 no-go) at L1"
+
+  - id: gross_margin_pct
+    label: Gross margin (%)
+    group: money
+    dimension: money
+    kind: gate
+    assessor: agent
+    unit: percent
+    bands:
+      L1: [{when: "<40", res: NOGO, tag: BLOCKER}, {when: "<50", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L2: [{when: "<50", res: NOGO, tag: BLOCKER}, {when: "<65", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L3: [{when: "<55", res: NOGO, tag: BLOCKER}, {when: "<70", res: WATCH, tag: RISK}, {when: else, res: GO}]
+    bar: ">= 50% (< 40% no-go) at L1"
+
+  - id: revenue_year3
+    label: Revenue in year 3 (€/yr)
+    group: money
+    dimension: money
+    kind: gate
+    assessor: agent
+    unit: eur_per_year
+    bands:
+      L1: [{when: "<20000", res: NOGO, tag: FATAL}, {when: "<50000", res: NOGO, tag: BLOCKER}, {when: else, res: GO}]
+      L2: [{when: "<100000", res: NOGO, tag: FATAL}, {when: "<300000", res: NOGO, tag: BLOCKER}, {when: else, res: GO}]
+      L3: [{when: "<1000000", res: NOGO, tag: FATAL}, {when: "<5000000", res: NOGO, tag: BLOCKER}, {when: else, res: GO}]
+    bar: ">= €50k (< €20k fatal) at L1"
+
+  - id: mvp_cash_eur
+    label: MVP cash cost (€, excl. founder time)
+    group: build
+    dimension: build
+    kind: gate
+    assessor: agent
+    unit: eur
+    bands:
+      L1: [{when: ">20000", res: NOGO, tag: BLOCKER}, {when: "<2000", res: GO, tag: ADVANTAGE}, {when: "<10000", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L2: [{when: ">100000", res: NOGO, tag: BLOCKER}, {when: "<10000", res: GO, tag: ADVANTAGE}, {when: "<30000", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L3: [{when: ">250000", res: WATCH, tag: RISK}, {when: else, res: GO}]
+    bar: "< €10k (> €20k no-go) at L1"
+
+  - id: cash_to_breakeven_eur
+    label: Cash needed to break even (€)
+    group: build
+    dimension: build
+    kind: gate
+    assessor: agent
+    unit: eur
+    bands:
+      L1: [{when: ">50000", res: NOGO, tag: BLOCKER}, {when: "<10000", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L2: [{when: ">250000", res: NOGO, tag: BLOCKER}, {when: "<50000", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L3: [{when: ">20000000", res: NOGO, tag: BLOCKER}, {when: "<2000000", res: GO}, {when: else, res: WATCH, tag: RISK}]
+    bar: "< €10k (> €50k wrong scale) at L1"
+
+  - id: mvp_weeks
+    label: Weeks to an MVP (founder, alone)
+    group: build
+    dimension: build
+    kind: gate
+    assessor: agent
+    unit: weeks
+    bands:
+      L1: &mvpw [{when: ">52", res: NOGO, tag: FATAL}, {when: ">26", res: NOGO, tag: BLOCKER}, {when: "<8", res: GO, tag: ADVANTAGE}, {when: "<16", res: GO}, {when: else, res: WATCH, tag: RISK}]
+      L2: *mvpw
+      L3: *mvpw
+    bar: "< 16 (> 26 no-go)"
+
+  - id: direct_competitors
+    label: Direct competitors with a shipped, priced product
+    group: kills
+    dimension: durability
+    kind: gate
+    assessor: agent
+    unit: count
+    bands:
+      L1: &comp [{when: ">10", res: NOGO, tag: BLOCKER}, {when: ">5", res: WATCH, tag: RISK}, {when: "<1", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L2: *comp
+      L3: *comp
+    bar: "1–5 (none and > 10 are both bad)"
+
+  - id: incumbent_bundles
+    label: Large incumbents whose product already includes this
+    group: kills
+    dimension: durability
+    kind: gate
+    assessor: agent
+    unit: count
+    bands:
+      L1: &inc [{when: ">=3", res: NOGO, tag: FATAL}, {when: ">=1", res: NOGO, tag: BLOCKER}, {when: else, res: GO}]
+      L2: *inc
+      L3: *inc
+    bar: "0"
+
+  - id: legal_class
+    label: Legal showstopper (EU AI Act class / licensing)
+    group: kills
+    dimension: rules
+    kind: gate
+    assessor: agent
+    unit: enum:minimal|limited|high-risk|unacceptable|not-in-scope
+    bands:
+      L1: &legal [{when: "==unacceptable", res: NOGO, tag: FATAL}, {when: "==high-risk", res: WATCH, tag: BLOCKER}, {when: else, res: GO}]
+      L2: *legal
+      L3: *legal
+    bar: "not unacceptable"
+
+  - id: redteam_open_fatals
+    label: Red-team findings left standing
+    group: kills
+    dimension: durability
+    kind: gate
+    assessor: agent
+    unit: count
+    bands:
+      L1: &rt [{when: ">=1", res: NOGO, tag: FATAL}, {when: else, res: GO}]
+      L2: *rt
+      L3: *rt
+    bar: "0"
+
+  - id: customers_vs_buyers
+    label: Customers needed ÷ reachable buyers
+    group: kills
+    dimension: money
+    kind: gate
+    assessor: computed          # computed from the money model's "what must be true"
+    unit: ratio
+    bands:
+      L1: &share [{when: ">1", res: NOGO, tag: FATAL}, {when: ">0.2", res: WATCH, tag: BLOCKER}, {when: ">0.05", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L2: *share
+      L3: *share
+    bar: "<= 5% (> 100% is impossible)"
+
+  - id: runway_vs_first_revenue
+    label: Runway months ÷ months to first revenue
+    group: build
+    dimension: founder
+    kind: gate
+    assessor: computed          # profile.runway_months ÷ (weeks_to_first_customer + mvp_weeks) × 12/52
+    unit: ratio
+    bands:
+      L1: &run [{when: "<1", res: NOGO, tag: BLOCKER}, {when: "<2", res: WATCH, tag: RISK}, {when: else, res: GO}]
+      L2: *run
+      L3: *run
+    bar: ">= 2"
+
+  # investor gates exist at L3 only; they show UNKNOWN until the capital role is built
+  - id: comparable_rounds_12mo
+    label: Comparable funding rounds, last 12 months
+    group: investors
+    dimension: durability
+    kind: gate
+    assessor: agent
+    scales: [L3]
+    unit: count
+    bands: {L3: [{when: "<5", res: WATCH, tag: RISK}, {when: else, res: GO}]}
+    bar: ">= 5"
+
+  - id: comparable_exits_24mo
+    label: Comparable exits, last 24 months
+    group: investors
+    dimension: durability
+    kind: gate
+    assessor: agent
+    scales: [L3]
+    unit: count
+    bands: {L3: [{when: "<3", res: WATCH, tag: RISK}, {when: else, res: GO}]}
+    bar: ">= 3"
+
+  # ───────────────────── PROFILE FACTORS (layer 3) ─────────────────────
+  # scale5: 1 = bad … 5 = good. ≤2 raises WATCH(RISK). Agent-judged scale5 factors never produce GO/NO-GO.
+  - {id: pain_acuity, label: "Pain: painkiller or vitamin", dimension: demand, kind: profile, assessor: agent, type: scale5, anchors: {1: "nice to have; nobody has acted", 3: "annoying; some workarounds", 5: "costly or urgent; people pay to fix"}}
+  - {id: category_searched, label: Buyers already search for this category, dimension: demand, kind: profile, assessor: agent, type: scale5, anchors: {1: "no search or community activity", 3: "some", 5: "steady, clear commercial intent"}}
+  - {id: market_direction, label: Market direction, dimension: demand, kind: profile, assessor: agent, type: enum, values: [growing, flat, declining], bands: {all: [{when: "==declining", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+  - {id: education_needed, label: Buyers must be educated first, dimension: demand, kind: profile, assessor: agent, type: scale5, anchors: {1: "category unknown to buyers", 3: "partly known", 5: "buyers already look for it"}}
+  - {id: best_evidence_strength, label: Best evidence reached, dimension: demand, kind: profile, assessor: computed, type: enum, values: [none, talk, intent, money], bands: {all: [{when: "==none", res: WATCH, tag: RISK}, {when: "==talk", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+
+  - {id: buyer_tier, label: Buyer size and budget tier, dimension: reach, kind: profile, assessor: agent, type: enum, values: [consumer, prosumer, small_business, midmarket, enterprise], bands: {all: [{when: "==enterprise", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+  - {id: sales_motion_fit, label: Sales motion suits one person, dimension: reach, kind: profile, assessor: founder, type: scale5, question: "Can you run the needed sales motion alone (self-serve, outbound, calls)?", anchors: {1: "needs a sales team", 3: "doable with effort", 5: "self-serve or content-led"}}
+  - {id: own_audience, label: "Audience or network you already reach (people in these buyers)", dimension: reach, kind: profile, assessor: founder, type: scale5, question: "How many people in this buyer group already know you or follow you?", anchors: {1: "none", 3: "dozens", 5: "hundreds+ or a named community"}}
+  - {id: channel_250, label: Named channel to the first 250 customers, dimension: reach, kind: profile, assessor: agent, type: scale5, anchors: {1: "none named", 3: "one plausible channel", 5: "two proven channels with entry paths"}}
+
+  - {id: pricing_model_fit, label: Pricing model fits the buyer, dimension: money, kind: profile, assessor: agent, type: scale5, anchors: {1: "buyers pay differently", 3: "plausible", 5: "same model competitors prove"}}
+  - {id: better_by_x, label: Better than the alternative by (×), dimension: money, kind: profile, assessor: agent, type: number, unit: multiple, bands: {all: [{when: "<2", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+  - {id: churn_monthly_pct, label: Expected monthly churn (%), dimension: money, kind: profile, assessor: agent, type: number, unit: percent, bands: {all: [{when: ">10", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+  - {id: revenue_ceiling_monthly, label: Revenue ceiling the churn allows (€/month), dimension: money, kind: profile, assessor: computed, type: number, unit: eur_per_month}
+
+  - {id: support_load, label: Support load per customer, dimension: build, kind: profile, assessor: agent, type: scale5, anchors: {1: "heavy, ongoing", 3: "moderate", 5: "set and forget"}}
+  - {id: platform_dependency, label: Dependence on one platform or API, dimension: build, kind: profile, assessor: agent, type: scale5, anchors: {1: "sole vendor can shut it down", 3: "some", 5: "none"}}
+  - {id: data_access, label: Needed data obtainable, dimension: build, kind: profile, assessor: agent, type: enum, values: [open, licensed, partner, proprietary_unobtainable], bands: {all: [{when: "==proprietary_unobtainable", res: WATCH, tag: BLOCKER}, {when: else, res: GO}]}}
+  - {id: ops_hours_per_week, label: Weekly hours to run after launch, dimension: build, kind: profile, assessor: agent, type: number, unit: hours}
+
+  - {id: moat_type, label: Moat a small player can hold, dimension: durability, kind: profile, assessor: agent, type: enum, values: [none, switching_costs, data, brand_niche, regulatory, cornered_resource], bands: {all: [{when: "==none", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+  - {id: incumbent_response_months, label: Months for an incumbent to copy it, dimension: durability, kind: profile, assessor: agent, type: number, unit: months, bands: {all: [{when: "<6", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+  - {id: price_trend, label: Incumbent price trend (archived pages), dimension: durability, kind: profile, assessor: agent, type: enum, values: [rising, flat, falling]}
+
+  - {id: compliance_cost_eur, label: Compliance cost to launch (€), dimension: rules, kind: profile, assessor: agent, type: number, unit: eur}
+  - {id: months_to_clearance, label: Months of clearance on the critical path, dimension: rules, kind: profile, assessor: agent, type: number, unit: months, bands: {all: [{when: ">12", res: WATCH, tag: BLOCKER}, {when: ">6", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+  - {id: gdpr_exposure, label: GDPR exposure, dimension: rules, kind: profile, assessor: agent, type: enum, values: [low, medium, high], bands: {all: [{when: "==high", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+
+  - {id: domain_background, label: Your background in this domain, dimension: founder, kind: profile, assessor: founder, type: scale5, question: "How much do you know this buyer's world from the inside?", anchors: {1: "none", 3: "adjacent", 5: "worked in it"}}
+  - {id: would_use_it, label: You would use it yourself, dimension: founder, kind: profile, assessor: founder, type: scale5, question: "Would you use this product yourself?", anchors: {1: "no", 3: "maybe", 5: "already wish it existed"}}
+  - {id: would_stay_years, label: You would stay with it for years, dimension: founder, kind: profile, assessor: founder, type: scale5, question: "Could you stay with this problem and these customers for five years?", anchors: {1: "no", 3: "maybe", 5: "yes"}}
+  - {id: hours_fit, label: Weekly hours needed vs hours you have, dimension: founder, kind: profile, assessor: computed, type: number, unit: ratio, bands: {all: [{when: ">1", res: WATCH, tag: BLOCKER}, {when: else, res: GO}]}}
+
+  - {id: trigger_dated, label: A dated trigger within 24 months, dimension: timing, kind: profile, assessor: agent, type: enum, values: [yes, no]}
+  - {id: hype_risk, label: Hype risk, dimension: timing, kind: profile, assessor: agent, type: scale5, anchors: {1: "attention spike, no substance", 3: "mixed", 5: "durable need"}}
