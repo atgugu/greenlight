@@ -159,3 +159,40 @@ def test_evidence_without_proof_is_not_verified(ws, capsys):
     card = json.loads((ws / "ideas/t1/scorecard.json").read_text())
     row = next(r for r in card["rows"] if r["id"] == "paying_today")
     assert row["grade"] == "founder-stated" and row["result"] == "WATCH" and row["capped"]
+
+
+def _write_entries(ws, extra=None):
+    d = ws / "ideas/t1"
+    e = {"qualified_buyers": {"value": 2000, "assumptions": ["x"]}, "new_customers_per_month": {"value": 2, "range": [0.5, 6], "assumptions": ["x"]},
+         "churn_monthly_pct": {"value": 3, "range": [1.5, 8], "assumptions": ["x"]}, "weeks_to_first_customer": {"value": 10, "range": [6, 30], "assumptions": ["x"]},
+         "mvp_weeks": {"value": 8, "range": [4, 20], "assumptions": ["x"]}, "fixed_monthly_eur": {"value": 200, "range": [100, 500], "assumptions": ["x"]},
+         "mvp_cash_eur": {"value": 2000, "range": [800, 6000], "assumptions": ["x"]}}
+    e.update(extra or {})
+    (d / "factors.json").write_text(json.dumps(e)); (d / "claims.json").write_text("[]")
+
+
+def test_model_block_in_scorecard(ws, capsys):
+    _write_entries(ws)
+    cli.main(["score", "t1"])
+    out = capsys.readouterr().out
+    assert "MUST BE TRUE" in out and "MONEY MODEL" in out and "informs only" in out
+    card = json.loads((ws / "ideas/t1/scorecard.json").read_text())
+    assert card["model"]["simulation"]["n"] == 4000 and card["model"]["experiment_input"] in (None, "adds_per_month", "churn_monthly", "launch_weeks", "fixed_monthly", "mvp_cash")
+
+
+def test_model_is_deterministic_across_runs(ws, capsys):
+    _write_entries(ws)
+    cli.main(["score", "t1"]); a = capsys.readouterr().out
+    cli.main(["score", "t1"]); b = capsys.readouterr().out
+    assert a.replace(a.split("\n")[1], "") == b.replace(b.split("\n")[1], "")
+
+
+def test_model_reports_missing_inputs(ws, capsys):
+    cli.main(["score", "t1"])
+    assert "not run — missing inputs" in capsys.readouterr().out
+
+
+def test_bad_range_flagged(ws, capsys):
+    r = result(); r["factors"]["qualified_buyers"]["range"] = [5000, 6000]
+    out = submit(ws, capsys, r)
+    assert any(v["kind"] == "bad_range" for v in out["violations"])

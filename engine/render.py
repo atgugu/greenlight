@@ -56,5 +56,19 @@ def scorecard_text(card: dict, reg: Registry, date: str = "") -> str:
     dims = card["dimensions"]
     out.append("DIMENSIONS  " + " · ".join(f"{d} {LIGHT[dims[d]]}" for d in reg.dimensions))
     out.append("TAGS        " + "  ".join(f"{k}: {v}" for k, v in card["tags"].items()))
+    m = card.get("model")
+    if m and m.get("missing"):
+        out.append("MONEY MODEL not run — missing inputs: " + ", ".join(m["missing"]))
+    elif m:
+        w, sim = m["must_be_true"], m["simulation"]
+        out.append(f"MUST BE TRUE  {w['customers_needed']:.0f} customers at €{m['price_year']:,.0f}/yr = {w['share_of_reachable_buyers'] * 100:.1f}% of "
+                   f"{m['buyers']:,.0f} reachable buyers · {w['new_customers_per_month_needed']:.1f} new customers/month for 36 months to reach €{m['target_year']:,.0f}/yr")
+        m12, fr, pc = sim["mrr_month12"], sim["first_revenue_month"], sim["peak_cash_out"]
+        out.append(f"MONEY MODEL   month-12 revenue €{m12['p10']:,.0f}–€{m12['p90']:,.0f}/month (median €{m12['p50']:,.0f}) · first revenue month "
+                   f"{fr['p10']}–{fr['p90']} · peak cash out €{pc['p50']:,.0f} (p90 €{pc['p90']:,.0f}) · P(reach target by year 3) {sim['p_reach_target_year3'] * 100:.0f}%")
+        out.append(f"              informs only: {len(m['estimated_inputs'])} of {len(m['inputs'])} inputs are estimates; "
+                   + (f"test {m['experiment_input']} first (it can flip the answer)" if m["experiment_input"] else "no single input flips the answer within its range"))
+        for n in m.get("notes", [])[:3]:
+            out.append(f"              note: {n}")
     out.append("═" * W)
     return "\n".join(out)

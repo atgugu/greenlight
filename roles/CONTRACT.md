@@ -34,7 +34,7 @@ You have only the neutral statement in your brief; ignore any enthusiasm or doub
      "agent_read": false}
   ],
   "factors": {
-    "<factor id>": {"value": 4200, "claims": ["c1"], "math": [{"expr": "4200*0.05", "result": 210}],
+    "<factor id>": {"value": 4200, "claims": ["c1"], "range": [3000, 6000], "math": [{"expr": "4200*0.05", "result": 210}],
                     "assumptions": ["only if a number has no source: say what it is"], "note": "what you searched / why"}
   }
 }
@@ -52,6 +52,8 @@ You have only the neutral statement in your brief; ignore any enthusiasm or doub
   `money` = money has already changed hands (a priced product with customers, an awarded contract, a salary for the manual work).
 - `factors.*.claims` = claims that directly support the value. If a value rests on unsourced inputs list them in
   `assumptions` (the row is then graded `estimate` and can never approve or kill an idea).
+- `range`: for numeric rows, `[low, high]` = your honest 80% interval (you would be surprised 1 time in 5 to land outside it). Make it wide:
+  people's ranges are usually too narrow. Required for the rows the money model uses (it will tell you which in your brief).
 - `math`: recomputable arithmetic only (`+ - * / **`, numbers, `k`/`M`/`%`).
 
 ## Analysis markdown (about 250–500 words, no padding)

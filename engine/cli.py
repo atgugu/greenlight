@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 from . import factors as F, lint as L, render, report as R, score as S, state as ST, verify as V
-from .derive import derive
+from .derive import derive, model_inputs
+from . import model as M
 
 ROLE_ORDER = ["demand", "market", "competition", "channels", "economics", "build", "rules"]
 SCREEN_ROLES = ["demand", "market", "rules"]
@@ -313,6 +314,20 @@ def cmd_evidence(a):
 
 # ---------- score / board / next ----------
 
+def _model_block(idea: dict, entries: dict, grades: dict) -> dict:
+    inp, buyers, price, target, missing, notes = model_inputs(idea, entries, grades)
+    if missing:
+        return {"missing": missing}
+    churn = inp["churn_monthly"].base
+    wmbt = M.what_must_be_true(target, price, buyers, churn)
+    sim = M.simulate(inp, price, buyers, target)
+    sens = M.sensitivity(inp, price, buyers, target)
+    weak = [k for k, r in inp.items() if r.grade == "estimate"]
+    return {"target_year": target, "price_year": price, "buyers": buyers, "must_be_true": wmbt, "simulation": sim, "sensitivity": sens,
+            "experiment_input": M.pick_experiment_input(sens), "estimated_inputs": weak, "notes": notes,
+            "inputs": {k: {"low": r.low, "base": r.base, "high": r.high, "grade": r.grade} for k, r in inp.items()}}
+
+
 def _evaluate(h: Path, slug: str):
     reg = F.load()
     idea = ST.load_idea(h, slug)
@@ -325,6 +340,7 @@ def _evaluate(h: Path, slug: str):
     extra = derive(idea, ST.profile(h), entries, grades)
     entries = {**entries, **extra}
     card = S.evaluate(idea, reg, entries, claims, ST.profile(h))
+    card["model"] = _model_block(idea, entries, {r["id"]: r["grade"] for r in card["rows"]})
     pre = ST.read_json(d / "prereg.json", None)
     card["prereg"] = {"hash": pre["hash"], "unchanged": pre["hash"] == ST.prereg_hash(_prereg_payload(reg, idea["scale"]))} if pre else None
     return reg, idea, card
@@ -359,7 +375,9 @@ def _evaluate_scale(h, slug, scale):
     entries = ST.read_json(d / "factors.json", {})
     first = S.evaluate(idea, reg, entries, claims)
     extra = derive(idea, ST.profile(h), entries, {r["id"]: r["grade"] for r in first["rows"]})
-    return reg, idea, S.evaluate(idea, reg, {**entries, **extra}, claims)
+    card = S.evaluate(idea, reg, {**entries, **extra}, claims)
+    card["model"] = _model_block(idea, {**entries, **extra}, {r["id"]: r["grade"] for r in card["rows"]})
+    return reg, idea, card
 
 
 def cmd_next(a):

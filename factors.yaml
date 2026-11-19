@@ -40,8 +40,8 @@ roles:
   market: [qualified_buyers, buyer_tier, market_direction]
   competition: [direct_competitors, incumbent_bundles, moat_type, incumbent_response_months, price_trend]
   channels: [first_customers_named, weeks_to_first_customer, channel_250]
-  economics: [ltv_cac, cac_payback_months, gross_margin_pct, revenue_year3, pricing_model_fit, better_by_x, churn_monthly_pct]
-  build: [mvp_cash_eur, cash_to_breakeven_eur, mvp_weeks, support_load, platform_dependency, data_access, ops_hours_per_week]
+  economics: [ltv_cac, cac_payback_months, gross_margin_pct, revenue_year3, pricing_model_fit, better_by_x, churn_monthly_pct, new_customers_per_month]
+  build: [mvp_cash_eur, cash_to_breakeven_eur, mvp_weeks, support_load, platform_dependency, data_access, ops_hours_per_week, fixed_monthly_eur]
   rules: [legal_class, compliance_cost_eur, months_to_clearance, gdpr_exposure]
   redteam: [redteam_open_fatals]
 
@@ -339,11 +339,13 @@ factors:
   - {id: pricing_model_fit, label: Pricing model fits the buyer, dimension: money, kind: profile, assessor: agent, type: scale5, anchors: {1: "buyers pay differently", 3: "plausible", 5: "same model competitors prove"}}
   - {id: better_by_x, label: Better than the alternative by (×), dimension: money, kind: profile, assessor: agent, type: number, unit: multiple, bands: {all: [{when: "<2", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
   - {id: churn_monthly_pct, label: Expected monthly churn (%), dimension: money, kind: profile, assessor: agent, type: number, unit: percent, bands: {all: [{when: ">10", res: WATCH, tag: RISK}, {when: else, res: GO}]}}
+  - {id: new_customers_per_month, label: New paying customers per month once selling, dimension: money, kind: profile, assessor: agent, type: number, unit: customers_per_month}
   - {id: revenue_ceiling_monthly, label: Revenue ceiling the churn allows (€/month), dimension: money, kind: profile, assessor: computed, type: number, unit: eur_per_month}
 
   - {id: support_load, label: Support load per customer, dimension: build, kind: profile, assessor: agent, type: scale5, anchors: {1: "heavy, ongoing", 3: "moderate", 5: "set and forget"}}
   - {id: platform_dependency, label: Dependence on one platform or API, dimension: build, kind: profile, assessor: agent, type: scale5, anchors: {1: "sole vendor can shut it down", 3: "some", 5: "none"}}
   - {id: data_access, label: Needed data obtainable, dimension: build, kind: profile, assessor: agent, type: enum, values: [open, licensed, partner, proprietary_unobtainable], bands: {all: [{when: "==proprietary_unobtainable", res: WATCH, tag: BLOCKER}, {when: else, res: GO}]}}
+  - {id: fixed_monthly_eur, label: Fixed running cost per month (€), dimension: build, kind: profile, assessor: agent, type: number, unit: eur_per_month}
   - {id: ops_hours_per_week, label: Weekly hours to run after launch, dimension: build, kind: profile, assessor: agent, type: number, unit: hours}
 
   - {id: moat_type, label: Moat a small player can hold, dimension: durability, kind: profile, assessor: agent, type: enum, values: [none, switching_costs, data, brand_niche, regulatory, cornered_resource], bands: {all: [{when: "==none", res: WATCH, tag: RISK}, {when: else, res: GO}]}}

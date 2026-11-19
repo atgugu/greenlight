@@ -98,6 +98,15 @@ def lint_result(role: str, result: dict, reg: Registry) -> list[dict]:
                 v.append({"kind": "dangling_claim", "detail": f"{fid} cites {cid}, which is not in claims"})
         if e.get("value") is not None and not (e.get("claims") or e.get("assumptions") or e.get("math")):
             v.append({"kind": "factor_no_basis", "detail": f"{fid}: give claims, math or assumptions"})
+        rg = e.get("range")
+        if rg is not None:
+            try:
+                lo, hi = float(rg[0]), float(rg[1])
+                bad = not (lo <= float(e["value"]) <= hi) or lo <= 0 or hi < lo
+            except Exception:
+                bad = True
+            if bad:
+                v.append({"kind": "bad_range", "detail": f"{fid}: range must be [low, high] with 0 < low <= value <= high"})
         for m in e.get("math") or []:
             try:
                 ok = math_ok(m["expr"], float(m["result"]))
