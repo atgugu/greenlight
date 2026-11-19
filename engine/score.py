@@ -35,6 +35,8 @@ def index_claims(claims: list[dict]) -> dict:
 def entry_grade(f: dict, entry: Optional[dict], cidx: dict) -> str:
     if not entry or entry.get("value") is None:
         return "unknown"
+    if entry.get("experiment"):
+        return "verified" if entry.get("proof") else "founder-stated"
     if f["assessor"] == "founder":
         return "founder-stated"
     if f["assessor"] == "computed" and not entry.get("claims") and not entry.get("assumptions"):
@@ -51,7 +53,7 @@ def entry_grade(f: dict, entry: Optional[dict], cidx: dict) -> str:
 
 
 def best_strength(entry: Optional[dict], cidx: dict) -> Optional[str]:
-    best = None
+    best = (entry or {}).get("strength") if (entry or {}).get("experiment") else None
     for i in (entry or {}).get("claims") or []:
         c = cidx.get(i)
         if c and claim_grade(c) in ("verified", "agent-read"):
@@ -103,7 +105,7 @@ def evaluate_factor(f: dict, scale: str, entry: Optional[dict], cidx: dict, clai
         res, tag, row["capped"] = "WATCH", "RISK", True
         row["note"] = (row["note"] + f" needs {need}-strength evidence").strip()
     # grade caps: estimates cannot approve or kill
-    if grade in ("estimate", "agent-read") and f["assessor"] != "founder":
+    if f["assessor"] != "founder" and grade in ("estimate", "agent-read", "founder-stated"):
         if res == "GO":
             res, tag, row["capped"] = "WATCH", None, True
         if tag == "FATAL":

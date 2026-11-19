@@ -137,3 +137,25 @@ def test_thin_about_is_flagged(ws, capsys):
     r = result(); r["claims"][0]["about"] = {"geo": "DE"}
     out = submit(ws, capsys, r)
     assert any(v["kind"] == "claim_about_thin" for v in out["violations"])
+
+
+def test_evidence_loop_resolves_preregistered_experiment_and_rescores(ws, capsys):
+    submit(ws, capsys, result()); cli.main(["score", "t1"]); capsys.readouterr()
+    cli.main(["experiment", "t1", "30 contacts, paid pilot offer", "--factor", "paying_today", "--pass", ">=1"]); capsys.readouterr()
+    cli.main(["evidence", "t1", "--factor", "paying_today", "--value", "2.5", "--strength", "money", "--proof", "stripe-export.csv", "--note", "2 deposits", "--log"])
+    out = capsys.readouterr().out
+    assert "e1 PASSED" in out and "pre-registered" in out
+    card = json.loads((ws / "ideas/t1/scorecard.json").read_text())
+    row = next(r for r in card["rows"] if r["id"] == "paying_today")
+    assert row["grade"] == "verified" and row["strength"] == "money" and row["result"] == "GO"
+    assert (ws / "ledger.jsonl").read_text().strip()
+
+
+def test_evidence_without_proof_is_not_verified(ws, capsys):
+    submit(ws, capsys, result())
+    cli.main(["evidence", "t1", "--factor", "paying_today", "--value", "2.5", "--strength", "money"])
+    out = capsys.readouterr().out
+    assert "cannot approve or kill" in out
+    card = json.loads((ws / "ideas/t1/scorecard.json").read_text())
+    row = next(r for r in card["rows"] if r["id"] == "paying_today")
+    assert row["grade"] == "founder-stated" and row["result"] == "WATCH" and row["capped"]

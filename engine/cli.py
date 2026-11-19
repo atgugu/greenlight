@@ -264,6 +264,53 @@ def cmd_lint_verdict(a):
     return 0 if not v else 1
 
 
+def cmd_experiment(a):
+    """Pre-register a real-world test: what will be measured and the pass threshold, fixed BEFORE it runs."""
+    h = _h(a)
+    reg = F.load()
+    if a.factor not in reg.factors:
+        raise SystemExit(f"unknown factor {a.factor}")
+    d = ST.idea_dir(h, a.slug)
+    ex = ST.read_json(d / "experiments.json", [])
+    from .factors import _holds
+    _holds(a.pass_when, 0)  # validates the condition syntax
+    e = {"id": f"e{len(ex) + 1}", "text": a.text, "factor": a.factor, "pass": a.pass_when, "cost_eur": a.cost, "weeks": a.weeks,
+         "status": "open", "registered_at": ST.now()}
+    ex.append(e)
+    ST.write_json(d / "experiments.json", ex)
+    print(f"registered {e['id']}: {a.text} — pass if {a.factor} {a.pass_when} (fixed {e['registered_at'][:10]})")
+
+
+def cmd_evidence(a):
+    h = _h(a)
+    reg = F.load()
+    f = reg.factors.get(a.factor)
+    if not f:
+        raise SystemExit(f"unknown factor {a.factor}")
+    d = ST.idea_dir(h, a.slug)
+    val = float(a.value) if a.value.replace(".", "", 1).replace("-", "", 1).isdigit() else a.value
+    entries = ST.read_json(d / "factors.json", {})
+    entries[a.factor] = {"value": val, "experiment": True, "strength": a.strength, "proof": a.proof, "note": a.note or "",
+                         "role": "experiment", "at": ST.now()}
+    ST.write_json(d / "factors.json", entries)
+    ex = ST.read_json(d / "experiments.json", [])
+    verdict = None
+    from .factors import _holds
+    for e in ex:
+        if e["factor"] == a.factor and e["status"] == "open":
+            passed = _holds(e["pass"], val)
+            e.update(status="passed" if passed else "failed", resolved_at=ST.now(), result=val)
+            verdict = f"{e['id']} {'PASSED' if passed else 'FAILED'}: {a.factor} = {val} vs pre-registered '{e['pass']}' (fixed {e['registered_at'][:10]})"
+    ST.write_json(d / "experiments.json", ex)
+    with (d / "evidence.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": ST.now(), "factor": a.factor, "value": val, "strength": a.strength, "proof": a.proof, "note": a.note}) + "\n")
+    print(verdict or "recorded (no open experiment on this factor)")
+    if not a.proof:
+        print("NOTE: no --proof given, so this counts as founder-stated and cannot approve or kill on its own")
+    a2 = argparse.Namespace(home=a.home, slug=a.slug, scale=None, log=a.log)
+    cmd_score(a2)
+
+
 # ---------- score / board / next ----------
 
 def _evaluate(h: Path, slug: str):
@@ -297,6 +344,10 @@ def cmd_score(a):
     if card.get("prereg") and not card["prereg"]["unchanged"]:
         text += "\nNOTE: thresholds differ from the pre-registered ones (factors.yaml changed after the audit started)."
     print(text)
+    if getattr(a, "log", False) and not a.scale:
+        open_exp = [e for e in ST.read_json(d / "experiments.json", []) if e["status"] == "open"]
+        ST.ledger_append(h, {"at": ST.now(), "idea": a.slug, "scale": card["scale"], "verdict": card["verdict"], "confidence": card["confidence"],
+                             "gates": card["gates"], "predictions": [{"id": e["id"], "factor": e["factor"], "pass": e["pass"]} for e in open_exp]})
 
 
 def _evaluate_scale(h, slug, scale):
@@ -438,7 +489,11 @@ def main(argv=None):
     s = sp.add_parser("show"); s.add_argument("slug"); s.set_defaults(f=cmd_show)
     s = sp.add_parser("lint-verdict"); s.add_argument("slug"); s.set_defaults(f=cmd_lint_verdict)
     s = sp.add_parser("report"); s.add_argument("slug"); s.add_argument("--pdf", action="store_true"); s.set_defaults(f=cmd_report)
-    s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
+    s = sp.add_parser("experiment"); s.add_argument("slug"); s.add_argument("text"); s.add_argument("--factor", required=True)
+    s.add_argument("--pass", dest="pass_when", required=True, help='condition fixed now, e.g. ">=2"'); s.add_argument("--cost", type=float); s.add_argument("--weeks", type=float); s.set_defaults(f=cmd_experiment)
+    s = sp.add_parser("evidence"); s.add_argument("slug"); s.add_argument("--factor", required=True); s.add_argument("--value", required=True)
+    s.add_argument("--strength", choices=["talk", "intent", "money"], default="intent"); s.add_argument("--proof"); s.add_argument("--note"); s.add_argument("--log", action="store_true"); s.set_defaults(f=cmd_evidence)
+    s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--log", action="store_true", help="append the verdict and open predictions to ledger.jsonl"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
     s = sp.add_parser("next"); s.add_argument("slug"); s.add_argument("--screen", action="store_true", help="quick screen: demand, market, rules only"); s.set_defaults(f=cmd_next)
     s = sp.add_parser("board"); s.add_argument("--html", action="store_true"); s.set_defaults(f=cmd_board)
     s = sp.add_parser("factors"); s.add_argument("--scale", default="L1"); s.set_defaults(f=cmd_factors)
