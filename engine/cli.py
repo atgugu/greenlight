@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -492,6 +493,91 @@ def cmd_readme_sync(a):
     print(f"updated {readme}")
 
 
+# ---------- scout ----------
+
+STRENGTH_RANK = {"money": 3, "intent": 2, "talk": 1}
+
+
+def _tokens(t: str) -> set:
+    return {w for w in re.findall(r"[a-zäöüß0-9]{4,}", t.lower())}
+
+
+def _jaccard(a: set, b: set) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def cmd_scout_submit(a):
+    h = _h(a)
+    ST.init(h)
+    raw = json.loads(sys.stdin.read() if a.result == "-" else Path(a.result).read_text(encoding="utf-8"))
+    cands = raw.get("candidates") or []
+    d = h / "scout"
+    d.mkdir(parents=True, exist_ok=True)
+    claims_flat = []
+    for i, c in enumerate(cands):
+        for cl in c.get("claims") or []:
+            cl = dict(cl, id=f"{a.hunter}.{i}.{cl.get('id', 'c')}")
+            claims_flat.append(cl)
+    results = V.check_claims(claims_flat, snap_dir=d / "snapshots") if claims_flat else []
+    by_id = {r["id"]: r for r in results}
+    existing = [(x["id"], _tokens(x["neutral"])) for x in ST.read_json(d / "candidates.json", [])]
+    existing += [(s_, _tokens(ST.load_idea(h, s_)["neutral"])) for s_ in ST.list_ideas(h)]
+    kept, dropped_unverified, dropped_dup = [], 0, 0
+    with ST.lock(d):
+        store = ST.read_json(d / "candidates.json", [])
+        for i, c in enumerate(cands):
+            verified = []
+            for cl in c.get("claims") or []:
+                r = by_id.get(f"{a.hunter}.{i}.{cl.get('id', 'c')}")
+                if r and r["status"] == "VERIFIED":
+                    verified.append(dict(cl, check=r))
+            if not verified:
+                dropped_unverified += 1
+                continue
+            toks = _tokens(c.get("neutral", ""))
+            if any(_jaccard(toks, t) >= 0.5 for _, t in existing):
+                dropped_dup += 1
+                continue
+            cid = f"{a.hunter}-{len(store) + 1}"
+            row = {"id": cid, "neutral": c["neutral"], "buyer": c.get("buyer"), "signal": a.hunter,
+                   "strength": c.get("strength", "talk") if c.get("strength") in STRENGTH_RANK else "talk",
+                   "why_now": c.get("why_now", ""), "claims": verified, "found_at": ST.now()}
+            store.append(row)
+            existing.append((cid, toks))
+            kept.append(cid)
+        ST.write_json(d / "candidates.json", store)
+    _out({"kept": kept, "dropped_no_verified_quote": dropped_unverified, "dropped_duplicate": dropped_dup, "proposed": len(cands)})
+
+
+def cmd_candidates(a):
+    h = _h(a)
+    store = ST.read_json(h / "scout" / "candidates.json", [])
+    store.sort(key=lambda c: (-STRENGTH_RANK.get(c["strength"], 0), -len(c["claims"]), c["id"]))
+    if not store:
+        print("no candidates yet — run /greenlight:scout")
+        return
+    for c in store:
+        print(f"{c['id']:<16}{c['strength']:<7}{c['signal']:<16}{len(c['claims'])} verified  {c['neutral']}")
+    print("\nranked by evidence strength (money > intent > talk), then verified claims. Promote with: gl promote <id> --price <EUR per year>")
+
+
+def cmd_promote(a):
+    h = _h(a)
+    d = h / "scout"
+    with ST.lock(d):
+        store = ST.read_json(d / "candidates.json", [])
+        c = next((x for x in store if x["id"] == a.id), None)
+        if not c:
+            raise SystemExit(f"no candidate {a.id}")
+        store = [x for x in store if x["id"] != a.id]
+        ST.write_json(d / "candidates.json", store)
+    ns = argparse.Namespace(home=a.home, neutral=c["neutral"], slug=a.slug, scale=a.scale, geo=None, price=a.price, target=None, seed_file=None, force=False)
+    cmd_new(ns)
+    slug = a.slug or ST.slugify(c["neutral"])
+    ST.write_json(ST.idea_dir(h, slug) / "scout_origin.json", c)
+    print(f"promoted {a.id} -> idea {slug}; next: /greenlight:idea screening (gl next {slug} --screen)")
+
+
 RANK = {"GO": 0, "PIVOT": 1, "DEFER": 2, "NO-GO": 3}
 
 
@@ -581,6 +667,9 @@ def main(argv=None):
     s.add_argument("--tags", default="comment"); s.add_argument("-n", type=int, default=10); s.add_argument("--filter", action="append", help="Eurostat filter k=v"); s.set_defaults(f=cmd_source)
     s = sp.add_parser("recheck"); s.add_argument("slug"); s.set_defaults(f=cmd_recheck)
     s = sp.add_parser("readme-sync"); s.add_argument("slug"); s.add_argument("--readme", default="README.md"); s.set_defaults(f=cmd_readme_sync)
+    s = sp.add_parser("scout-submit"); s.add_argument("hunter"); s.add_argument("result"); s.set_defaults(f=cmd_scout_submit)
+    s = sp.add_parser("candidates"); s.set_defaults(f=cmd_candidates)
+    s = sp.add_parser("promote"); s.add_argument("id"); s.add_argument("--price", type=float); s.add_argument("--slug"); s.add_argument("--scale", choices=["L1", "L2", "L3"]); s.set_defaults(f=cmd_promote)
     s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--log", action="store_true", help="append the verdict and open predictions to ledger.jsonl"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
     s = sp.add_parser("next"); s.add_argument("slug"); s.add_argument("--screen", action="store_true", help="quick screen: demand, market, rules only"); s.set_defaults(f=cmd_next)
     s = sp.add_parser("board"); s.add_argument("--html", action="store_true"); s.set_defaults(f=cmd_board)

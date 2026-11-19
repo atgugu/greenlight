@@ -1,3 +1,6 @@
 ideas/*/snapshots/
 ideas/*/work/
 ideas/*/.lock
+scout/snapshots/
+scout/work/
+scout/.lock

@@ -270,3 +270,31 @@ def test_readme_scorecard_matches_showcase():
     text = (root / "README.md").read_text()
     got = text[text.index(cli.SC_START) + len(cli.SC_START): text.index(cli.SC_END)].strip("\n")
     assert got == want, "README scorecard block is stale: run `python3 gl.py --home examples/showcase readme-sync aiact-saas-de`"
+
+
+def _hunter_file(ws, cands):
+    p = ws / "h.json"; p.write_text(json.dumps({"candidates": cands})); return p
+
+
+def test_scout_keeps_verified_drops_fake_and_duplicates(ws, capsys):
+    good = {"neutral": "Small accounting firms pay a monthly fee for invoice checking software", "buyer": "accounting firms", "signal": "tenders",
+            "strength": "money", "claims": [{"id": "c1", "url": "https://v.example.com/p", "quote": "the Pro plan costs 49 EUR per user per month", "value": "49 EUR",
+                                             "about": {"entity": "Pro plan", "unit": "per user per month"}}]}
+    fake = dict(good, neutral="Dentists pay for appointment reminder software every month", claims=[dict(good["claims"][0], quote="the Pro plan costs 5 EUR per user per month", value="5 EUR")])
+    dup = dict(good, neutral="Small accounting firms pay monthly fee for invoice checking software tools")
+    cli.main(["scout-submit", "tenders", str(_hunter_file(ws, [good, fake, dup]))])
+    out = json.loads(capsys.readouterr().out)
+    assert out["kept"] == ["tenders-1"] and out["dropped_no_verified_quote"] == 1 and out["dropped_duplicate"] == 1
+    cli.main(["candidates"]); assert "tenders-1" in capsys.readouterr().out
+
+
+def test_scout_dedups_against_existing_ideas_and_promote(ws, capsys):
+    cli.main(["new", "Small accounting firms pay a monthly fee for invoice checking software", "--slug", "acct"]); capsys.readouterr()
+    c = {"neutral": "Small accounting firms pay a monthly fee for invoice checking software", "signal": "tenders", "strength": "money",
+         "claims": [{"id": "c1", "url": "https://v.example.com/p", "quote": "the Pro plan costs 49 EUR per user per month", "value": "49 EUR", "about": {"entity": "Pro plan", "unit": "x"}}]}
+    cli.main(["scout-submit", "tenders", str(_hunter_file(ws, [c]))])
+    assert json.loads(capsys.readouterr().out)["dropped_duplicate"] == 1
+    c2 = dict(c, neutral="Landlords in Germany pay for rent increase letter generators every year")
+    cli.main(["scout-submit", "tenders", str(_hunter_file(ws, [c2]))]); capsys.readouterr()
+    cli.main(["promote", "tenders-1", "--price", "600"]); capsys.readouterr()
+    assert (ws / "ideas/landlords-in-germany-pay-for-rent/idea.yaml").exists()
