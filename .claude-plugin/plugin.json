@@ -2,7 +2,16 @@
   "name": "greenlight",
   "version": "0.1.0",
   "description": "Opportunity scout and feasibility audit for business ideas: evidence with receipts that code re-checks, GO / PIVOT / NO-GO / DEFER from a gate scorecard computed in code.",
-  "author": { "name": "atgugu" },
+  "author": {
+    "name": "atgugu"
+  },
   "repository": "https://github.com/atgugu/greenlight",
-  "keywords": ["business", "validation", "research", "scorecard", "ideas"]
+  "keywords": [
+    "business",
+    "validation",
+    "research",
+    "scorecard",
+    "ideas"
+  ],
+  "license": "MIT"
 }

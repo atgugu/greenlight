@@ -159,3 +159,7 @@ tests/      110+ offline tests (parser regressions, planted fake quotes, race, s
 
 Lineage: rebuilt from [assay](https://github.com/atgugu/assay), keeping its scale modes and threshold table, and replacing
 its prompt-enforced rules with code.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
