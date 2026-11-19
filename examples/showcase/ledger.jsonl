@@ -1,2 +1,1 @@
-{"at": "2026-11-19T11:56:44Z", "idea": "aiact-saas-de", "scale": "L1", "verdict": "PIVOT", "confidence": "low", "gates": {"GO": 2, "WATCH": 14, "NOGO": 2, "UNKNOWN": 1}, "predictions": []}
-{"at": "2026-11-19T11:59:39Z", "idea": "aiact-saas-de", "scale": "L1", "verdict": "PIVOT", "confidence": "low", "gates": {"GO": 2, "WATCH": 14, "NOGO": 2, "UNKNOWN": 1}, "predictions": []}
+{"at": "2026-11-19T12:04:18Z", "idea": "aiact-saas-de", "scale": "L1", "verdict": "PIVOT", "confidence": "low", "gates": {"GO": 1, "WATCH": 15, "NOGO": 2, "UNKNOWN": 1}, "predictions": [{"id": "e1", "factor": "paying_today", "pass": ">=1"}]}

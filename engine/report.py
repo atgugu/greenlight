@@ -6,6 +6,8 @@ import html
 import re
 from typing import Optional
 
+from .render import _val
+
 CSS = """
 :root{--bg:#f7f6f2;--fg:#1c1b18;--mut:#6b685f;--card:#fff;--line:#e4e1d8;--go:#1f7a4d;--watch:#b7791f;--nogo:#b3372f;--unk:#8a877d;
 --pivot:#b7791f;--defer:#5a6b8c;--acc:#1f7a4d}
@@ -24,7 +26,8 @@ th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;lett
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .green{background:var(--go)}.amber{background:var(--watch)}.red{background:var(--nogo)}.grey{background:var(--unk)}
 .dims{display:flex;flex-wrap:wrap;gap:6px 18px}.mut{color:var(--mut)}blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--line);color:var(--mut)}
-a{color:var(--acc)}code{font-size:13px}.why{margin:10px 0 0;color:var(--mut)}.tabular{overflow-x:auto}
+a{color:var(--acc)}details summary{cursor:pointer;font-size:12px;margin-top:4px}code{font-size:13px}.why{margin:10px 0 0;color:var(--mut)}.tabular{overflow-x:auto}
+@media print{body{background:#fff}.noprint{display:none}.card{break-inside:avoid}h2{break-after:avoid}}
 @media (max-width:640px){th:nth-child(n+5),td:nth-child(n+5){display:none}}
 """
 
@@ -85,8 +88,8 @@ def board_html(rows: list[dict], dims: list[str]) -> str:
                    f"<td class=num>{_e(r.get('nogo', '-'))} / {_e(r.get('watch', '-'))} / {_e(r.get('unknown', '-'))}</td>"
                    f"<td class=num>{_e(r['weeks']) if r['weeks'] is not None else '-'}</td><td>{dots}</td></tr>")
     body = ("<h1>greenlight board</h1><p class=sub>Ranked by verdict class, then fewer failed gates, then fewer weeks to first customer. "
-            "Nothing here is a blended score.</p><div class='card tabular'><table><tr><th>#</th><th>idea</th><th>verdict</th><th>confidence</th>"
-            "<th>no-go / watch / unknown</th><th>weeks to first customer</th><th>" + " ".join(_e(k) for k in dims) + "</th></tr>"
+            "Nothing here is a blended score. Dots, in order: " + ", ".join(_e(k) for k in dims) + ".</p><div class='card tabular'><table><tr><th>#</th><th>idea</th><th>verdict</th><th>confidence</th>"
+            "<th>no-go / watch / unknown</th><th>weeks to first customer</th><th>dimensions</th></tr>"
             + "".join(trs) + "</table></div>")
     return _page("greenlight board", body)
 
@@ -111,7 +114,8 @@ def report_html(card: dict, groups: dict, dims: list[str], claims: list[dict], v
         for r in rows:
             chips = "".join(f"<a class=chip href='#claim-{_e(c)}'>{_e(c)}</a>" for c in r["claims"][:4])
             tag = f" <span class=chip>{_e(r['tag'])}</span>" if r["tag"] and r["tag"] != "RISK" else ""
-            tbl.append(f"<tr><td>{_e(r['label'])}{tag}<div class=mut>{_e(r['note'])}</div></td><td class=num>{_e(r['value'])}</td>"
+            note = (f"<details><summary class=mut>how this was judged</summary><div class=mut>{_e(r['note'])}</div></details>" if r["note"] else "")
+            tbl.append(f"<tr><td style='min-width:260px'>{_e(r['label'])}{tag}{note}</td><td class=num>{_e(_val(r['value'], r['unit']))}</td>"
                        f"<td class=num>{_e(r['bar'])}</td><td class='r-{_e(r['result'])}'>{_e({'NOGO': 'NO-GO', 'UNKNOWN': '?'}.get(r['result'], r['result']))}</td>"
                        f"<td>{_e(r['grade'])}</td><td>{_e(r['strength'] or '')} {chips}</td></tr>")
     gates = ("<h2>Gates</h2><div class='card tabular'><table><tr><th>gate</th><th>value</th><th>bar</th><th>result</th><th>grade</th><th>strength · receipts</th></tr>"
@@ -123,7 +127,7 @@ def report_html(card: dict, groups: dict, dims: list[str], claims: list[dict], v
                      + "".join(f"<tr><td>{_e(r['label'])}</td><td>{_e(r['dimension'])}</td><td>{_e(r['value'])}</td>"
                                f"<td class='r-{_e(r['result'])}'>{_e(r['result'])}</td><td>{_e(r['grade'])}</td></tr>" for r in prof) + "</table></div>")
     vhtml = f"<h2>Verdict</h2><div class=card>{_md(verdict_md, cids)}</div>" if verdict_md else ""
-    ahtml = "".join(f"<h2>Analysis — {_e(role)}</h2><div class=card>{_md(md, cids)}</div>" for role, md in analyses.items())
+    ahtml = "".join(f"<div class=noprint><h2>Analysis — {_e(role)}</h2><div class=card>{_md(md, cids)}</div></div>" for role, md in analyses.items())
     chtml = []
     for c in claims:
         st = (c.get("check") or {}).get("status", "-")
@@ -131,5 +135,5 @@ def report_html(card: dict, groups: dict, dims: list[str], claims: list[dict], v
                      f"<span class=chip>{_e(c.get('strength', ''))}</span><span class=chip>support: {_e(c.get('support', 'unchecked'))}</span>"
                      f"<div class=mut>value claimed: {_e(c.get('value'))} · {_e(', '.join(f'{k}: {v}' for k, v in (c.get('about') or {}).items() if v))}</div>"
                      f"<blockquote>{_e(c.get('quote'))}</blockquote><a href='{_e(c.get('url'))}' rel=noopener>{_e(c.get('url'))}</a></div>")
-    receipts = "<h2>Receipts</h2>" + "".join(chtml) if claims else ""
+    receipts = "<div class=noprint><h2>Receipts</h2>" + "".join(chtml) + "</div>" if claims else ""
     return _page(f"greenlight — {card['idea']}", head + dimhtml + gates + prof_html + vhtml + ahtml + receipts)

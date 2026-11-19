@@ -1,0 +1,22 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>greenlight board</title><style>
+:root{--bg:#f7f6f2;--fg:#1c1b18;--mut:#6b685f;--card:#fff;--line:#e4e1d8;--go:#1f7a4d;--watch:#b7791f;--nogo:#b3372f;--unk:#8a877d;
+--pivot:#b7791f;--defer:#5a6b8c;--acc:#1f7a4d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15161a;--fg:#ecebe6;--mut:#9a978d;--card:#1d1f24;--line:#2d3038;--go:#4cc38a;--watch:#e0a73a;--nogo:#ef6b61;--unk:#7d7b73;--pivot:#e0a73a;--defer:#8aa0cc;--acc:#4cc38a}}
+:root[data-theme=dark]{--bg:#15161a;--fg:#ecebe6;--mut:#9a978d;--card:#1d1f24;--line:#2d3038;--go:#4cc38a;--watch:#e0a73a;--nogo:#ef6b61;--unk:#7d7b73;--pivot:#e0a73a;--defer:#8aa0cc;--acc:#4cc38a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:34px 0 10px}
+.sub{color:var(--mut);margin:0 0 22px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.verdict{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.badge{font-weight:700;letter-spacing:.04em;border-radius:8px;padding:4px 12px;color:#fff;font-size:14px}
+.b-GO{background:var(--go)}.b-PIVOT{background:var(--pivot)}.b-DEFER{background:var(--defer)}.b-NO-GO{background:var(--nogo)}.b-UNSCORED{background:var(--unk)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-GO{color:var(--go);font-weight:700}.r-WATCH{color:var(--watch);font-weight:700}.r-NOGO{color:var(--nogo);font-weight:700}.r-UNKNOWN{color:var(--unk)}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--mut);margin-right:4px;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.green{background:var(--go)}.amber{background:var(--watch)}.red{background:var(--nogo)}.grey{background:var(--unk)}
+.dims{display:flex;flex-wrap:wrap;gap:6px 18px}.mut{color:var(--mut)}blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--line);color:var(--mut)}
+a{color:var(--acc)}details summary{cursor:pointer;font-size:12px;margin-top:4px}code{font-size:13px}.why{margin:10px 0 0;color:var(--mut)}.tabular{overflow-x:auto}
+@media print{body{background:#fff}.noprint{display:none}.card{break-inside:avoid}h2{break-after:avoid}}
+@media (max-width:640px){th:nth-child(n+5),td:nth-child(n+5){display:none}}
+</style></head><body><main><h1>greenlight board</h1><p class=sub>Ranked by verdict class, then fewer failed gates, then fewer weeks to first customer. Nothing here is a blended score. Dots, in order: demand, reach, money, build, durability, rules, founder, timing.</p><div class='card tabular'><table><tr><th>#</th><th>idea</th><th>verdict</th><th>confidence</th><th>no-go / watch / unknown</th><th>weeks to first customer</th><th>dimensions</th></tr><tr><td class=num>1</td><td><b>aiact-saas-de</b><div class=mut>L1</div></td><td><span class='badge b-PIVOT'>PIVOT</span></td><td>low</td><td class=num>2 / 15 / 1</td><td class=num>10</td><td><span title='demand'><span class='dot red'></span></span><span title='reach'><span class='dot amber'></span></span><span title='money'><span class='dot amber'></span></span><span title='build'><span class='dot amber'></span></span><span title='durability'><span class='dot red'></span></span><span title='rules'><span class='dot amber'></span></span><span title='founder'><span class='dot amber'></span></span><span title='timing'><span class='dot green'></span></span></td></tr></table></div></main></body></html>

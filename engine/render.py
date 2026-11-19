@@ -55,7 +55,7 @@ def scorecard_text(card: dict, reg: Registry, date: str = "", abridged: bool = F
             out.append(title)
         for r in grp:
             tag = f" [{r['tag']}]" if r["tag"] and r["result"] in ("NOGO", "WATCH") and r["tag"] != "RISK" else ""
-            out.append(f"  {r['label'][:40]:<40}{_val(r['value'], r['unit'])[:10]:<12}{(r['bar'] or '')[:22]:<24}"
+            out.append(f"  {r['label'][:37] + ('…' if len(r['label']) > 37 else ''):<40}{_val(r['value'], r['unit'])[:10]:<12}{(r['bar'] or '')[:22]:<24}"
                        f"{RES[r['result']]:<8}{r['grade']:<14}{r['strength'] or '-'}{tag}")
     if omitted:
         out.append(f"  ... {omitted} more gates (WATCH or unknown) omitted from this excerpt; full scorecard in the report")

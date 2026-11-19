@@ -133,6 +133,29 @@ def _num_set(texts: list[str]) -> set:
     return out
 
 
+def _flatten_numbers(o, out: list):
+    if isinstance(o, dict):
+        for v in o.values():
+            _flatten_numbers(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            _flatten_numbers(v, out)
+    elif isinstance(o, (int, float)) and not isinstance(o, bool):
+        out.append(float(o))
+
+
+def _traced(x: float, known: set, model_nums: list, tol: float = 0.006) -> bool:
+    """A prose number is traced if it equals a known number, is a rounding of one (within 0.6%), or is a ratio shown as a percent."""
+    cands = list(known) + model_nums
+    for k in cands:
+        for kk in (k, k * 100):
+            if kk and abs(x - kk) <= tol * abs(kk):
+                return True
+            if kk == x:
+                return True
+    return False
+
+
 def lint_verdict(md: str, card: dict, claims: list[dict], analyses: list[str]) -> list[dict]:
     """The prose verdict may state only numbers that appear in the scorecard, a claim, or an analysis,
     plus numbers it derives on a MATH line. Every [c:ID] must exist."""
@@ -157,12 +180,22 @@ def lint_verdict(md: str, card: dict, claims: list[dict], analyses: list[str]) -
         if not math_ok(m.group(1), float(re.sub(r"[kKmM%,\s]", "", m.group(2)) or "nan") * (1e3 if m.group(2).strip().lower().endswith("k") else 1e6 if m.group(2).strip().lower().endswith("m") else 1)):
             v.append({"kind": "math_mismatch", "detail": m.group(0).strip()})
         known |= _num_set([m.group(2)])
+    model_nums: list = []
+    m = card.get("model") or {}
+    for key in ("must_be_true", "simulation", "inputs"):   # headline outputs only; the sensitivity table is too dense to trace against
+        _flatten_numbers(m.get(key) or {}, model_nums)
+    for key in ("target_year", "price_year", "buyers"):
+        if isinstance(m.get(key), (int, float)):
+            model_nums.append(float(m[key]))
+    for r in card.get("rows", []):
+        if isinstance(r.get("value"), (int, float)):
+            model_nums.append(float(r["value"]))
     seen = 0
     for s in _sentences(md):
         for n in extract_numbers(s):
             if not (n.currency or n.percent or n.magnitude):
                 continue
-            if not any(round(x, 6) in known for x in n.values):
+            if not any(_traced(x, known, model_nums) for x in n.values):
                 seen += 1
                 if seen <= 6:
                     v.append({"kind": "untraced_number", "detail": f"{n.raw!r} in: {s.strip()[:110]}"})

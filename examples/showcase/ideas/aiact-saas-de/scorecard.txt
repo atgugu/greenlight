@@ -1,17 +1,17 @@
 ════════════════════════════════════════════════════════════════════════════════════════════════════════
 GREENLIGHT  aiact-saas-de  ·  L1 replace-salary  ·  EU27  ·  2026-11-19
 ════════════════════════════════════════════════════════════════════════════════════════════════════════
-VERDICT   PIVOT   confidence low   gates 2 GO · 14 WATCH · 2 NO-GO · 1 unknown
-RECEIPTS  62 verified · 0 agent-read · 29 estimated rows · 0 rejected · 2 unfetchable   factors 36 of 50 assessed
+VERDICT   PIVOT   confidence low   gates 1 GO · 15 WATCH · 2 NO-GO · 1 unknown
+RECEIPTS  60 verified · 0 agent-read · 30 estimated rows · 0 rejected · 2 unfetchable   factors 36 of 50 assessed
 WHY       3 BLOCKERs
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
 DO PEOPLE WANT IT?                        value       bar (L1)                result  grade         strength
   Buyer voices quoting the pain           1           >= 5                    WATCH   verified      talk [BLOCKER]
-  Already paying for a fix (€/yr per buyer0.382       >= 1× planned price     NO-GO   estimate      talk [BLOCKER]
-  Why-now triggers that hold (dated, verif1           >= 1                    GO      verified      talk
+  Already paying for a fix (€/yr per bu…  0.382       >= 1× planned price     NO-GO   estimate      talk [BLOCKER]
+  Why-now triggers that hold (dated, ve…  1           >= 1                    GO      verified      talk
 CAN I REACH THEM?
   Qualified buyers reachable (count)      3332        >= 100 (L1) / 1,000 (L  WATCH   estimate      talk
-  First 10 customers named, with an access-           10                      ?       unknown       -
+  First 10 customers named, with an acc…  -           10                      ?       unknown       -
   Weeks to first paying customer          10          < 12 (> 26 no-go) at L  WATCH   estimate      -
 DOES THE MONEY WORK?
   LTV / CAC                               3.1         >= 3 good · < 2 blocke  WATCH   estimate      talk
@@ -22,12 +22,12 @@ CAN I BUILD IT?
   MVP cash cost (€, excl. founder time)   €5,572      < €10k (> €20k no-go)   WATCH   estimate      -
   Cash needed to break even (€)           €11,303     < €10k (> €50k wrong s  WATCH   estimate      money
   Weeks to an MVP (founder, alone)        15.5        < 16 (> 26 no-go)       WATCH   estimate      -
-  Runway months ÷ months to first revenue 1.53        >= 2                    WATCH   computed      -
+  Runway months ÷ months to first reven…  1.53        >= 2                    WATCH   computed      -
 WHAT KILLS IT?
-  Direct competitors with a shipped, price3           1–5 (none and > 10 are  WATCH   estimate      talk
-  Large incumbents whose product already i3           0                       NO-GO   estimate      talk [BLOCKER]
-  Legal showstopper (EU AI Act class / licminimal     not unacceptable        WATCH   estimate      talk
-  Red-team findings left standing         0           0                       GO      verified      talk
+  Direct competitors with a shipped, pr…  3           1–5 (none and > 10 are  WATCH   estimate      talk
+  Large incumbents whose product alread…  3           0                       NO-GO   estimate      talk [BLOCKER]
+  Legal showstopper (EU AI Act class / …  minimal     not unacceptable        WATCH   estimate      talk
+  Red-team findings left standing         0           0                       WATCH   estimate      talk
   Customers needed ÷ reachable buyers     0.0036      <= 5% (> 100% is impos  WATCH   estimate      talk
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
 DIMENSIONS  demand RED · reach AMBER · money AMBER · build AMBER · durability RED · rules AMBER · founder AMBER · timing GREEN

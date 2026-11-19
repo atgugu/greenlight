@@ -384,6 +384,7 @@ def _evaluate(h: Path, slug: str):
     entries = {**entries, **extra}
     card = S.evaluate(idea, reg, entries, claims, ST.profile(h))
     card["model"] = _model_block(idea, entries, {r["id"]: r["grade"] for r in card["rows"]})
+    card["scored_at"] = ST.now()
     pre = ST.read_json(d / "prereg.json", None)
     card["prereg"] = {"hash": pre["hash"], "unchanged": pre["hash"] == ST.prereg_hash(_prereg_payload(reg, idea["scale"]))} if pre else None
     return reg, idea, card
@@ -469,6 +470,26 @@ def cmd_report(a):
         subprocess.run([chrome, "--headless", "--no-sandbox", f"--print-to-pdf={pdf}", "--no-pdf-header-footer", (d / "report.html").as_uri()],
                        capture_output=True, timeout=90)
         print(f"wrote {pdf}" if pdf.exists() else "PDF render failed; open report.html in a browser and print")
+
+
+SC_START, SC_END = "<!-- scorecard:start -->", "<!-- scorecard:end -->"
+
+
+def readme_block(h: Path, slug: str) -> str:
+    reg = F.load()
+    card = ST.read_json(ST.idea_dir(h, slug) / "scorecard.json", None)
+    if not card:
+        raise SystemExit("no scorecard")
+    return "```\n" + render.scorecard_text(card, reg, (card.get("scored_at") or "")[:10], abridged=True) + "\n```"
+
+
+def cmd_readme_sync(a):
+    """Dev tool: replace the README scorecard block with the abridged scorecard of the showcase idea."""
+    readme = Path(a.readme)
+    text = readme.read_text(encoding="utf-8")
+    i, j = text.index(SC_START) + len(SC_START), text.index(SC_END)
+    readme.write_text(text[:i] + "\n" + readme_block(_h(a), a.slug) + "\n" + text[j:], encoding="utf-8")
+    print(f"updated {readme}")
 
 
 RANK = {"GO": 0, "PIVOT": 1, "DEFER": 2, "NO-GO": 3}
@@ -559,6 +580,7 @@ def main(argv=None):
     s.add_argument("kind", choices=["hn", "ted", "eurostat", "wayback"]); s.add_argument("query", help="search text, Eurostat table code, or URL")
     s.add_argument("--tags", default="comment"); s.add_argument("-n", type=int, default=10); s.add_argument("--filter", action="append", help="Eurostat filter k=v"); s.set_defaults(f=cmd_source)
     s = sp.add_parser("recheck"); s.add_argument("slug"); s.set_defaults(f=cmd_recheck)
+    s = sp.add_parser("readme-sync"); s.add_argument("slug"); s.add_argument("--readme", default="README.md"); s.set_defaults(f=cmd_readme_sync)
     s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--log", action="store_true", help="append the verdict and open predictions to ledger.jsonl"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
     s = sp.add_parser("next"); s.add_argument("slug"); s.add_argument("--screen", action="store_true", help="quick screen: demand, market, rules only"); s.set_defaults(f=cmd_next)
     s = sp.add_parser("board"); s.add_argument("--html", action="store_true"); s.set_defaults(f=cmd_board)

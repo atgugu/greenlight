@@ -2241,7 +2241,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:58:08Z",
    "domain": "aiactgap.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Live site DNS fails; wayback snapshot shows quote: Annex IV file is provider-only, deployers under Art 26."
  },
  {
   "id": "redteam.c7",
@@ -2267,7 +2269,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "artificialintelligenceact.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Quote on page: Commission impact study (2021 IA), 5-15% of AI applications high-risk; year not stated on page."
  },
  {
   "id": "redteam.c8",
@@ -2293,7 +2297,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:58:09Z",
    "domain": "whitecase.com"
-  }
+  },
+  "support": "unsupported",
+  "support_note": "White & Case page 403, cache shows BLOCKED; quote unseen. Date matches FPF, a different source."
  },
  {
   "id": "redteam.c9",
@@ -2319,7 +2325,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:54:27Z",
    "domain": "itrechtler.de"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Page states BNetzA is general market surveillance authority per § 2 Abs. 1 KI-MIG, in force 2026."
  },
  {
   "id": "redteam.c10",
@@ -2345,7 +2353,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:54:28Z",
    "domain": "digitalisierungsrecht.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Page reports BGH 9 Sep 2021 (I ZR 113/20, Smartlaw): software contract generation not unauthorized legal service under RDG."
  },
  {
   "id": "redteam.c11",
@@ -2371,6 +2381,8 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "artificialintelligenceact.eu"
-  }
+  },
+  "support": "partial",
+  "support_note": "Quote and 18% match; page does not state 2021 draft rules or EU geography for the 106 systems."
  }
 ]

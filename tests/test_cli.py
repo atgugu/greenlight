@@ -248,3 +248,25 @@ def test_claim_shards_partition_the_list_even_as_verdicts_arrive(ws, capsys):
         sup = [{"id": c["id"], "support": "confirmed"} for c in out]
         (ws / "s.json").write_text(json.dumps(sup)); cli.main(["support", "t1", str(ws / "s.json")]); capsys.readouterr()
     assert sorted(seen) == sorted(c["id"] for c in claims)
+
+
+def test_verdict_lint_accepts_roundings_but_not_inventions(ws, capsys):
+    _write_entries(ws, {"mvp_cash_eur": {"value": 5571.64, "range": [3000, 12000], "assumptions": ["x"]}})
+    cli.main(["score", "t1"]); capsys.readouterr()
+    vp = ws / "ideas/t1/verdict.md"
+    base = "## Killer finding\n%s\n## Base rate\nx\n## Strongest case for\nx\n## Strongest case against\nx\n## Next four weeks\nx\n## Cheapest experiment\nx\n"
+    vp.write_text(base % "MVP cash is about €5,572 [E: from the build analysis].")
+    assert cli.main(["lint-verdict", "t1"]) == 0; capsys.readouterr()
+    vp.write_text(base % "MVP cash is about €123,457.")
+    assert cli.main(["lint-verdict", "t1"]) == 1
+
+
+def test_readme_scorecard_matches_showcase():
+    """The README hero block is generated from the showcase scorecard; it must never drift."""
+    from engine import render, factors as F
+    root = Path(__file__).resolve().parent.parent
+    card = json.loads((root / "examples/showcase/ideas/aiact-saas-de/scorecard.json").read_text())
+    want = "```\n" + render.scorecard_text(card, F.load(), (card.get("scored_at") or "")[:10], abridged=True) + "\n```"
+    text = (root / "README.md").read_text()
+    got = text[text.index(cli.SC_START) + len(cli.SC_START): text.index(cli.SC_END)].strip("\n")
+    assert got == want, "README scorecard block is stale: run `python3 gl.py --home examples/showcase readme-sync aiact-saas-de`"

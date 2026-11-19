@@ -14,17 +14,17 @@
   "ADVANTAGE": 0
  },
  "gates": {
-  "GO": 2,
-  "WATCH": 14,
+  "GO": 1,
+  "WATCH": 15,
   "NOGO": 2,
   "UNKNOWN": 1
  },
  "receipts": {
-  "verified": 62,
+  "verified": 60,
   "agent_read": 0,
   "rejected": 0,
   "unfetchable": 2,
-  "estimates": 29
+  "estimates": 30
  },
  "source_domains": [
   "aiactgap.com",
@@ -415,8 +415,8 @@
    "unit": "count",
    "bar": "0",
    "value": 0,
-   "grade": "verified",
-   "result": "GO",
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
    "strength": "talk",
    "claims": [
@@ -425,7 +425,7 @@
     "redteam.c9",
     "redteam.c10"
    ],
-   "capped": false,
+   "capped": true,
    "note": "Searched: Commission simplified SME form (unpublished), free Annex IV templates (Witness, covers skeleton only), RDG case law (BGH Smartlaw favourable, no AI ruling), German enforcement (KI-MIG in force). Price pressure, free partial substitute, scope narrowing and bundling are BLOCKER-level and scored on other rows. Nothing found that leaves no demand at any price."
   },
   {
@@ -1228,6 +1228,7 @@
    }
   }
  },
+ "scored_at": "2026-11-19T12:04:18Z",
  "prereg": {
   "hash": "c7cc297915bab451",
   "unchanged": true

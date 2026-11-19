@@ -1,0 +1,12 @@
+[
+ {
+  "id": "e1",
+  "text": "Landing page + 30 software-industry contacts offered a paid pilot at the planned price; pass if at least 2 sign a pilot or refundable deposit and at least 6 confirm an Annex III use",
+  "factor": "paying_today",
+  "pass": ">=1",
+  "cost_eur": 300.0,
+  "weeks": 4.0,
+  "status": "open",
+  "registered_at": "2026-11-19T12:02:14Z"
+ }
+]
