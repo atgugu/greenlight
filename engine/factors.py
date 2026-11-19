@@ -147,3 +147,57 @@ def role_of(reg: Registry, factor_id: str) -> Optional[str]:
         if factor_id in ids:
             return r
     return None
+
+
+def _fmt_thr(v: str, unit: str) -> str:
+    """Format a band threshold for display: '20000' -> '€20,000', '40' -> '40%', '12' -> '12 wk' ..."""
+    try:
+        x = float(v)
+    except ValueError:
+        return v
+    n = f"{x:,.0f}" if abs(x) >= 100 or x == int(x) else f"{x:g}"
+    u = unit or ""
+    if u.startswith("eur"):
+        return f"€{n}"
+    if u == "percent":
+        return f"{n}%"
+    if u == "weeks":
+        return f"{n} wk"
+    if u == "months":
+        return f"{n} mo"
+    if u == "share":
+        return f"{x * 100:g}%"
+    if u in ("ratio", "ratio_to_price", "multiple"):
+        return f"{n}×"
+    return n
+
+
+def bar_text(f: dict, scale: str) -> str:
+    """The bar shown beside a row, GENERATED from the bands so it can never drift from the thresholds that decide the result.
+    Advantage sub-bands are omitted (they do not change the call); consecutive bands with the same result merge to the widest."""
+    bands = [b for b in bands_for(f, scale) if b.get("tag") != "ADVANTAGE"]
+    segs: list[list] = []   # [res, op, value]
+    for b in bands:
+        w = b["when"].strip()
+        if w == "else":
+            segs.append([b["res"], "else", ""])
+            continue
+        m = re.match(r"(<=|>=|==|<|>)\s*(.+)", w)
+        op, val = m.group(1), m.group(2)
+        if segs and segs[-1][0] == b["res"] and segs[-1][1] == op and op in ("<", "<=", ">", ">="):
+            try:
+                keep_new = (float(val) > float(segs[-1][2])) if op in ("<", "<=") else (float(val) < float(segs[-1][2]))
+            except ValueError:
+                keep_new = False
+            if keep_new:
+                segs[-1][2] = val
+            continue
+        segs.append([b["res"], op, val])
+    word = {"GO": "go", "WATCH": "watch", "NOGO": "no-go"}
+    sym = {"<": "<", "<=": "≤", ">": ">", ">=": "≥", "==": "="}
+    if len(segs) > 1 and segs[-1][1] == "else" and segs[-1][0] in ("GO", "WATCH"):
+        segs = segs[:-1]          # the unnamed remainder is the default reading ("go", or "watch" in between); omitting it keeps the bar short
+    out = []
+    for res, op, val in segs:
+        out.append(f"else {word[res]}" if op == "else" else f"{word[res]} {sym[op]}{_fmt_thr(val, f.get('unit', ''))}")
+    return " · ".join(out)

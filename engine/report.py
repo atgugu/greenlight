@@ -115,7 +115,7 @@ def report_html(card: dict, groups: dict, dims: list[str], claims: list[dict], v
             chips = "".join(f"<a class=chip href='#claim-{_e(c)}'>{_e(c)}</a>" for c in r["claims"][:4])
             tag = f" <span class=chip>{_e(r['tag'])}</span>" if r["tag"] and r["tag"] != "RISK" else ""
             note = (f"<details><summary class=mut>how this was judged</summary><div class=mut>{_e(r['note'])}</div></details>" if r["note"] else "")
-            tbl.append(f"<tr><td style='min-width:260px'>{_e(r['label'])}{tag}{note}</td><td class=num>{_e(_val(r['value'], r['unit']))}</td>"
+            tbl.append(f"<tr><td style='min-width:260px'>{_e(r['label'])}{tag}<div class=mut style='font-size:12px'>{_e(r.get('why', ''))}</div>{note}</td><td class=num>{_e(_val(r['value'], r['unit']))}</td>"
                        f"<td class=num>{_e(r['bar'])}</td><td class='r-{_e(r['result'])}'>{_e({'NOGO': 'NO-GO', 'UNKNOWN': '?'}.get(r['result'], r['result']))}</td>"
                        f"<td>{_e(r['grade'])}</td><td>{_e(r['strength'] or '')} {chips}</td></tr>")
     gates = ("<h2>Gates</h2><div class='card tabular'><table><tr><th>gate</th><th>value</th><th>bar</th><th>result</th><th>grade</th><th>strength · receipts</th></tr>"

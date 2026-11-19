@@ -7,7 +7,7 @@ from typing import Any, Optional
 
 import re
 
-from .factors import Registry, bands_for, match_band, math_ok
+from .factors import Registry, bands_for, bar_text, match_band, math_ok
 from .numbers import extract_numbers, rel_delta
 from .verify import registrable
 
@@ -136,7 +136,7 @@ def best_strength(entry: Optional[dict], cidx: dict) -> Optional[str]:
 
 def evaluate_factor(f: dict, scale: str, entry: Optional[dict], cidx: dict, claims_by_factor: dict, idea: Optional[dict] = None) -> dict:
     row = {"id": f["id"], "label": f["label"], "group": f.get("group"), "dimension": f["dimension"],
-           "kind": f["kind"], "assessor": f["assessor"], "unit": f.get("unit"), "bar": f.get("bar"),
+           "kind": f["kind"], "assessor": f["assessor"], "unit": f.get("unit"), "bar": bar_text(f, scale), "why": f.get("why", ""),
            "value": None, "grade": "unknown", "result": "UNKNOWN", "tag": None, "strength": None,
            "claims": [], "capped": False, "note": ""}
     # computed count of distinct evidence sources for count_claims factors

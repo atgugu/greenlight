@@ -1,12 +1,10 @@
 # greenlight
 
-**Judge business ideas on evidence you can check.** Research agents gather sources and propose row values; code re-reads every
-quote on the page, a second model reviews each one blind, and a plain scorecard of go / no-go gates produces the verdict. Models
-propose values, but code grades them (a value counts as verified only if it comes from an attached quote or from arithmetic over
-quotes that code recomputes), counts sources itself, and computes every result, the tally and the verdict. There is no blended 0–100 score.
+**Judge business ideas on evidence you can check.** Agents gather sources and propose numbers; code re-reads every quote on the
+page, a second model reviews each one blind, and a scorecard of go / no-go indicators produces the verdict. No blended score.
 
-A [Claude Code](https://github.com/anthropics/claude-code) plugin. Built for a solo founder replacing a salary (L1), with L2 (indie)
-and L3 (venture) thresholds from the same registry.
+A [Claude Code](https://github.com/anthropics/claude-code) plugin for a solo founder replacing a salary (L1), with L2 (indie) and
+L3 (venture) bars in the same registry.
 
 ```
 /greenlight:idea  "A subscription tool that helps small German software companies document and check their AI features against the EU AI Act" --price 5000
@@ -16,9 +14,8 @@ and L3 (venture) thresholds from the same registry.
 
 ## A real run
 
-That seed, audited end to end: 7 research roles, a red team, and a blind review of every claim by a second model. This is the scorecard it produced,
-unedited and abridged to the rows that decide the verdict (a test fails if this block ever differs from
-[`examples/showcase`](examples/showcase/ideas/aiact-saas-de/scorecard.txt)):
+That seed, audited end to end. This is the scorecard it produced, abridged to the rows that decide the verdict. A test fails if
+this block differs from [`examples/showcase`](examples/showcase/ideas/aiact-saas-de/scorecard.txt):
 
 <!-- scorecard:start -->
 ```
@@ -26,23 +23,23 @@ unedited and abridged to the rows that decide the verdict (a test fails if this 
 GREENLIGHT  aiact-saas-de  ·  L1 replace-salary  ·  EU27  ·  2026-11-19
 ════════════════════════════════════════════════════════════════════════════════════════════════════════
 VERDICT   PIVOT   confidence low   gates 3 GO · 14 WATCH · 2 NO-GO · 0 unknown
-RECEIPTS  56 verified · 0 agent-read · 31 estimated rows · 0 rejected · 2 unfetchable · 82 of 82 reviewed by a second model   factors 37 of 50 assessed
+RECEIPTS  56 verified · 0 agent-read · 19 estimated rows · 0 rejected · 2 unfetchable · 82 of 82 reviewed by a second model   factors 25 of 32 assessed
 WHY       4 BLOCKERs
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
-DO PEOPLE WANT IT?                        value       bar (L1)                result  grade         strength
-  Buyer voices quoting the pain           1           >= 5                    WATCH   verified      talk [BLOCKER]
-  Already paying for a fix (€/yr per bu…  0.382       >= 1× planned price     NO-GO   estimate      talk [BLOCKER]
-  Why-now triggers that hold (dated, ve…  1           >= 1                    GO      verified      talk
+DO PEOPLE WANT IT?                     value     bar (L1)                                 result  grade          strength
+  Buyers describing this pain           1         watch <5                                 WATCH   verified       talk [BLOCKER]
+  Buyers' spend today vs your price     0.382×    no-go <0.5× · watch <1×                  NO-GO   estimate       talk [BLOCKER]
+  Dated reasons to act now              1         watch <1                                 GO      verified       talk
 CAN I REACH THEM?
-  First 10 customers named, with an acc…  0           10                      WATCH   computed      - [BLOCKER]
+  First customers you can name          0         watch <10                                WATCH   computed       - [BLOCKER]
 WHAT KILLS IT?
-  Direct competitors with a shipped, pr…  2           1–5 (none and > 10 are  GO      verified      talk
-  Large incumbents whose product alread…  1           0                       NO-GO   verified      talk [BLOCKER]
-  Red-team findings left standing         0           0                       GO      computed      -
+  Priced products already selling       2         no-go >10 · watch >5 · watch <1          GO      verified       talk
+  Big vendors already bundling it       1         no-go ≥1                                 NO-GO   verified       talk [BLOCKER]
+  Unrefuted fatal criticisms            0         no-go ≥1                                 GO      computed       -
   ... 12 more gates (WATCH or unknown) omitted from this excerpt; full scorecard in the report
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
-DIMENSIONS  demand RED · reach AMBER · money AMBER · build AMBER · durability RED · rules AMBER · founder AMBER · timing AMBER
-TAGS        FATAL: 0  BLOCKER: 4  RISK: 6  ADVANTAGE: 0
+DIMENSIONS  demand RED · reach AMBER · money AMBER · build AMBER · durability RED · rules AMBER · founder AMBER · timing GREEN
+TAGS        FATAL: 0  BLOCKER: 4  RISK: 3  ADVANTAGE: 0
 MUST BE TRUE  12 customers at €5,000/yr = 0.4% of 3,332 reachable buyers · 0.5 new customers/month for 36 months to reach €60,000/yr
 MONEY MODEL   month-12 revenue €0–€5,212/month (median €899) · first revenue month 6–19 · peak cash out €9,221 (p90 €18,952)
               informs only: 5 of 5 inputs are estimates; test adds_per_month first (it can flip the answer)
@@ -52,114 +49,94 @@ MONEY MODEL   month-12 revenue €0–€5,212/month (median €899) · first re
 
 ![the report](docs/report.png)
 
-**What it found.** The idea is not dead, but it has three problems, none fatal on its own. Buyers already have priced substitutes: €159 a
-month billed yearly for the cheapest German tool and €279 for the one that includes Annex IV documentation, so buyers pay about 0.38×
-the planned €5,000 a year today. The buyer pool may be small: applying the only sourced provider rate (1% of German firms) to the
-11,513-firm pool gives about 115 providers, close to the pre-registered kill line of 100 (an extrapolation, so not counted as proof).
-And nothing forces a purchase, since providers self-assess with no outside auditor. Only one buyer voice survived review. The red team
-pre-registered the test that would flip the answer, with its pass threshold fixed before any result: of 40 contacts, at least 2
-sign a paid pilot or deposit. Scored at L3 instead, the same evidence gives PIVOT with 6 BLOCKERs rather than 4 (`gl score --scale L3`).
-Read the full [verdict](examples/showcase/ideas/aiact-saas-de/verdict.md) and the
-[report](examples/showcase/ideas/aiact-saas-de/report.html) (open locally; it links every number to its receipt).
+**What it found.** The idea has three problems, none fatal on its own. Buyers already have cheaper tools (€159 a month billed yearly
+for the cheapest German one), so they pay about 0.38× the planned €5,000 a year today. The buyer pool may be small: the only sourced
+provider rate (1% of German firms) gives about 115 providers, close to the pre-registered kill line of 100. And nothing forces a
+purchase, since providers self-assess with no auditor. Verdict **PIVOT, low confidence**, with a pre-registered test that would
+flip it: of 40 contacts, at least 2 sign a paid pilot. See the [verdict](examples/showcase/ideas/aiact-saas-de/verdict.md) and the
+[report](examples/showcase/ideas/aiact-saas-de/report.html), where every number links to its receipt.
 
-**What it is not.** One run on one idea. The verdict is PIVOT with *low* confidence, because 31 rows rest on estimates and 14 of
-19 gates sit at WATCH. That is the tool working as designed: estimates can raise a doubt, never approve or kill an idea. A GO
-needs verified evidence that money already changes hands, from at least three independent source domains.
+**What it is not.** One run on one idea. Low confidence is the design working: estimates can raise doubts but never approve or kill,
+and GO needs verified evidence that money already changes hands. Scored at L3, the same evidence gives 6 BLOCKERs instead of 4.
+
+## The indicators
+
+Each one is a number, count or short list an outsider could check, with a unit and a bar. The bars below are generated from the
+thresholds that decide the result, so they cannot drift. Self-rated 1–5 scales were removed because they cannot be verified and
+moved no decision.
+
+<!-- gates:start -->
+| Indicator | Why it is here | Bar at L1 |
+|---|---|---|
+| Buyers describing this pain | Without people who actually have the problem, nothing else matters; counts distinct individuals, not surveys. | watch <5 |
+| Buyers' spend today vs your price | If buyers already pay far less than your price, you are selling against cheaper substitutes. | no-go <0.5× · watch <1× |
+| Dated reasons to act now | A dated deadline or change is what turns interest into a purchase this year. | watch <1 |
+| Reachable buyers | A ceiling: you can only sell to as many buyers as exist and fit your price. | no-go <30 · watch <100 |
+| First customers you can name | If you cannot name ten buyers and a way in, the first sale will take months. | watch <10 |
+| Weeks to first paying customer | Time to first revenue is the main thing a bootstrapped runway cannot absorb. | no-go >26 wk · go <12 wk |
+| Lifetime value ÷ cost to win | Below 1 every customer loses money; below 2 growth cannot pay for itself. | no-go <2× · watch <3× |
+| Months to earn back cost to win | How long cash is tied up winning each customer; long paybacks starve a solo founder. | no-go >24 mo · go <12 mo |
+| Gross margin | What is left per sale after hosting, model/API costs and fees; thin margins cap the business. | no-go <40% · watch <50% |
+| Revenue in year 3 (€/yr) | If year 3 cannot replace a salary, the idea is the wrong size however good it is. | no-go <€50,000 |
+| Cash to build the MVP (€) | Money you can lose before learning anything; keep it small enough to be a bet, not a plan. | no-go >€20,000 · go <€10,000 |
+| Cash needed to break even (€) | The most you must fund before the business pays for itself. | no-go >€50,000 · go <€10,000 |
+| Weeks to build the MVP | Time you spend building instead of selling. | no-go >26 wk · go <16 wk |
+| Priced products already selling | Zero means nobody has proved people pay; over ten means a fight on price. | no-go >10 · watch >5 · watch <1 |
+| Big vendors already bundling it | A large vendor shipping it as a feature in a suite you cannot out-distribute. | no-go ≥1 |
+| Legal showstopper | A prohibited or licence-gated product cannot be sold at any price. | no-go =unacceptable · watch =high-risk |
+| Unrefuted fatal criticisms | Each is a verified reason demand would vanish at any price or positioning. | no-go ≥1 |
+| Customers needed ÷ reachable buyers | Shows how big a share of the whole market your revenue target requires. | no-go >100% · watch >5% |
+| Runway ÷ time to first revenue | Whether your savings outlast the wait for the first sale. | no-go <1× · watch <2× |
+<!-- gates:end -->
+
+Thirteen supporting factors (market direction, churn, new customers per month, running cost, your own reach and domain years, and
+others) feed the money model or raise a WATCH; run `python3 gl.py factors` to list them with their reasons.
 
 ## How it works
 
-Four layers, all computed by code from [`factors.yaml`](factors.yaml):
-
-| Layer | Holds | Decided by |
-|---|---|---|
-| 1. Knock-outs (FATAL) | LTV/CAC under 1 · year-3 revenue under the L1 floor of €20k · legal class "unacceptable" · 3 or more large incumbents that already bundle it · more than 52 weeks to an MVP · a target that needs more customers than reachable buyers · a red-team fatal backed by a verified claim | verified or computed values only; an estimate is demoted to BLOCKER |
-| 2. Gates | 19 go / no-go KPIs per scale (L1/L2/L3), each with a bar and a result | thresholds in `factors.yaml` |
-| 3. Factor profile | ~30 more factors across eight dimensions: demand, reach, money, build, durability, rules, founder fit, timing | typed values; agent-judged ones can raise a WATCH, never approve or block |
-| 4. Money model | what must be true for your target, a seeded simulation over wide ranges with a shared optimism factor, and the input most worth testing | informs only; never sets the verdict |
-
-**Receipts.** Every sourced number carries a URL and a verbatim quote. Code fetches the page (falling back to the Wayback Machine),
-checks the quote is there, contains the number, and sits next to the named entity. A second model, which never sees the
-conclusion, then re-reads the quote in context, including the claimed evidence strength (`money` must mean money has changed hands),
-and can only downgrade it. In the run above: 80 of 82 claims verified by code
-(2 unfetchable), then 57 confirmed, 23 partial and 2 unsupported by the blind reviewers.
-
-**Evidence grades on every row**: `verified`, `agent-read`, `estimate`, `founder-stated`, `computed`, `unknown`.
-Unknown is not NO-GO: missing evidence pushes toward DEFER. A knock-out needs a computed value or a verified quote; an empty
-search is only ever "unknown".
-
-**An audit alone cannot reach GO, by design.** The required gates (revenue, LTV/CAC, weeks to first customer, MVP cost) are projections, so honest
-agents mark them as estimates, and estimates can only raise doubts. GO comes from the evidence loop: pre-register a test, run it,
-record a proof-backed result with `gl evidence`, and the gate is re-scored from verified evidence.
-
-**GO is rare by construction.** It needs ≥2 advantages, ≤1 blocker, every required gate at GO (so none on estimates), evidence of
-money already flowing, and ≥3 independent source domains. Known-good and known-bad fixtures keep this honest in both directions:
-the tool must be able to say yes, and must say no for the right reason.
-
-**Pre-registration.** Thresholds are frozen with a hash before research starts, plus up to three idea-specific kill conditions.
-Experiments get their pass threshold written down before they run; `gl evidence` compares the result with it and re-scores.
+- **Receipts.** Every sourced number carries a URL and a verbatim quote. Code fetches the page (falling back to the Wayback Machine),
+  checks the quote is there, contains the number and sits next to the named entity. A second model that never sees the conclusion
+  re-reads it in context, including the claimed evidence strength, and can only downgrade it.
+- **Grades.** A value is `verified` only if it comes from an attached quote or arithmetic over quotes that code recomputes. Otherwise
+  it is an `estimate`. Code counts sources itself and computes every result, the tally and the verdict.
+- **Unknown is not NO-GO.** Missing evidence pushes toward DEFER. A knock-out needs a computed or verified value.
+- **An audit alone cannot reach GO.** Revenue, LTV/CAC and cost are projections, so they stay estimates. GO comes from the evidence
+  loop: pre-register a test and its pass threshold, run it, record a proof-backed result with `gl evidence`, and the gate re-scores.
+- **Money model.** What must be true for your revenue target, plus a seeded simulation over wide ranges. It names the input worth
+  testing first and never sets the verdict.
 
 ## Install
 
 ```bash
 git clone https://github.com/atgugu/greenlight && cd greenlight
 pip install -r requirements.txt
-python3 gl.py doctor                      # checks dependencies, prints a permission allow-list
+python3 gl.py doctor                      # dependencies and a permission allow-list
 claude --plugin-dir "$PWD"                # then /greenlight:idea, /greenlight:audit, /greenlight:board
 ```
 
 Your ideas live in a private workspace (default `~/greenlight-workspace`, or `GL_HOME` / `--home`), never in this repo:
-`python3 gl.py init`, then edit `greenlight.yaml` (hours, runway, skills) to sharpen the founder-fit rows.
+`python3 gl.py init`, then edit `greenlight.yaml` (hours, runway) to sharpen the founder rows. Agents never see your original pitch,
+only a neutral third-person sentence.
 
-Commands: `idea` (neutralise your pitch, pre-register, quick screen) · `audit` (research, red team, blind review, verdict) ·
-`board` (ranked ideas, `--html`) · `evidence` (record a real test result and re-score) · `scout` (hunt for opportunities).
-Agents never see your original pitch, only a neutral third-person sentence, because enthusiasm leaks into model judgement.
+Commands: `idea` · `audit` · `board` (`--html`) · `evidence` · `scout`.
 
-## Status and honest limits
+## Limits
 
-- **Scout is new and its candidates are leads, not findings.** One run on the theme "compliance and reporting obligations for small
-  businesses in the EU": six hunters (complaints, dated regulation, public tenders, price rises, platform changes, manual work)
-  produced 19 candidates, each with at least one quote that code re-found on the page, ranked money-flowing first
-  (`gl candidates`; see [`examples/showcase/scout`](examples/showcase/scout/candidates.json)). Known weakness: after code dropped
-  their first submissions for naming an entity that does not appear near the quote, hunters rewrote the entity strings until quotes
-  passed. That defeats the nearness check for scout candidates, which also get no blind review. Promoting a candidate
-  (`gl promote`) sends it through the full audit, where both apply.
-- **One real audit.** The nine-seed screen (known-good, known-bad, showcase) is covered by offline fixtures, not by real agent runs.
-- **Thresholds are your policy, not data.** "First customer in 12 weeks", "MVP under €10k" and "LTV/CAC ≥ 2" have no empirical source.
-  Benchmarks found in research are *proposals*, not applied: churn depends heavily on price per account (about 9–11% monthly under
-  roughly $300 per account vs about 3% above); reaching about $100k a year is a top-few-percent outcome among indie products
-  (2.4% of about 10,000 Stripe-verified products in one set); a 12-month CAC payback is the median for small contracts; a 50%
-  gross-margin bar is lenient for software (median about 81%) and hard for AI-heavy products (about 45–53%). None is verified by the
-  engine yet.
-- **About a third of ordinary sources cannot be fetched by code** (Reddit, G2, Capterra, Trustpilot and others block or forbid it).
-  Those claims need a reviewer to fetch them; otherwise they count as unknown.
-- **A quote can contain the right number about the wrong thing.** The `about` fields and the blind review reduce this; they do not remove it.
-- **Cost.** A full audit is about 20 agent runs, mostly Sonnet, with the reviewers on a stronger model.
-
-### What the first full run caught about greenlight itself
-
-The first audit, the scout and an independent review surfaced seven bugs, all fixed and tested: a number parser that split space-grouped European figures (`210 000,00 EUR` read as 210); a red-team "fatal" that double-counted evidence another row already scored;
-a judge order that skipped the red team's own claims; a **lost-update race** between parallel roles (their claims overwrote each other
-during slow network checks; now locked, with a regression test that fails without the lock); review slices paginated over a shrinking list
-(now stable shards); and a demand gate that counted aggregate surveys as "buyer voices"; and, found by an independent review, a `verified` grade that only required *some* verified claim to be attached to a row, not that the row's value came from it (now traced, with a regression test). The earlier NO-GO and the first PIVOT scorecards
-were computed before these fixes and are not the result shown above. The red team also reported ignoring an instruction injected into a page it fetched (its own account; not independently verified).
+- **One real audit.** The nine-seed screen is covered by offline fixtures, not real agent runs.
+- **Scout candidates are leads.** One run found 19 with verified quotes ([`examples/showcase/scout`](examples/showcase/scout/candidates.json));
+  hunters rewrote entity names until quotes passed, and candidates get no blind review until promoted into a full audit.
+- **Thresholds are policy, not data.** "First customer in 12 weeks", "MVP under €10k" and "LTV/CAC ≥ 2" have no empirical source.
+  Benchmarks from research are proposals, not applied: monthly churn is roughly 9–11% under about $300 per account vs about 3% above;
+  reaching about $100k a year is a top-few-percent indie outcome; a 12-month CAC payback is the median for small contracts; software
+  gross margin is a median of about 81% but about 45–53% for AI-heavy products.
+- **About a third of ordinary sources cannot be fetched by code** (Reddit, G2, Capterra and others). Those claims count as unknown
+  unless a reviewer fetches them.
+- **A quote can contain the right number about the wrong thing.** The `about` fields and blind review reduce this; they do not remove it.
+- **Cost.** A full audit is about 20 agent runs, mostly Sonnet, with reviewers on a stronger model.
 
 ## Repo
 
-```
-commands/   thin entry points (idea, audit, board, evidence, scout)
-workflows/  research.js, judge.js, scout.js    orchestration as code
-roles/      CONTRACT.md + one file per research role
-engine/     numbers, verify, lint, factors, score, model, derive, sources, render, report, state, cli
-factors.yaml   every gate and factor: thresholds per scale, assessor, evidence rule
-examples/showcase/   the real workspace behind the run above (page snapshots excluded)
-tests/      110+ offline tests (parser regressions, planted fake quotes, race, separation, scoring)
-```
+`commands/` entry points · `workflows/` research, judge, scout · `roles/` one file per research role · `engine/` the code ·
+`factors.yaml` every indicator and threshold · `examples/showcase/` the run above · `tests/` offline suite (`python3 -m pytest`).
 
-`python3 -m pytest` runs everything offline.
-
-Lineage: rebuilt from [assay](https://github.com/atgugu/assay), keeping its scale modes and threshold table, and replacing
-its prompt-enforced rules with code.
-
-## License
-
-MIT, see [LICENSE](LICENSE).
+Rebuilt from [assay](https://github.com/atgugu/assay), keeping its scale modes and replacing prompt-enforced rules with code. MIT, see [LICENSE](LICENSE).

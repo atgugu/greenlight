@@ -145,8 +145,8 @@ def test_l3_investor_gates_unknown():
 
 
 def test_agent_judged_profile_factor_never_blocks():
-    e = good_entries(); e["pain_acuity"] = {"value": 1, "claims": ["v0"]}
-    row = next(r for r in card(e)["rows"] if r["id"] == "pain_acuity")
+    e = good_entries(); e["better_by_x"] = {"value": 1, "assumptions": ["x"]}
+    row = next(r for r in card(e)["rows"] if r["id"] == "better_by_x")
     assert row["result"] == "WATCH" and row["tag"] == "RISK"
 
 

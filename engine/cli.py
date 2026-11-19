@@ -124,7 +124,7 @@ def cmd_brief(a):
             extra = " Allowed: " + ", ".join(map(str, f["values"])) + "."
         if str(f.get("unit", "")).startswith("enum:"):
             extra = " Allowed: " + f["unit"][5:].replace("|", ", ") + "."
-        bar = f" Bar at {scale}: {f['bar']}." if f.get("bar") else ""
+        bar = f" Bar at {scale}: {F.bar_text(f, scale)}." if f["kind"] == "gate" else ""
         auto = " (engine counts your verified claims tagged with this factor)" if f.get("count_claims") else ""
         L_.append(f"- `{fid}` — {f['label']}. Unit: {f.get('unit') or f.get('type', '')}.{bar}{extra}{auto}")
         skel[fid] = {"value": None, "claims": [], "note": ""}
@@ -501,12 +501,18 @@ def readme_block(h: Path, slug: str) -> str:
     return "```\n" + render.scorecard_text(card, reg, (card.get("scored_at") or "")[:10], abridged=True) + "\n```"
 
 
+G_START, G_END = "<!-- gates:start -->", "<!-- gates:end -->"
+
+
 def cmd_readme_sync(a):
-    """Dev tool: replace the README scorecard block with the abridged scorecard of the showcase idea."""
+    """Dev tool: regenerate the README's scorecard block (from the showcase idea) and indicator table (from factors.yaml)."""
     readme = Path(a.readme)
     text = readme.read_text(encoding="utf-8")
     i, j = text.index(SC_START) + len(SC_START), text.index(SC_END)
-    readme.write_text(text[:i] + "\n" + readme_block(_h(a), a.slug) + "\n" + text[j:], encoding="utf-8")
+    text = text[:i] + "\n" + readme_block(_h(a), a.slug) + "\n" + text[j:]
+    i, j = text.index(G_START) + len(G_START), text.index(G_END)
+    text = text[:i] + "\n" + gates_markdown("L1") + "\n" + text[j:]
+    readme.write_text(text, encoding="utf-8")
     print(f"updated {readme}")
 
 
@@ -655,10 +661,22 @@ def cmd_board(a):
     print("\nranked by: verdict class, then fewer failed gates, then fewer weeks to first customer")
 
 
+def gates_markdown(scale: str = "L1") -> str:
+    """The indicator table for the README, generated from factors.yaml so it cannot drift."""
+    reg = F.load()
+    rows = ["| Indicator | Why it is here | Bar at " + scale + " |", "|---|---|---|"]
+    for f in reg.gates(scale):
+        rows.append(f"| {f['label']} | {f['why']} | {F.bar_text(f, scale)} |")
+    return "\n".join(rows)
+
+
 def cmd_factors(a):
     reg = F.load()
+    if a.md:
+        print(gates_markdown(a.scale))
+        return
     for f in reg.applicable(a.scale):
-        print(f"{f['kind']:<8}{f['dimension']:<11}{f['assessor']:<11}{f['id']:<28}{f['label']}")
+        print(f"{f['kind']:<8}{f['dimension']:<11}{f['assessor']:<11}{f['label']:<36}{F.bar_text(f, a.scale) if f['kind'] == 'gate' else ''}")
 
 
 def cmd_doctor(a):
@@ -716,7 +734,7 @@ def main(argv=None):
     s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--log", action="store_true", help="append the verdict and open predictions to ledger.jsonl"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
     s = sp.add_parser("next"); s.add_argument("slug"); s.add_argument("--screen", action="store_true", help="quick screen: demand, market, rules only"); s.set_defaults(f=cmd_next)
     s = sp.add_parser("board"); s.add_argument("--html", action="store_true"); s.set_defaults(f=cmd_board)
-    s = sp.add_parser("factors"); s.add_argument("--scale", default="L1"); s.set_defaults(f=cmd_factors)
+    s = sp.add_parser("factors"); s.add_argument("--scale", default="L1"); s.add_argument("--md", action="store_true", help="markdown table of the gates"); s.set_defaults(f=cmd_factors)
     s = sp.add_parser("doctor"); s.set_defaults(f=cmd_doctor)
     a = p.parse_args(argv)
     return a.f(a) or 0

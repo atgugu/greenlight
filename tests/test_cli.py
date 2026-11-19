@@ -37,7 +37,6 @@ def result(quote="the Pro plan costs 49 EUR per user per month", value="49 EUR",
             "claims": [{"id": "c1", "url": "https://vendor.example.com/pricing", "quote": quote, "value": value,
                         "factor": "qualified_buyers", "strength": "money", "about": {"entity": "Pro plan", "unit": "per user per month"}}],
             "factors": {"qualified_buyers": {"value": 4200, "claims": ["c1"]},
-                        "buyer_tier": {"value": "small_business", "claims": ["c1"]},
                         "market_direction": {"value": None, "note": "searched Eurostat, nothing on direction"}}}
 
 
@@ -111,7 +110,7 @@ def test_board_ranks(ws, capsys):
 
 def test_answer_and_lint_verdict(ws, capsys):
     submit(ws, capsys, result()); cli.main(["score", "t1"]); capsys.readouterr()
-    cli.main(["answer", "t1", "would_use_it", "4"]); capsys.readouterr()
+    cli.main(["answer", "t1", "own_audience", "40"]); capsys.readouterr()
     vp = ws / "ideas/t1/verdict.md"
     vp.write_text("## Killer finding\nThe plan costs 49 EUR per user per month [c:market.c1].\n## Base rate\nx\n## Strongest case for\nx\n"
                   "## Strongest case against\nx\n## Next four weeks\nx\n## Cheapest experiment\nx\n")
@@ -324,3 +323,11 @@ def test_next_stops_when_a_role_keeps_failing_and_caps_judge_runs(ws, capsys):
     cli.main(["next", "t1"])
     out = json.loads(capsys.readouterr().out)
     assert out["action"] == "stop" and "judge already ran" in out["reason"]
+
+
+def test_readme_indicator_table_matches_registry():
+    """The README's indicator table is generated from factors.yaml; it must never drift."""
+    root = Path(__file__).resolve().parent.parent
+    text = (root / "README.md").read_text()
+    got = text[text.index(cli.G_START) + len(cli.G_START): text.index(cli.G_END)].strip("\n")
+    assert got == cli.gates_markdown("L1"), "README indicator table is stale: run `python3 gl.py --home examples/showcase readme-sync aiact-saas-de`"

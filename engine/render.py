@@ -16,8 +16,10 @@ def _val(v, unit) -> str:
             s = f"€{v:,.0f}"
         elif unit == "percent":
             s = f"{v:g}%"
+        elif unit == "share":
+            s = f"{v * 100:.2g}%"
         elif unit in ("ratio", "ratio_to_price", "multiple"):
-            s = f"{v:.3g}"
+            s = f"{v:.3g}×"
         else:
             s = f"{v:g}"
         return s
@@ -50,13 +52,13 @@ def scorecard_text(card: dict, reg: Registry, date: str = "", abridged: bool = F
         if not grp:
             continue
         if gid == grp[0]["group"] and gid == list(reg.groups)[0]:
-            out.append(f"{title:<42}{'value':<12}{'bar (' + card['scale'] + ')':<24}{'result':<8}{'grade':<14}strength")
+            out.append(f"{title:<39}{'value':<10}{'bar (' + card['scale'] + ')':<41}{'result':<8}{'grade':<15}strength")
         else:
             out.append(title)
         for r in grp:
             tag = f" [{r['tag']}]" if r["tag"] and r["result"] in ("NOGO", "WATCH") and r["tag"] != "RISK" else ""
-            out.append(f"  {r['label'][:37] + ('…' if len(r['label']) > 37 else ''):<40}{_val(r['value'], r['unit'])[:10]:<12}{(r['bar'] or '')[:22]:<24}"
-                       f"{RES[r['result']]:<8}{r['grade']:<14}{r['strength'] or '-'}{tag}")
+            out.append(f"  {r['label'][:36]:<38}{_val(r['value'], r['unit'])[:9]:<10}{(r['bar'] or '')[:40]:<41}"
+                       f"{RES[r['result']]:<8}{r['grade']:<15}{r['strength'] or '-'}{tag}")
     if omitted:
         out.append(f"  ... {omitted} more gates (WATCH or unknown) omitted from this excerpt; full scorecard in the report")
     out.append("─" * W)
