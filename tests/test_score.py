@@ -1,7 +1,7 @@
 import copy
 from engine import score, render
 from engine.factors import math_ok, match_band
-from tests.helpers import REG, IDEA, GOOD_CLAIMS, good_entries, claim
+from tests.helpers import REG, IDEA, GOOD_CLAIMS, good_entries, claim, _src
 
 
 def card(entries=None, claims=None, scale="L1"):
@@ -27,9 +27,38 @@ def test_missing_evidence_defers():
 
 
 def test_verified_fatal_is_no_go():
-    e = good_entries(); e["ltv_cac"] = {"value": 0.6, "claims": ["v3"]}
-    c = card(e)
+    e = good_entries(); e["ltv_cac"] = {"value": 0.6, "claims": ["bad"], "math": []}
+    c = card(e, claims=GOOD_CLAIMS + [_src("bad", None, "0.6")])
     assert c["verdict"] == "NO-GO" and c["tags"]["FATAL"] == 1
+
+
+def test_value_not_in_claim_is_not_verified():
+    """Regression: attaching any verified claim to an unrelated value used to make the row 'verified' (and able to kill)."""
+    e = good_entries(); e["ltv_cac"] = {"value": 0.6, "claims": ["v3"]}            # v3 is a buyer-voice claim about something else
+    c = card(e)
+    row = next(r for r in c["rows"] if r["id"] == "ltv_cac")
+    assert row["grade"] == "estimate" and row["tag"] != "FATAL" and c["verdict"] != "NO-GO"
+
+
+def test_math_must_trace_to_claims():
+    e = good_entries(); e["ltv_cac"] = {"value": 6.0, "claims": ["l1"], "math": [{"expr": "1200/200", "result": 6}]}   # 200 has no claim
+    assert next(r for r in card(e)["rows"] if r["id"] == "ltv_cac")["grade"] == "estimate"
+    e["ltv_cac"] = {"value": 6.0, "claims": ["l1", "l2"], "math": [{"expr": "1200/200", "result": 6}]}
+    assert next(r for r in card(e)["rows"] if r["id"] == "ltv_cac")["grade"] == "verified"
+
+
+def test_counted_rows_ignore_agent_numbers():
+    e = good_entries(); e["incumbent_bundles"] = {"value": 9, "note": "agent says nine"}
+    row = next(r for r in card(e)["rows"] if r["id"] == "incumbent_bundles")
+    assert row["value"] == 0                                                        # engine counted zero tagged claims
+
+
+def test_redteam_fatal_needs_flagged_verified_claim():
+    claims = GOOD_CLAIMS + [claim("rf1", "https://x.example.com/a", "redteam_open_fatals", fatal=True)]
+    row = next(r for r in card(good_entries(), claims=claims)["rows"] if r["id"] == "redteam_open_fatals")
+    assert row["value"] == 1 and row["tag"] == "FATAL"
+    claims = GOOD_CLAIMS + [claim("rf2", "https://x.example.com/b", "redteam_open_fatals", fatal=False)]
+    assert next(r for r in card(good_entries(), claims=claims)["rows"] if r["id"] == "redteam_open_fatals")["value"] == 0
 
 
 def test_estimate_cannot_kill_or_approve():
@@ -82,7 +111,7 @@ def test_support_check_can_only_downgrade():
 
 
 def test_bad_arithmetic_makes_value_unknown():
-    e = good_entries(); e["ltv_cac"] = {"value": 6.0, "claims": ["v3"], "math": [{"expr": "1200/200", "result": 60}]}
+    e = good_entries(); e["ltv_cac"] = {"value": 6.0, "claims": ["l1", "l2"], "math": [{"expr": "1200/200", "result": 60}]}
     row = next(r for r in card(e)["rows"] if r["id"] == "ltv_cac")
     assert row["result"] == "UNKNOWN" and "recompute" in row["note"]
 
@@ -102,9 +131,10 @@ def test_two_blockers_pivot():
 
 
 def test_scale_changes_result():
-    e = good_entries(); e["revenue_year3"] = {"value": 120000, "claims": ["v5"]}
-    assert card(e, scale="L1")["verdict"] == "GO"
-    c3 = card(e, scale="L3")
+    e = good_entries(); e["revenue_year3"] = {"value": 120000, "claims": ["r120"]}
+    cl = GOOD_CLAIMS + [_src("r120", None, "120000")]
+    assert card(e, claims=cl, scale="L1")["verdict"] == "GO"
+    c3 = card(e, claims=cl, scale="L3")
     assert c3["verdict"] in ("NO-GO", "PIVOT", "DEFER") and c3["verdict"] != "GO"
 
 

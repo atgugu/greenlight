@@ -5,7 +5,10 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any, Optional
 
+import re
+
 from .factors import Registry, bands_for, match_band, math_ok
+from .numbers import extract_numbers, rel_delta
 from .verify import registrable
 
 STRENGTH_RANK = {"talk": 1, "intent": 2, "money": 3}
@@ -32,24 +35,92 @@ def index_claims(claims: list[dict]) -> dict:
 
 # ---------- one factor ----------
 
-def entry_grade(f: dict, entry: Optional[dict], cidx: dict) -> str:
+UNIT_CONSTANTS = {1.0, 12.0, 52.0, 100.0, 1000.0, 365.0, 30.0, 4.33}
+
+
+def _claim_numbers(ids, cidx) -> list:
+    out = []
+    for i in ids:
+        c = cidx.get(i)
+        if c and claim_grade(c) in ("verified", "agent-read"):
+            for n in extract_numbers(re.sub(r"\s+", " ", str(c.get("value", "")))):
+                out.extend(n.values)
+    return out
+
+
+def _near(x: float, pool, tol: float = 0.01) -> bool:
+    for k in pool:
+        for kk in (k, k * 100, k / 100):
+            if kk == x or (kk and rel_delta(x, kk) <= tol):
+                return True
+    return False
+
+
+def traced_to_claims(entry: dict, cidx: dict, idea: Optional[dict] = None) -> bool:
+    """A row's value is 'verified' only if it IS a number from an attached verified claim, or is the result of recomputable
+    arithmetic whose every operand is a claim number, a planned price/target, an earlier math result, or a unit constant.
+    Attaching a verified claim to an unrelated value does not make the value verified."""
+    try:
+        v = float(entry["value"])
+    except (TypeError, ValueError):
+        return False
+    pool = _claim_numbers(entry.get("claims") or [], cidx)
+    if _near(v, pool):
+        return True
+    ops_ok = set(UNIT_CONSTANTS)
+    for k in ("price_eur_per_year", "target_revenue_eur"):
+        if idea and idea.get(k):
+            ops_ok.add(float(idea[k]))
+    results = []
+    last = None
+    for m in entry.get("math") or []:
+        try:
+            expr, res = m["expr"], float(m["result"])
+        except (KeyError, TypeError, ValueError):
+            return False
+        for n in extract_numbers(expr):
+            if not any(_near(x, pool) or x in ops_ok or any(rel_delta(x, r) <= 0.01 for r in results) for x in n.values):
+                return False
+        results.append(res)
+        last = res
+    return last is not None and rel_delta(v, last) <= 0.01
+
+
+def entry_grade(f: dict, entry: Optional[dict], cidx: dict, idea: Optional[dict] = None) -> str:
     if not entry or entry.get("value") is None:
         return "unknown"
     if entry.get("experiment"):
         return "verified" if entry.get("proof") else "founder-stated"
     if f["assessor"] == "founder":
         return "founder-stated"
-    if f["assessor"] == "computed" and not entry.get("claims") and not entry.get("assumptions"):
-        return entry.get("grade", "computed") if entry.get("grade") in GRADE_RANK else "computed"
+    if entry.get("grade") in GRADE_RANK and f["assessor"] == "computed" and not entry.get("claims") and not entry.get("assumptions"):
+        return entry["grade"]
+    if f.get("count_claims") and not entry.get("assumptions"):
+        return "verified" if entry.get("claims") else "computed"
     if entry.get("assumptions"):
         return "estimate"
     ids = entry.get("claims") or []
     grades = [claim_grade(cidx[i]) for i in ids if i in cidx]
-    if ids and grades and all(g == "verified" for g in grades):
+    if not ids or not grades:
+        return "estimate"
+    numeric = _isnum(entry.get("value"))
+    if numeric and not traced_to_claims(entry, cidx, idea):
+        return "estimate"          # value not shown to come from the attached evidence
+    if not numeric:
+        return "estimate" if f.get("kind") == "gate" else ("agent-read" if all(g in ("verified", "agent-read") for g in grades) else "estimate")
+    if all(g == "verified" for g in grades):
         return "verified"
-    if ids and grades and all(g in ("verified", "agent-read") for g in grades):
+    if all(g in ("verified", "agent-read") for g in grades):
         return "agent-read"
     return "estimate"
+
+
+def _isnum(x) -> bool:
+    try:
+        float(x)
+        return True
+    except (TypeError, ValueError):
+        return False
 
 
 def best_strength(entry: Optional[dict], cidx: dict) -> Optional[str]:
@@ -63,16 +134,17 @@ def best_strength(entry: Optional[dict], cidx: dict) -> Optional[str]:
     return best
 
 
-def evaluate_factor(f: dict, scale: str, entry: Optional[dict], cidx: dict, claims_by_factor: dict) -> dict:
+def evaluate_factor(f: dict, scale: str, entry: Optional[dict], cidx: dict, claims_by_factor: dict, idea: Optional[dict] = None) -> dict:
     row = {"id": f["id"], "label": f["label"], "group": f.get("group"), "dimension": f["dimension"],
            "kind": f["kind"], "assessor": f["assessor"], "unit": f.get("unit"), "bar": f.get("bar"),
            "value": None, "grade": "unknown", "result": "UNKNOWN", "tag": None, "strength": None,
            "claims": [], "capped": False, "note": ""}
     # computed count of distinct evidence sources for count_claims factors
     if f.get("count_claims"):
-        good = [c for c in claims_by_factor.get(f["id"], []) if claim_grade(c) in ("verified", "agent-read")]
+        good = [c for c in claims_by_factor.get(f["id"], []) if claim_grade(c) in ("verified", "agent-read")
+                and (f["count_claims"] != "fatal" or c.get("fatal"))]
         n = len({c.get("url") for c in good})
-        if n or entry is not None or claims_by_factor.get(f["id"]):
+        if n or entry is not None or claims_by_factor.get(f["id"]):   # tagged claims exist: measured, even if none verified
             entry = dict(entry or {})
             entry["value"] = n
             entry["claims"] = [c["id"] for c in good]
@@ -86,7 +158,7 @@ def evaluate_factor(f: dict, scale: str, entry: Optional[dict], cidx: dict, clai
     if value is None:
         return row
     row["value"] = value
-    grade = entry_grade(f, entry, cidx)
+    grade = entry_grade(f, entry, cidx, idea)
     row["grade"] = grade
     row["strength"] = best_strength(entry, cidx)
     # arithmetic must recompute
@@ -129,7 +201,7 @@ def evaluate(idea: dict, reg: Registry, factors_json: dict, claims: list[dict], 
     for c in claims:
         if c.get("factor"):
             by_factor.setdefault(c["factor"], []).append(c)
-    rows = [evaluate_factor(f, scale, factors_json.get(f["id"]), cidx, by_factor) for f in reg.applicable(scale)]
+    rows = [evaluate_factor(f, scale, factors_json.get(f["id"]), cidx, by_factor, idea) for f in reg.applicable(scale)]
     rows_by_id = {r["id"]: r for r in rows}
 
     # derived evidence-strength profile factor
@@ -153,7 +225,9 @@ def evaluate(idea: dict, reg: Registry, factors_json: dict, claims: list[dict], 
                 "rejected": sum(1 for c in claims if (c.get("check") or {}).get("status") in
                                 ("QUOTE_NOT_FOUND", "NUMBER_NOT_IN_QUOTE", "QUOTE_TOO_LONG", "ENTITY_NOT_NEAR")),
                 "unfetchable": sum(1 for c in claims if (c.get("check") or {}).get("status") == "UNFETCHABLE"),
-                "estimates": sum(1 for r in rows if r["grade"] == "estimate")}
+                "estimates": sum(1 for r in rows if r["grade"] == "estimate"),
+                "checkable": sum(1 for c in claims if (c.get("check") or {}).get("status") in ("VERIFIED", "UNFETCHABLE")),
+                "reviewed": sum(1 for c in claims if (c.get("check") or {}).get("status") in ("VERIFIED", "UNFETCHABLE") and c.get("support", "unchecked") != "unchecked")}
 
     required = [rows_by_id[i] for i in reg.required if i in rows_by_id]
     unknown_required = [r["id"] for r in required if r["result"] == "UNKNOWN"]

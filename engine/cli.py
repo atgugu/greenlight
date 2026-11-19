@@ -14,6 +14,8 @@ from . import model as M
 
 ROLE_ORDER = ["demand", "market", "competition", "channels", "economics", "build", "rules"]
 SCREEN_ROLES = ["demand", "market", "rules"]
+MAX_ATTEMPTS = 3
+MAX_JUDGE_RUNS = 2
 
 
 def _h(a) -> Path:
@@ -178,7 +180,8 @@ def cmd_submit(a):
     violations += _check_role(h, a.slug, role)
     with ST.lock(d):
         st = ST.read_json(d / "state.json", {"roles": {}})
-        st["roles"][role] = {"status": "done" if not violations else "needs_fix", "violations": len(violations), "at": ST.now()}
+        st["roles"][role] = {"status": "done" if not violations else "needs_fix", "violations": len(violations), "at": ST.now(),
+                             "attempts": (st["roles"].get(role, {}).get("attempts", 0) + 1) if violations else 0}
         ST.write_json(d / "state.json", st)
         claims = ST.read_json(d / "claims.json", [])
     mine = [c for c in claims if c.get("role") == role]
@@ -206,7 +209,7 @@ def cmd_claims(a):
             continue
         st = c["check"]["status"]
         out.append({"id": c["id"], "url": c["url"], "quote": c["quote"], "value": c["value"], "about": c.get("about", {}),
-                    "code_check": st, "must_fetch_yourself": st == "UNFETCHABLE"})
+                    "strength_claimed": c.get("strength", "talk"), "code_check": st, "must_fetch_yourself": st == "UNFETCHABLE"})
     _out(out[a.offset: a.offset + a.limit] if a.limit else out)
 
 
@@ -276,66 +279,56 @@ def cmd_lint_verdict(a):
 
 
 def cmd_experiment(a):
-    """Pre-register a real-world test: what will be measured and the pass threshold, fixed BEFORE it runs."""
+    """Pre-register a real-world test with its OWN metric and pass threshold, fixed before it runs."""
     h = _h(a)
-    reg = F.load()
-    if a.factor not in reg.factors:
-        raise SystemExit(f"unknown factor {a.factor}")
     d = ST.idea_dir(h, a.slug)
-    ex = ST.read_json(d / "experiments.json", [])
     from .factors import _holds
     _holds(a.pass_when, 0)  # validates the condition syntax
-    e = {"id": f"e{len(ex) + 1}", "text": a.text, "factor": a.factor, "pass": a.pass_when, "cost_eur": a.cost, "weeks": a.weeks,
-         "status": "open", "registered_at": ST.now()}
-    ex.append(e)
-    ST.write_json(d / "experiments.json", ex)
-    print(f"registered {e['id']}: {a.text} — pass if {a.factor} {a.pass_when} (fixed {e['registered_at'][:10]})")
+    with ST.lock(d):
+        ex = ST.read_json(d / "experiments.json", [])
+        e = {"id": f"e{len(ex) + 1}", "text": a.text, "metric": a.metric, "pass": a.pass_when, "cost_eur": a.cost, "weeks": a.weeks,
+             "status": "open", "registered_at": ST.now()}
+        ex.append(e)
+        ST.write_json(d / "experiments.json", ex)
+    print(f"registered {e['id']}: {a.text}\n  metric: {a.metric} — pass if {a.pass_when} (fixed {e['registered_at'][:10]})")
 
 
 def cmd_evidence(a):
+    """Two separate things, deliberately not conflated:
+    --experiment eN --value V  resolves a pre-registered experiment against ITS metric and threshold;
+    --factor F --value V       records a measured value for a scorecard row (proof-backed = verified)."""
     h = _h(a)
-    reg = F.load()
-    f = reg.factors.get(a.factor)
-    if not f:
-        raise SystemExit(f"unknown factor {a.factor}")
     d = ST.idea_dir(h, a.slug)
-    val = float(a.value) if a.value.replace(".", "", 1).replace("-", "", 1).isdigit() else a.value
-    with ST.lock(d):
-        entries = ST.read_json(d / "factors.json", {})
-        entries[a.factor] = {"value": val, "experiment": True, "strength": a.strength, "proof": a.proof, "note": a.note or "",
-                             "role": "experiment", "at": ST.now()}
-        ST.write_json(d / "factors.json", entries)
-    ex = ST.read_json(d / "experiments.json", [])
-    verdict = None
     from .factors import _holds
-    for e in ex:
-        if e["factor"] == a.factor and e["status"] == "open":
+    val = float(a.value) if a.value.replace(".", "", 1).replace("-", "", 1).isdigit() else a.value
+    if bool(a.experiment) == bool(a.factor):
+        raise SystemExit("give exactly one of --experiment <id> or --factor <factor id>")
+    if a.experiment:
+        with ST.lock(d):
+            ex = ST.read_json(d / "experiments.json", [])
+            e = next((x for x in ex if x["id"] == a.experiment), None)
+            if not e:
+                raise SystemExit(f"no experiment {a.experiment}")
             passed = _holds(e["pass"], val)
-            e.update(status="passed" if passed else "failed", resolved_at=ST.now(), result=val)
-            verdict = f"{e['id']} {'PASSED' if passed else 'FAILED'}: {a.factor} = {val} vs pre-registered '{e['pass']}' (fixed {e['registered_at'][:10]})"
-    ST.write_json(d / "experiments.json", ex)
+            e.update(status="passed" if passed else "failed", resolved_at=ST.now(), result=val, proof=a.proof, note=a.note)
+            ST.write_json(d / "experiments.json", ex)
+        print(f"{e['id']} {'PASSED' if passed else 'FAILED'}: {e['metric']} = {val} vs pre-registered '{e['pass']}' (fixed {e['registered_at'][:10]})")
+        print("Next: record what it means for the scorecard, e.g. `gl evidence --factor paying_today --value <ratio> --proof <file>`.")
+    else:
+        reg = F.load()
+        if a.factor not in reg.factors:
+            raise SystemExit(f"unknown factor {a.factor}")
+        with ST.lock(d):
+            entries = ST.read_json(d / "factors.json", {})
+            entries[a.factor] = {"value": val, "experiment": True, "strength": a.strength, "proof": a.proof, "note": a.note or "",
+                                 "role": "experiment", "at": ST.now()}
+            ST.write_json(d / "factors.json", entries)
+        print(f"recorded {a.factor} = {val}")
+        if not a.proof:
+            print("NOTE: no --proof given, so this counts as founder-stated and cannot approve or kill on its own")
     with (d / "evidence.jsonl").open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"at": ST.now(), "factor": a.factor, "value": val, "strength": a.strength, "proof": a.proof, "note": a.note}) + "\n")
-    print(verdict or "recorded (no open experiment on this factor)")
-    if not a.proof:
-        print("NOTE: no --proof given, so this counts as founder-stated and cannot approve or kill on its own")
-    a2 = argparse.Namespace(home=a.home, slug=a.slug, scale=None, log=a.log)
-    cmd_score(a2)
-
-
-def cmd_source(a):
-    from . import sources as SRC
-    if a.kind == "hn":
-        _out(SRC.hn_search(a.query, kind=a.tags, n=a.n))
-    elif a.kind == "ted":
-        _out(SRC.ted_search(a.query, limit=a.n))
-    elif a.kind == "eurostat":
-        flt = dict(kv.split("=", 1) for kv in (a.filter or []))
-        d = SRC.eurostat(a.query, **flt)
-        d["rows"] = d["rows"][: a.n * 5]
-        _out(d)
-    elif a.kind == "wayback":
-        print(SRC.wayback(a.query) or "no snapshot")
+        fh.write(json.dumps({"at": ST.now(), "experiment": a.experiment, "factor": a.factor, "value": val, "strength": a.strength, "proof": a.proof, "note": a.note}) + "\n")
+    cmd_score(argparse.Namespace(home=a.home, slug=a.slug, scale=None, log=a.log))
 
 
 def cmd_recheck(a):
@@ -354,6 +347,21 @@ def cmd_recheck(a):
         ST.write_json(d / "claims.json", cur)
     import collections
     print(dict(collections.Counter(r["status"] for r in results)))
+
+
+def cmd_source(a):
+    from . import sources as SRC
+    if a.kind == "hn":
+        _out(SRC.hn_search(a.query, kind=a.tags, n=a.n))
+    elif a.kind == "ted":
+        _out(SRC.ted_search(a.query, limit=a.n))
+    elif a.kind == "eurostat":
+        flt = dict(kv.split("=", 1) for kv in (a.filter or []))
+        d = SRC.eurostat(a.query, **flt)
+        d["rows"] = d["rows"][: a.n * 5]
+        _out(d)
+    elif a.kind == "wayback":
+        print(SRC.wayback(a.query) or "no snapshot")
 
 
 # ---------- score / board / next ----------
@@ -408,7 +416,7 @@ def cmd_score(a):
     if getattr(a, "log", False) and not a.scale:
         open_exp = [e for e in ST.read_json(d / "experiments.json", []) if e["status"] == "open"]
         ST.ledger_append(h, {"at": ST.now(), "idea": a.slug, "scale": card["scale"], "verdict": card["verdict"], "confidence": card["confidence"],
-                             "gates": card["gates"], "predictions": [{"id": e["id"], "factor": e["factor"], "pass": e["pass"]} for e in open_exp]})
+                             "gates": card["gates"], "predictions": [{"id": e["id"], "metric": e.get("metric"), "pass": e["pass"]} for e in open_exp]})
 
 
 def _evaluate_scale(h, slug, scale):
@@ -437,6 +445,9 @@ def cmd_next(a):
     gl = f"python3 {root}/gl.py --home {h}"
     if not (d / "prereg.json").exists():
         return _out({"action": "shell", "run": f"{gl} prereg {a.slug}", "why": "freeze thresholds before research"})
+    stuck = [r for r, v in st["roles"].items() if v["status"] == "needs_fix" and v.get("attempts", 1) >= MAX_ATTEMPTS]
+    if stuck:
+        return _out({"action": "stop", "reason": f"roles still failing checks after {MAX_ATTEMPTS} attempts: {', '.join(stuck)}; fix the role file or the evidence, do not loop"})
     todo = [r for r in (SCREEN_ROLES if a.screen else ROLE_ORDER) if r not in done]
     if todo:
         return _out({"action": "workflow", "name": "research", "args": {**base, "roles": todo}})
@@ -444,7 +455,13 @@ def cmd_next(a):
         return _out({"action": "shell", "run": f"{gl} score {a.slug}", "why": "screen evidence is in; compute the scorecard"})
     checkable = [c for c in claims if (c.get("check") or {}).get("status") in ("VERIFIED", "UNFETCHABLE")]
     pending = sum(1 for c in checkable if c.get("support", "unchecked") == "unchecked")
+    if (pending or "redteam" not in done) and st.get("judge_runs", 0) >= MAX_JUDGE_RUNS:
+        return _out({"action": "stop", "reason": f"judge already ran {MAX_JUDGE_RUNS} times; {pending} claims remain unreviewed. Score as is; the scorecard shows review coverage."})
     if pending or "redteam" not in done:
+        with ST.lock(d):
+            st2 = ST.read_json(d / "state.json", {"roles": {}})
+            st2["judge_runs"] = st2.get("judge_runs", 0) + 1
+            ST.write_json(d / "state.json", st2)
         return _out({"action": "workflow", "name": "judge", "args": {**base, "claimCount": len(checkable), "redteam": "redteam" not in done}})
     return _out({"action": "shell", "run": f"{gl} score {a.slug}", "why": "all evidence checked; compute the scorecard"})
 
@@ -683,9 +700,9 @@ def main(argv=None):
     s = sp.add_parser("show"); s.add_argument("slug"); s.set_defaults(f=cmd_show)
     s = sp.add_parser("lint-verdict"); s.add_argument("slug"); s.set_defaults(f=cmd_lint_verdict)
     s = sp.add_parser("report"); s.add_argument("slug"); s.add_argument("--pdf", action="store_true"); s.set_defaults(f=cmd_report)
-    s = sp.add_parser("experiment"); s.add_argument("slug"); s.add_argument("text"); s.add_argument("--factor", required=True)
+    s = sp.add_parser("experiment"); s.add_argument("slug"); s.add_argument("text"); s.add_argument("--metric", required=True, help='what is counted, e.g. "signed paid pilots out of 30 contacts"')
     s.add_argument("--pass", dest="pass_when", required=True, help='condition fixed now, e.g. ">=2"'); s.add_argument("--cost", type=float); s.add_argument("--weeks", type=float); s.set_defaults(f=cmd_experiment)
-    s = sp.add_parser("evidence"); s.add_argument("slug"); s.add_argument("--factor", required=True); s.add_argument("--value", required=True)
+    s = sp.add_parser("evidence"); s.add_argument("slug"); s.add_argument("--experiment"); s.add_argument("--factor"); s.add_argument("--value", required=True)
     s.add_argument("--strength", choices=["talk", "intent", "money"], default="intent"); s.add_argument("--proof"); s.add_argument("--note"); s.add_argument("--log", action="store_true"); s.set_defaults(f=cmd_evidence)
     s = sp.add_parser("source", help="keyless public sources (hn | ted | eurostat | wayback) whose rows code can re-check")
     s.add_argument("kind", choices=["hn", "ted", "eurostat", "wayback"]); s.add_argument("query", help="search text, Eurostat table code, or URL")

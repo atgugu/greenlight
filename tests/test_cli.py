@@ -139,16 +139,28 @@ def test_thin_about_is_flagged(ws, capsys):
     assert any(v["kind"] == "claim_about_thin" for v in out["violations"])
 
 
-def test_evidence_loop_resolves_preregistered_experiment_and_rescores(ws, capsys):
+def test_experiment_has_its_own_metric_and_does_not_touch_factors(ws, capsys):
+    """Regression: an experiment used to be tied to a factor, so '2 signed pilots' could be scored as a price ratio of 2."""
     submit(ws, capsys, result()); cli.main(["score", "t1"]); capsys.readouterr()
-    cli.main(["experiment", "t1", "30 contacts, paid pilot offer", "--factor", "paying_today", "--pass", ">=1"]); capsys.readouterr()
-    cli.main(["evidence", "t1", "--factor", "paying_today", "--value", "2.5", "--strength", "money", "--proof", "stripe-export.csv", "--note", "2 deposits", "--log"])
+    cli.main(["experiment", "t1", "30 contacts offered a paid pilot", "--metric", "signed paid pilots out of 30 contacts", "--pass", ">=2"]); capsys.readouterr()
+    before = (ws / "ideas/t1/factors.json").read_text()
+    cli.main(["evidence", "t1", "--experiment", "e1", "--value", "3", "--proof", "pilots.csv", "--log"])
     out = capsys.readouterr().out
-    assert "e1 PASSED" in out and "pre-registered" in out
+    assert "e1 PASSED" in out and "signed paid pilots" in out and "pre-registered" in out
+    assert (ws / "ideas/t1/factors.json").read_text() == before                  # the experiment result alone changes no scorecard row
+    cli.main(["evidence", "t1", "--factor", "paying_today", "--value", "2.5", "--strength", "money", "--proof", "stripe-export.csv", "--note", "3 deposits"])
+    capsys.readouterr()
     card = json.loads((ws / "ideas/t1/scorecard.json").read_text())
     row = next(r for r in card["rows"] if r["id"] == "paying_today")
     assert row["grade"] == "verified" and row["strength"] == "money" and row["result"] == "GO"
     assert (ws / "ledger.jsonl").read_text().strip()
+
+
+def test_evidence_needs_exactly_one_target(ws, capsys):
+    with pytest.raises(SystemExit):
+        cli.main(["evidence", "t1", "--value", "1"])
+    with pytest.raises(SystemExit):
+        cli.main(["evidence", "t1", "--value", "1", "--factor", "paying_today", "--experiment", "e1"])
 
 
 def test_evidence_without_proof_is_not_verified(ws, capsys):
@@ -298,3 +310,17 @@ def test_scout_dedups_against_existing_ideas_and_promote(ws, capsys):
     cli.main(["scout-submit", "tenders", str(_hunter_file(ws, [c2]))]); capsys.readouterr()
     cli.main(["promote", "tenders-1", "--price", "600"]); capsys.readouterr()
     assert (ws / "ideas/landlords-in-germany-pay-for-rent/idea.yaml").exists()
+
+
+def test_next_stops_when_a_role_keeps_failing_and_caps_judge_runs(ws, capsys):
+    d = ws / "ideas/t1"
+    cli.main(["prereg", "t1"]); capsys.readouterr()
+    (d / "state.json").write_text(json.dumps({"roles": {"demand": {"status": "needs_fix", "violations": 3, "attempts": 3}}}))
+    cli.main(["next", "t1"])
+    assert json.loads(capsys.readouterr().out)["action"] == "stop"
+    done = {r: {"status": "done", "violations": 0, "attempts": 0} for r in cli.ROLE_ORDER}
+    (d / "state.json").write_text(json.dumps({"roles": done, "judge_runs": 2}))
+    (d / "claims.json").write_text(json.dumps([{"id": "a.c1", "url": "u", "quote": "q", "value": "1", "check": {"status": "VERIFIED"}}]))
+    cli.main(["next", "t1"])
+    out = json.loads(capsys.readouterr().out)
+    assert out["action"] == "stop" and "judge already ran" in out["reason"]

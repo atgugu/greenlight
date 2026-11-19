@@ -5,7 +5,9 @@ from typing import Optional
 
 from .score import GRADE_RANK
 
-TARGET_YEAR = {"L1": 60_000, "L2": 500_000, "L3": 5_000_000}
+def _target_year(scale: str) -> float:
+    from . import factors as F
+    return float(F.load().raw.get("target_revenue_eur", {}).get(scale, 60_000))
 
 
 def _weakest(*grades: str) -> str:
@@ -23,20 +25,21 @@ def derive(idea: dict, profile: dict, entries: dict, grades: dict) -> dict:
     if runway and v("weeks_to_first_customer") is not None and v("mvp_weeks") is not None:
         months = (float(v("weeks_to_first_customer")) + float(v("mvp_weeks"))) * 12 / 52
         out["runway_vs_first_revenue"] = {
-            "value": round(float(runway) / months, 2), "grade": "computed",
+            "value": round(float(runway) / months, 2),
+            "grade": _weakest(grades.get("weeks_to_first_customer", "estimate"), grades.get("mvp_weeks", "estimate")),
             "math": [{"expr": f"{runway} / (({v('weeks_to_first_customer')} + {v('mvp_weeks')}) * 12 / 52)",
                       "result": round(float(runway) / months, 4)}],
             "note": f"runway {runway} months (profile) vs {months:.1f} months to first revenue"}
     # weekly hours
     hrs = profile.get("hours_per_week")
     if hrs and v("ops_hours_per_week") is not None:
-        out["hours_fit"] = {"value": round(float(v("ops_hours_per_week")) / float(hrs), 2), "grade": "computed",
+        out["hours_fit"] = {"value": round(float(v("ops_hours_per_week")) / float(hrs), 2), "grade": _weakest(grades.get("ops_hours_per_week", "estimate")),
                             "note": f"{v('ops_hours_per_week')} h/week needed vs {hrs} available"}
     # what must be true: customers needed vs reachable buyers
     price = idea.get("price_eur_per_year")
     buyers = v("qualified_buyers")
     if price and buyers:
-        target = idea.get("target_revenue_eur") or TARGET_YEAR[scale]
+        target = idea.get("target_revenue_eur") or _target_year(scale)
         need = target / float(price)
         ratio = need / float(buyers)
         out["customers_vs_buyers"] = {
@@ -75,5 +78,5 @@ def model_inputs(idea: dict, entries: dict, grades: dict):
              _weakest(grades.get("weeks_to_first_customer", "estimate"), grades.get("mvp_weeks", "estimate")), True)
     inp = {"adds_per_month": rng("new_customers_per_month"), "churn_monthly": rng("churn_monthly_pct", 0.01, True),
            "launch_weeks": lw, "fixed_monthly": rng("fixed_monthly_eur", 1.0, True), "mvp_cash": rng("mvp_cash_eur", 1.0, True)}
-    target = idea.get("target_revenue_eur") or TARGET_YEAR[idea.get("scale", "L1")]
+    target = idea.get("target_revenue_eur") or _target_year(idea.get("scale", "L1"))
     return inp, float(get("qualified_buyers")["value"]), float(price), float(target), [], notes

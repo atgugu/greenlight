@@ -5,26 +5,28 @@
  "verdict": "PIVOT",
  "confidence": "low",
  "reasons": [
-  "3 BLOCKERs"
+  "4 BLOCKERs"
  ],
  "tags": {
   "FATAL": 0,
-  "BLOCKER": 3,
+  "BLOCKER": 4,
   "RISK": 6,
   "ADVANTAGE": 0
  },
  "gates": {
-  "GO": 1,
-  "WATCH": 15,
+  "GO": 3,
+  "WATCH": 14,
   "NOGO": 2,
-  "UNKNOWN": 1
+  "UNKNOWN": 0
  },
  "receipts": {
   "verified": 60,
   "agent_read": 0,
   "rejected": 0,
   "unfetchable": 2,
-  "estimates": 30
+  "estimates": 31,
+  "checkable": 86,
+  "reviewed": 86
  },
  "source_domains": [
   "aiactgap.com",
@@ -63,9 +65,9 @@
   "durability": "red",
   "rules": "amber",
   "founder": "amber",
-  "timing": "green"
+  "timing": "amber"
  },
- "factors_assessed": 36,
+ "factors_assessed": 37,
  "factors_total": 50,
  "rows": [
   {
@@ -164,17 +166,15 @@
    "group": "reach",
    "dimension": "reach",
    "kind": "gate",
-   "assessor": "agent",
+   "assessor": "computed",
    "unit": "count",
    "bar": "10",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
+   "value": 0,
+   "grade": "computed",
+   "result": "WATCH",
+   "tag": "BLOCKER",
    "strength": null,
-   "claims": [
-    "channels.c8"
-   ],
+   "claims": [],
    "capped": false,
    "note": "Searched KI Bundesverband member directory, company sites and startup databases. Directory entries are names only (no headcount, no product type), Ailentis is listed with 1-10 staff in a startup database, Zuhlke is far above 250 staff, heiner.io is a solo consultant. No entity could be verified as a 10-250 staff software company with an AI feature and a public way in, so no count is claimed."
   },
@@ -344,21 +344,20 @@
    "group": "kills",
    "dimension": "durability",
    "kind": "gate",
-   "assessor": "agent",
+   "assessor": "computed",
    "unit": "count",
    "bar": "1–5 (none and > 10 are both bad)",
-   "value": 3,
-   "grade": "estimate",
-   "result": "WATCH",
+   "value": 2,
+   "grade": "verified",
+   "result": "GO",
    "tag": null,
    "strength": "talk",
    "claims": [
     "competition.c1",
     "competition.c1b",
-    "competition.c2",
-    "competition.c3"
+    "competition.c2"
    ],
-   "capped": true,
+   "capped": false,
    "note": "SimpleAct, Validaitor, flowgeist. flowgeist read via directory listing only (agent_read). Excluded: AICompliance Hub (Launching Soon), quote-only vendors (Saidot, Modulos, secjur, heyData), consultancies (Proliance, EuroAIGuard)."
   },
   {
@@ -367,22 +366,18 @@
    "group": "kills",
    "dimension": "durability",
    "kind": "gate",
-   "assessor": "agent",
+   "assessor": "computed",
    "unit": "count",
    "bar": "0",
-   "value": 3,
-   "grade": "estimate",
+   "value": 1,
+   "grade": "verified",
    "result": "NOGO",
    "tag": "BLOCKER",
    "strength": "talk",
    "claims": [
-    "competition.c5",
-    "competition.c6",
-    "competition.c7",
-    "competition.c8",
-    "competition.c9"
+    "competition.c6"
    ],
-   "capped": true,
+   "capped": false,
    "note": "Microsoft, OneTrust, Vanta. Revenue shown for OneTrust (c7) and Vanta (c9); Microsoft is far above 100M EUR. IBM not counted: product page does not name the EU AI Act."
   },
   {
@@ -411,21 +406,16 @@
    "group": "kills",
    "dimension": "durability",
    "kind": "gate",
-   "assessor": "agent",
+   "assessor": "computed",
    "unit": "count",
    "bar": "0",
    "value": 0,
-   "grade": "estimate",
-   "result": "WATCH",
+   "grade": "computed",
+   "result": "GO",
    "tag": null,
-   "strength": "talk",
-   "claims": [
-    "redteam.c4",
-    "redteam.c8",
-    "redteam.c9",
-    "redteam.c10"
-   ],
-   "capped": true,
+   "strength": null,
+   "claims": [],
+   "capped": false,
    "note": "Searched: Commission simplified SME form (unpublished), free Annex IV templates (Witness, covers skeleton only), RDG case law (BGH Smartlaw favourable, no AI ruling), German enforcement (KI-MIG in force). Price pressure, free partial substitute, scope narrowing and bundling are BLOCKER-level and scored on other rows. Nothing found that leaves no demand at any price."
   },
   {
@@ -468,7 +458,7 @@
    "unit": "ratio",
    "bar": ">= 2",
    "value": 1.53,
-   "grade": "computed",
+   "grade": "estimate",
    "result": "WATCH",
    "tag": "RISK",
    "strength": null,
@@ -506,15 +496,15 @@
    "unit": null,
    "bar": null,
    "value": 3,
-   "grade": "verified",
-   "result": "GO",
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
    "strength": "talk",
    "claims": [
     "demand.c10",
     "demand.c11"
    ],
-   "capped": false,
+   "capped": true,
    "note": "Visible vendor and open-source activity but no search-volume or buyer 'what tool' thread found."
   },
   {
@@ -527,8 +517,8 @@
    "unit": null,
    "bar": null,
    "value": "flat",
-   "grade": "verified",
-   "result": "GO",
+   "grade": "agent-read",
+   "result": "WATCH",
    "tag": null,
    "strength": "talk",
    "claims": [
@@ -549,7 +539,7 @@
     "market.c13",
     "market.c22"
    ],
-   "capped": false,
+   "capped": true,
    "note": "Enterprise count J62+J58.2 at 10-249 staff 2021 vs 2024 is down 5.5 percent, treated as flat; demand driver (AI use) is rising. Single end-point change."
   },
   {
@@ -598,8 +588,8 @@
    "unit": null,
    "bar": null,
    "value": "small_business",
-   "grade": "verified",
-   "result": "GO",
+   "grade": "agent-read",
+   "result": "WATCH",
    "tag": null,
    "strength": "talk",
    "claims": [
@@ -610,7 +600,7 @@
     "market.c5",
     "market.c6"
    ],
-   "capped": false,
+   "capped": true,
    "note": "Firms with 10-249 persons employed; owner or CTO signs a 5000 EUR per year tool."
   },
   {
@@ -820,15 +810,15 @@
    "unit": null,
    "bar": null,
    "value": "open",
-   "grade": "verified",
-   "result": "GO",
+   "grade": "agent-read",
+   "result": "WATCH",
    "tag": null,
    "strength": "talk",
    "claims": [
     "build.c1",
     "build.c9"
    ],
-   "capped": false,
+   "capped": true,
    "note": "AI Act text is public. Harmonised standards (paid, e.g. ISO/IEC 42001 CHF 225) are optional for an MVP; EUR-Lex fetch needed JavaScript so the law text was read via artificialintelligenceact.eu."
   },
   {
@@ -1053,12 +1043,12 @@
    "unit": "ratio",
    "bar": null,
    "value": 0.27,
-   "grade": "computed",
-   "result": "GO",
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
    "strength": null,
    "claims": [],
-   "capped": false,
+   "capped": true,
    "note": "8 h/week needed vs 30 available"
   },
   {
@@ -1071,7 +1061,7 @@
    "unit": null,
    "bar": null,
    "value": "yes",
-   "grade": "verified",
+   "grade": "agent-read",
    "result": "UNKNOWN",
    "tag": null,
    "strength": "talk",
@@ -1091,14 +1081,14 @@
    "unit": null,
    "bar": null,
    "value": 3,
-   "grade": "verified",
-   "result": "GO",
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
    "strength": "talk",
    "claims": [
     "demand.c6"
    ],
-   "capped": false,
+   "capped": true,
    "note": "Statutory obligation is durable, but dates already slipped once, relief for SMEs grew, and enforcement timing is uncertain."
   }
  ],
@@ -1228,7 +1218,7 @@
    }
   }
  },
- "scored_at": "2026-11-19T12:15:23Z",
+ "scored_at": "2026-11-19T12:23:02Z",
  "prereg": {
   "hash": "c7cc297915bab451",
   "unchanged": true

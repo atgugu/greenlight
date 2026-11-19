@@ -13,6 +13,9 @@ does the quote, in its context on the page, say what the claim says it says?
    - `partial`    right page and number, but a mismatch in one of them (e.g. a market-wide figure used for one segment,
                   2019 data presented as current, per-user price presented as per-company, TAM presented as SAM)
    - `unsupported` the quote does not say this, or the page is unrelated or contradicts it
+   Also judge `strength_claimed`: `money` means money has already changed hands (a priced product with customers, an awarded
+   contract, a fee actually paid); a list price alone, a stated intention or a complaint is NOT money. `intent` means someone stated
+   they would pay or a deadline binds them. If the label overstates what the quote shows, answer `partial` and say why.
 4. Be skeptical. When unsure between confirmed and partial, say partial. Do not try to be agreeable.
 5. Write `[{"id": "...", "support": "confirmed|partial|unsupported", "note": "<=20 words"}]` to `{WORK}/support.json`
    and run `{GLCMD} support {SLUG} {WORK}/support.json`. Reply with one line: how many in each category.

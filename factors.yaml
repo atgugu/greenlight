@@ -30,6 +30,9 @@ groups:
 # Gates that must be assessed for a verdict other than DEFER.
 required_gates: [buyer_voices, paying_today, qualified_buyers, weeks_to_first_customer, ltv_cac, revenue_year3, mvp_cash_eur]
 
+# Revenue the idea must reach by year 3 for each scale, for the 'what must be true' table. Owner policy.
+target_revenue_eur: {L1: 60000, L2: 500000, L3: 5000000}
+
 # Evidence strength a verified claim can carry, weakest first.
 strengths: [talk, intent, money]
 
@@ -108,7 +111,8 @@ factors:
     group: reach
     dimension: reach
     kind: gate
-    assessor: agent
+    assessor: computed
+    count_claims: true
     unit: count
     bands:
       L1: &named [{when: "<3", res: WATCH, tag: BLOCKER}, {when: "<10", res: WATCH, tag: RISK}, {when: else, res: GO}]
@@ -227,7 +231,8 @@ factors:
     group: kills
     dimension: durability
     kind: gate
-    assessor: agent
+    assessor: computed
+    count_claims: true
     unit: count
     bands:
       L1: &comp [{when: ">10", res: NOGO, tag: BLOCKER}, {when: ">5", res: WATCH, tag: RISK}, {when: "<1", res: WATCH, tag: RISK}, {when: else, res: GO}]
@@ -240,7 +245,8 @@ factors:
     group: kills
     dimension: durability
     kind: gate
-    assessor: agent
+    assessor: computed
+    count_claims: true
     unit: count
     bands:
       L1: &inc [{when: ">=3", res: NOGO, tag: FATAL}, {when: ">=1", res: NOGO, tag: BLOCKER}, {when: else, res: GO}]
@@ -266,7 +272,8 @@ factors:
     group: kills
     dimension: durability
     kind: gate
-    assessor: agent
+    assessor: computed
+    count_claims: fatal
     unit: count
     bands:
       L1: &rt [{when: ">=1", res: NOGO, tag: FATAL}, {when: else, res: GO}]

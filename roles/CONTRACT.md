@@ -29,7 +29,7 @@ You have only the neutral statement in your brief; ignore any enthusiasm or doub
   "claims": [
     {"id": "c1", "url": "https://...", "quote": "verbatim text copied from the page, at most 60 words",
      "value": "the number the quote supports, as written (e.g. 4,200 or 49 EUR or 12 percent)",
-     "factor": "one of your factor ids (or omit)", "strength": "talk | intent | money",
+     "factor": "one of your factor ids (or omit)", "strength": "talk | intent | money", "fatal": false,
      "about": {"entity": "who/what the number is about", "period": "2024", "unit": "per user per month", "geo": "DE"},
      "agent_read": false}
   ],
@@ -48,6 +48,10 @@ You have only the neutral statement in your brief; ignore any enthusiasm or doub
   `about.unit` names its part (for example "10-19 employees only").
 - `claims`: every number that matters needs a claim. The quote must be copied from the page text, not paraphrased, must
   contain the number, and must name or sit next to the entity it is about. Code fetches the page and rejects anything else.
+- `fatal`: only for the red team: `true` on a claim that evidences a fatal criticism (see roles/redteam.md). Code counts these.
+- Rows the engine COUNTS (it ignores any value you write): `buyer_voices`, `why_now_triggers`, `first_customers_named`,
+  `direct_competitors`, `incumbent_bundles`, `redteam_open_fatals`. Tag one claim per distinct source to the row; give
+  `"value": null` for these rows and say what you searched in `note`.
 - `strength`: `talk` = someone said it; `intent` = someone stated they would pay or a deadline binds them;
   `money` = money has already changed hands (a priced product with customers, an awarded contract, a salary for the manual work).
 - `factors.*.claims` = claims that directly support the value. If a value rests on unsourced inputs list them in
