@@ -2103,7 +2103,7 @@
    "domain": "simpleact.eu"
   },
   "support": "confirmed",
-  "support_note": "Professional €279/month billed annually, net excl. VAT per page."
+  "support_note": "Pricing page states Professional EUR 279/month billed annually, excl. VAT; list price, labelled talk correctly."
  },
  {
   "id": "redteam.c2",
@@ -2130,8 +2130,8 @@
    "fetched_at": "2026-11-19T11:45:34Z",
    "domain": "simpleact.eu"
   },
-  "support": "confirmed",
-  "support_note": "Starter up to 5 AI systems; Annex IV not in Starter, included in Professional."
+  "support": "partial",
+  "support_note": "Page confirms Starter: 5 AI systems; Annex IV only in Professional. Entity mislabeled Professional; page is EU-wide, not DE."
  },
  {
   "id": "redteam.c3",
@@ -2159,7 +2159,7 @@
    "domain": "witness-compliance.eu"
   },
   "support": "confirmed",
-  "support_note": "Witness free template, no sign-up, covers all nine Annex IV sections."
+  "support_note": "Witness page offers free Annex IV template covering all nine sections; live page, talk-level label fits."
  },
  {
   "id": "redteam.c4",
@@ -2187,7 +2187,7 @@
    "domain": "witness-compliance.eu"
   },
   "support": "confirmed",
-  "support_note": "50+ fields belong to paid Professional generator under upgrade path, not free template."
+  "support_note": "Page attributes 50+ fields to paid Professional-tier generator under Upgrade path, distinct from free template."
  },
  {
   "id": "redteam.c5",
@@ -2211,11 +2211,11 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T12:15:22Z",
+   "fetched_at": "2026-11-19T12:23:33Z",
    "domain": "aiactgap.com"
   },
   "support": "partial",
-  "support_note": "Page unreachable to me (DNS/404); context unverified, and Q1 2026 status may be stale."
+  "support_note": "Quote matches entity/period/unit, but page unreachable (DNS fail) so context unchecked; secondary site, status may be stale."
  },
  {
   "id": "redteam.c6",
@@ -2239,11 +2239,11 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T12:15:22Z",
+   "fetched_at": "2026-11-19T12:23:33Z",
    "domain": "aiactgap.com"
   },
   "support": "confirmed",
-  "support_note": "Live site DNS fails; wayback snapshot shows quote: Annex IV file is provider-only, deployers under Art 26."
+  "support_note": "Quote states deployers need no Annex IV file, Art. 26 duties instead; matches AI Act Art. 11/26. Page unreachable to me."
  },
  {
   "id": "redteam.c7",
@@ -2271,7 +2271,7 @@
    "domain": "artificialintelligenceact.eu"
   },
   "support": "confirmed",
-  "support_note": "Quote on page: Commission impact study (2021 IA), 5-15% of AI applications high-risk; year not stated on page."
+  "support_note": "Quote in context: Commission impact study (2021) estimated 5-15% of AI applications high-risk; EU-wide, applications not firms."
  },
  {
   "id": "redteam.c8",
@@ -2291,15 +2291,14 @@
   "check": {
    "id": "redteam.c8",
    "url": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
-   "via": "wayback",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T12:15:19Z",
+   "via": "direct",
+   "fetch": "BLOCKED",
+   "status": "UNFETCHABLE",
+   "note": "HTTP 403",
    "domain": "whitecase.com"
   },
   "support": "unsupported",
-  "support_note": "White & Case page 403, cache shows BLOCKED; quote unseen. Date matches FPF, a different source."
+  "support_note": "Page returned 403 to my fetch; could not confirm quote on page (must_fetch_yourself)."
  },
  {
   "id": "redteam.c9",
@@ -2327,7 +2326,7 @@
    "domain": "itrechtler.de"
   },
   "support": "confirmed",
-  "support_note": "Page states BNetzA is general market surveillance authority per § 2 Abs. 1 KI-MIG, in force 2026."
+  "support_note": "Page states BNetzA is general market surveillance authority under § 2 Abs. 1 KI-MIG, enacted July 2026."
  },
  {
   "id": "redteam.c10",
@@ -2355,7 +2354,7 @@
    "domain": "digitalisierungsrecht.eu"
   },
   "support": "confirmed",
-  "support_note": "Page reports BGH 9 Sep 2021 (I ZR 113/20, Smartlaw): software contract generation not unauthorized legal service under RDG."
+  "support_note": "BGH 09.09.2021 I ZR 113/20 (Smartlaw): software contract generation not unlawful legal service under RDG."
  },
  {
   "id": "redteam.c11",
@@ -2383,6 +2382,6 @@
    "domain": "artificialintelligenceact.eu"
   },
   "support": "partial",
-  "support_note": "Quote and 18% match; page does not state 2021 draft rules or EU geography for the 106 systems."
+  "support_note": "18% of 106 systems matches; page never states '2021 draft rules' period (only a March-2023 PDF link)."
  }
 ]

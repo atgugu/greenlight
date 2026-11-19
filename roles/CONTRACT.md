@@ -21,6 +21,10 @@ You have only the neutral statement in your brief; ignore any enthusiasm or doub
    `{GLCMD} submit {SLUG} {ROLE} {WORK}/{ROLE}.json`. If it reports violations, fix exactly those and submit again
    (at most twice more). Then reply with one line: the role, `ok` or `needs_fix`, and the violation count.
 
+**Never resubmit an earlier file.** If a result file for your role already exists in `{WORK}`, delete it and start fresh from the
+current brief and the current analyses in the workspace. Other roles' work may have changed since your last run; a file written
+against older evidence is stale even if it still passes the checks.
+
 ## Result JSON
 
 ```json
