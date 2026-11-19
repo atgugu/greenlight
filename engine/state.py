@@ -27,7 +27,7 @@ will_not_do: []              # e.g. [cold calling, enterprise sales, adult conte
 def home(explicit: Optional[str] = None) -> Path:
     p = explicit or os.environ.get("GL_HOME")
     if p:
-        return Path(p).expanduser()
+        return Path(p).expanduser().resolve()
     cwd = Path.cwd()
     for d in [cwd, *cwd.parents]:
         if (d / "greenlight.yaml").exists():

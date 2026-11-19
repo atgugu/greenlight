@@ -1,0 +1,11 @@
+# EXAMPLE founder profile for the showcase. Your own profile lives in your private workspace.
+# greenlight founder profile. Answers here feed founder-fit gates and the money model.
+# Everything is optional; unanswered items show as 'unknown', never as guesses.
+scale: L1                    # L1 replace-salary | L2 indie | L3 venture
+geo: EU27
+hours_per_week: 30         # hours you can give this
+runway_months: 9          # months you can live without income from it
+savings_eur: null
+skills: [python, ml, data]                   # e.g. [python, ml, sales, design]
+audience: []                 # communities / lists / networks you already reach
+will_not_do: []              # e.g. [cold calling, enterprise sales, adult content]

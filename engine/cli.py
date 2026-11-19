@@ -91,6 +91,43 @@ def cmd_verify(a):
     _out(V.verify_in_text(a.claim, page.text, [t for t in (a.context or "").split(",")]))
 
 
+def cmd_brief(a):
+    """Sanitized brief for a role: neutral statement, scale, price, kill conditions, factor rows. No pitch, no profile."""
+    h = _h(a)
+    reg = F.load()
+    idea = ST.load_idea(h, a.slug)
+    d = ST.idea_dir(h, a.slug)
+    pre = ST.read_json(d / "prereg.json", {})
+    scale = idea["scale"]
+    L_ = []
+    L_.append(f"# Brief — role `{a.role}` — idea `{a.slug}`\n")
+    L_.append(f"Neutral statement: {idea['neutral']}")
+    L_.append(f"Scale: {scale}   Geography: {idea.get('geo', 'EU27')}   Planned price per customer per year: "
+              f"{('€%s' % idea['price_eur_per_year']) if idea.get('price_eur_per_year') else 'not set (use a stated assumption and say so)'}")
+    if pre.get("kill_conditions"):
+        L_.append("\nPre-registered kill conditions (look for evidence on each, for and against):")
+        L_ += [f"- {k['text']}" for k in pre["kill_conditions"]]
+    L_.append("\n## Your rows (fill every one)\n")
+    skel = {}
+    for fid in F.role_factors(reg, a.role):
+        f = reg.factors[fid]
+        if scale not in f.get("scales", reg.raw["scales"]):
+            continue
+        extra = ""
+        if f.get("anchors"):
+            extra = " Scale 1-5: " + "; ".join(f"{k} = {v}" for k, v in f["anchors"].items()) + "."
+        if f.get("values"):
+            extra = " Allowed: " + ", ".join(map(str, f["values"])) + "."
+        if str(f.get("unit", "")).startswith("enum:"):
+            extra = " Allowed: " + f["unit"][5:].replace("|", ", ") + "."
+        bar = f" Bar at {scale}: {f['bar']}." if f.get("bar") else ""
+        auto = " (engine counts your verified claims tagged with this factor)" if f.get("count_claims") else ""
+        L_.append(f"- `{fid}` — {f['label']}. Unit: {f.get('unit') or f.get('type', '')}.{bar}{extra}{auto}")
+        skel[fid] = {"value": None, "claims": [], "note": ""}
+    L_.append("\n## Result skeleton\n\n```json\n" + json.dumps({"analysis": "## Base rate\n...", "claims": [], "factors": skel}, indent=1) + "\n```")
+    print("\n".join(L_))
+
+
 # ---------- submit (ingest + check) ----------
 
 def _check_role(h: Path, slug: str, role: str) -> list[dict]:
@@ -148,6 +185,40 @@ def cmd_submit(a):
     return 0
 
 
+def cmd_claims(a):
+    """Claims for the blind support check: what was claimed and quoted, never the conclusion drawn from it."""
+    h = _h(a)
+    d = ST.idea_dir(h, a.slug)
+    out = []
+    for c in ST.read_json(d / "claims.json", []):
+        if a.pending and c.get("support", "unchecked") != "unchecked":
+            continue
+        st = (c.get("check") or {}).get("status")
+        if st not in ("VERIFIED", "UNFETCHABLE"):
+            continue
+        out.append({"id": c["id"], "url": c["url"], "quote": c["quote"], "value": c["value"], "about": c.get("about", {}),
+                    "code_check": st, "must_fetch_yourself": st == "UNFETCHABLE"})
+    _out(out[a.offset: a.offset + a.limit] if a.limit else out)
+
+
+def cmd_support(a):
+    h = _h(a)
+    d = ST.idea_dir(h, a.slug)
+    verdicts = json.loads(sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8"))
+    by_id = {v["id"]: v for v in verdicts}
+    claims = ST.read_json(d / "claims.json", [])
+    n = 0
+    for c in claims:
+        v = by_id.get(c["id"])
+        if v and v.get("support") in ("confirmed", "partial", "unsupported"):
+            # the review can only downgrade a code-verified claim; it can upgrade nothing
+            c["support"] = v["support"]
+            c["support_note"] = v.get("note", "")
+            n += 1
+    ST.write_json(d / "claims.json", claims)
+    print(f"recorded {n} support verdicts")
+
+
 # ---------- score / board / next ----------
 
 def _evaluate(h: Path, slug: str):
@@ -197,18 +268,24 @@ def _evaluate_scale(h, slug, scale):
 
 def cmd_next(a):
     h = _h(a)
-    idea = ST.load_idea(h, a.slug)
+    ST.load_idea(h, a.slug)
     d = ST.idea_dir(h, a.slug)
+    root = str(Path(__file__).resolve().parent.parent)
     st = ST.read_json(d / "state.json", {"roles": {}})
     done = {r for r, v in st["roles"].items() if v["status"] == "done"}
+    claims = ST.read_json(d / "claims.json", [])
+    base = {"slug": a.slug, "root": root, "home": str(h)}
+    gl = f"python3 {root}/gl.py --home {h}"
     if not (d / "prereg.json").exists():
-        return _out({"action": "shell", "run": f"python3 {Path(__file__).resolve().parent.parent / 'gl.py'} prereg {a.slug}"})
+        return _out({"action": "shell", "run": f"{gl} prereg {a.slug}", "why": "freeze thresholds before research"})
     todo = [r for r in ROLE_ORDER if r not in done]
     if todo:
-        return _out({"action": "workflow", "name": "research", "args": {"slug": a.slug, "roles": todo}})
-    if "redteam" not in done:
-        return _out({"action": "workflow", "name": "judge", "args": {"slug": a.slug}})
-    return _out({"action": "shell", "run": f"python3 {Path(__file__).resolve().parent.parent / 'gl.py'} score {a.slug}"})
+        return _out({"action": "workflow", "name": "research", "args": {**base, "roles": todo}})
+    pending = sum(1 for c in claims if c.get("support", "unchecked") == "unchecked"
+                  and (c.get("check") or {}).get("status") in ("VERIFIED", "UNFETCHABLE"))
+    if pending or "redteam" not in done:
+        return _out({"action": "workflow", "name": "judge", "args": {**base, "claimCount": pending, "redteam": "redteam" not in done}})
+    return _out({"action": "shell", "run": f"{gl} score {a.slug}", "why": "all evidence checked; compute the scorecard"})
 
 
 RANK = {"GO": 0, "PIVOT": 1, "DEFER": 2, "NO-GO": 3}
@@ -278,7 +355,10 @@ def main(argv=None):
     s = sp.add_parser("fetch"); s.add_argument("url"); s.add_argument("--max-chars", type=int, default=20000); s.add_argument("--full", action="store_true")
     s.add_argument("--snapshot-to"); s.set_defaults(f=cmd_fetch)
     s = sp.add_parser("verify"); s.add_argument("--claims"); s.add_argument("--claim"); s.add_argument("--url"); s.add_argument("--context"); s.set_defaults(f=cmd_verify)
+    s = sp.add_parser("brief"); s.add_argument("slug"); s.add_argument("role"); s.set_defaults(f=cmd_brief)
     s = sp.add_parser("submit"); s.add_argument("slug"); s.add_argument("role"); s.add_argument("result", help="path to result JSON, or - for stdin"); s.set_defaults(f=cmd_submit)
+    s = sp.add_parser("claims"); s.add_argument("slug"); s.add_argument("--pending", action="store_true"); s.add_argument("--offset", type=int, default=0); s.add_argument("--limit", type=int, default=0); s.set_defaults(f=cmd_claims)
+    s = sp.add_parser("support"); s.add_argument("slug"); s.add_argument("file"); s.set_defaults(f=cmd_support)
     s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
     s = sp.add_parser("next"); s.add_argument("slug"); s.set_defaults(f=cmd_next)
     s = sp.add_parser("board"); s.set_defaults(f=cmd_board)

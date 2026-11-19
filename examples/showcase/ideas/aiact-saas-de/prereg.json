@@ -1,0 +1,372 @@
+{
+ "frozen_at": "2026-11-19T11:23:50Z",
+ "payload": {
+  "scale": "L1",
+  "gates": {
+   "buyer_voices": [
+    {
+     "when": "<3",
+     "res": "WATCH",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<5",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "paying_today": [
+    {
+     "when": "<0.5",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<1",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": ">=2",
+     "res": "GO",
+     "tag": "ADVANTAGE"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "why_now_triggers": [
+    {
+     "when": "<1",
+     "res": "WATCH",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": ">=2",
+     "res": "GO",
+     "tag": "ADVANTAGE"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "qualified_buyers": [
+    {
+     "when": "<30",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<100",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "first_customers_named": [
+    {
+     "when": "<3",
+     "res": "WATCH",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<10",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "weeks_to_first_customer": [
+    {
+     "when": ">26",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<6",
+     "res": "GO",
+     "tag": "ADVANTAGE"
+    },
+    {
+     "when": "<12",
+     "res": "GO"
+    },
+    {
+     "when": "else",
+     "res": "WATCH",
+     "tag": "RISK"
+    }
+   ],
+   "ltv_cac": [
+    {
+     "when": "<1",
+     "res": "NOGO",
+     "tag": "FATAL"
+    },
+    {
+     "when": "<2",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": ">=5",
+     "res": "GO",
+     "tag": "ADVANTAGE"
+    },
+    {
+     "when": "<3",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "cac_payback_months": [
+    {
+     "when": ">24",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<12",
+     "res": "GO"
+    },
+    {
+     "when": "else",
+     "res": "WATCH",
+     "tag": "RISK"
+    }
+   ],
+   "gross_margin_pct": [
+    {
+     "when": "<40",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<50",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "revenue_year3": [
+    {
+     "when": "<20000",
+     "res": "NOGO",
+     "tag": "FATAL"
+    },
+    {
+     "when": "<50000",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "mvp_cash_eur": [
+    {
+     "when": ">20000",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<2000",
+     "res": "GO",
+     "tag": "ADVANTAGE"
+    },
+    {
+     "when": "<10000",
+     "res": "GO"
+    },
+    {
+     "when": "else",
+     "res": "WATCH",
+     "tag": "RISK"
+    }
+   ],
+   "cash_to_breakeven_eur": [
+    {
+     "when": ">50000",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<10000",
+     "res": "GO"
+    },
+    {
+     "when": "else",
+     "res": "WATCH",
+     "tag": "RISK"
+    }
+   ],
+   "mvp_weeks": [
+    {
+     "when": ">52",
+     "res": "NOGO",
+     "tag": "FATAL"
+    },
+    {
+     "when": ">26",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<8",
+     "res": "GO",
+     "tag": "ADVANTAGE"
+    },
+    {
+     "when": "<16",
+     "res": "GO"
+    },
+    {
+     "when": "else",
+     "res": "WATCH",
+     "tag": "RISK"
+    }
+   ],
+   "direct_competitors": [
+    {
+     "when": ">10",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": ">5",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "<1",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "incumbent_bundles": [
+    {
+     "when": ">=3",
+     "res": "NOGO",
+     "tag": "FATAL"
+    },
+    {
+     "when": ">=1",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "legal_class": [
+    {
+     "when": "==unacceptable",
+     "res": "NOGO",
+     "tag": "FATAL"
+    },
+    {
+     "when": "==high-risk",
+     "res": "WATCH",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "redteam_open_fatals": [
+    {
+     "when": ">=1",
+     "res": "NOGO",
+     "tag": "FATAL"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "customers_vs_buyers": [
+    {
+     "when": ">1",
+     "res": "NOGO",
+     "tag": "FATAL"
+    },
+    {
+     "when": ">0.2",
+     "res": "WATCH",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": ">0.05",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ],
+   "runway_vs_first_revenue": [
+    {
+     "when": "<1",
+     "res": "NOGO",
+     "tag": "BLOCKER"
+    },
+    {
+     "when": "<2",
+     "res": "WATCH",
+     "tag": "RISK"
+    },
+    {
+     "when": "else",
+     "res": "GO"
+    }
+   ]
+  },
+  "required": [
+   "buyer_voices",
+   "paying_today",
+   "qualified_buyers",
+   "weeks_to_first_customer",
+   "ltv_cac",
+   "revenue_year3",
+   "mvp_cash_eur"
+  ]
+ },
+ "kill_conditions": [
+  {
+   "id": "k1",
+   "text": "Fewer than 100 German software companies with 10 to 250 staff have an AI Act obligation that applies before 2028"
+  },
+  {
+   "id": "k2",
+   "text": "Buyers can meet the obligation with a free official checklist or a law-firm template"
+  }
+ ],
+ "hash": "c7cc297915bab451"
+}

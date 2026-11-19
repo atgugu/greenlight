@@ -359,5 +359,5 @@ factors:
   - {id: would_stay_years, label: You would stay with it for years, dimension: founder, kind: profile, assessor: founder, type: scale5, question: "Could you stay with this problem and these customers for five years?", anchors: {1: "no", 3: "maybe", 5: "yes"}}
   - {id: hours_fit, label: Weekly hours needed vs hours you have, dimension: founder, kind: profile, assessor: computed, type: number, unit: ratio, bands: {all: [{when: ">1", res: WATCH, tag: BLOCKER}, {when: else, res: GO}]}}
 
-  - {id: trigger_dated, label: A dated trigger within 24 months, dimension: timing, kind: profile, assessor: agent, type: enum, values: [yes, no]}
+  - {id: trigger_dated, label: A dated trigger within 24 months, dimension: timing, kind: profile, assessor: agent, type: enum, values: ["yes", "no"]}
   - {id: hype_risk, label: Hype risk, dimension: timing, kind: profile, assessor: agent, type: scale5, anchors: {1: "attention spike, no substance", 3: "mixed", 5: "durable need"}}
