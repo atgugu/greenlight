@@ -133,16 +133,18 @@ def cmd_brief(a):
 
 def _check_role(h: Path, slug: str, role: str) -> list[dict]:
     d = ST.idea_dir(h, slug)
-    claims = ST.read_json(d / "claims.json", [])
-    mine = [c for c in claims if c.get("role") == role]
+    with ST.lock(d):
+        mine = [dict(c) for c in ST.read_json(d / "claims.json", []) if c.get("role") == role]
     if not mine:
         return []
-    results = V.check_claims(mine, snap_dir=d / "snapshots")
+    results = V.check_claims(mine, snap_dir=d / "snapshots")          # network: outside the lock
     by_id = {r["id"]: r for r in results}
-    for c in claims:
-        if c["id"] in by_id:
-            c["check"] = by_id[c["id"]]
-    ST.write_json(d / "claims.json", claims)
+    with ST.lock(d):
+        claims = ST.read_json(d / "claims.json", [])
+        for c in claims:
+            if c["id"] in by_id and c.get("role") == role:
+                c["check"] = by_id[c["id"]]
+        ST.write_json(d / "claims.json", claims)
     v = []
     for c in mine:
         st = by_id[c["id"]]["status"]
@@ -164,19 +166,20 @@ def cmd_submit(a):
     d = ST.idea_dir(h, a.slug)
     (d / "analysis").mkdir(parents=True, exist_ok=True)
     (d / "analysis" / f"{role}.md").write_text(result.get("analysis", ""), encoding="utf-8")
-    claims = ST.merge_claims(ST.read_json(d / "claims.json", []), result.get("claims") or [], role)
-    ST.write_json(d / "claims.json", claims)
-    factors = ST.read_json(d / "factors.json", {})
     allowed = set(F.role_factors(reg, role))
-    for fid, e in (result.get("factors") or {}).items():
-        if fid in allowed:
-            factors[fid] = dict(e, role=role)
-    ST.write_json(d / "factors.json", factors)
+    with ST.lock(d):
+        ST.write_json(d / "claims.json", ST.merge_claims(ST.read_json(d / "claims.json", []), result.get("claims") or [], role))
+        factors = ST.read_json(d / "factors.json", {})
+        for fid, e in (result.get("factors") or {}).items():
+            if fid in allowed:
+                factors[fid] = dict(e, role=role)
+        ST.write_json(d / "factors.json", factors)
     violations += _check_role(h, a.slug, role)
-    st = ST.read_json(d / "state.json", {"roles": {}})
-    st["roles"][role] = {"status": "done" if not violations else "needs_fix", "violations": len(violations), "at": ST.now()}
-    ST.write_json(d / "state.json", st)
-    claims = ST.read_json(d / "claims.json", [])
+    with ST.lock(d):
+        st = ST.read_json(d / "state.json", {"roles": {}})
+        st["roles"][role] = {"status": "done" if not violations else "needs_fix", "violations": len(violations), "at": ST.now()}
+        ST.write_json(d / "state.json", st)
+        claims = ST.read_json(d / "claims.json", [])
     mine = [c for c in claims if c.get("role") == role]
     summary = {k: sum(1 for c in mine if (c.get("check") or {}).get("status") == k) for k in
                ("VERIFIED", "UNFETCHABLE", "QUOTE_NOT_FOUND", "NUMBER_NOT_IN_QUOTE", "ENTITY_NOT_NEAR")}
@@ -207,16 +210,17 @@ def cmd_support(a):
     d = ST.idea_dir(h, a.slug)
     verdicts = json.loads(sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8"))
     by_id = {v["id"]: v for v in verdicts}
-    claims = ST.read_json(d / "claims.json", [])
     n = 0
-    for c in claims:
-        v = by_id.get(c["id"])
-        if v and v.get("support") in ("confirmed", "partial", "unsupported"):
-            # the review can only downgrade a code-verified claim; it can upgrade nothing
-            c["support"] = v["support"]
-            c["support_note"] = v.get("note", "")
-            n += 1
-    ST.write_json(d / "claims.json", claims)
+    with ST.lock(d):
+        claims = ST.read_json(d / "claims.json", [])
+        for c in claims:
+            v = by_id.get(c["id"])
+            if v and v.get("support") in ("confirmed", "partial", "unsupported"):
+                # the review can only downgrade a code-verified claim; it can upgrade nothing
+                c["support"] = v["support"]
+                c["support_note"] = v.get("note", "")
+                n += 1
+        ST.write_json(d / "claims.json", claims)
     print(f"recorded {n} support verdicts")
 
 
@@ -227,10 +231,11 @@ def cmd_answer(a):
     if not f or f["assessor"] != "founder":
         raise SystemExit(f"{a.factor} is not a founder factor; run `gl factors` and look for assessor=founder")
     d = ST.idea_dir(h, a.slug)
-    entries = ST.read_json(d / "factors.json", {})
     val = float(a.value) if a.value.replace(".", "", 1).isdigit() else a.value
-    entries[a.factor] = {"value": val, "note": a.note or "", "role": "founder", "at": ST.now()}
-    ST.write_json(d / "factors.json", entries)
+    with ST.lock(d):
+        entries = ST.read_json(d / "factors.json", {})
+        entries[a.factor] = {"value": val, "note": a.note or "", "role": "founder", "at": ST.now()}
+        ST.write_json(d / "factors.json", entries)
     print(f"recorded {a.factor} = {val}")
 
 
@@ -290,10 +295,11 @@ def cmd_evidence(a):
         raise SystemExit(f"unknown factor {a.factor}")
     d = ST.idea_dir(h, a.slug)
     val = float(a.value) if a.value.replace(".", "", 1).replace("-", "", 1).isdigit() else a.value
-    entries = ST.read_json(d / "factors.json", {})
-    entries[a.factor] = {"value": val, "experiment": True, "strength": a.strength, "proof": a.proof, "note": a.note or "",
-                         "role": "experiment", "at": ST.now()}
-    ST.write_json(d / "factors.json", entries)
+    with ST.lock(d):
+        entries = ST.read_json(d / "factors.json", {})
+        entries[a.factor] = {"value": val, "experiment": True, "strength": a.strength, "proof": a.proof, "note": a.note or "",
+                             "role": "experiment", "at": ST.now()}
+        ST.write_json(d / "factors.json", entries)
     ex = ST.read_json(d / "experiments.json", [])
     verdict = None
     from .factors import _holds
@@ -325,6 +331,24 @@ def cmd_source(a):
         _out(d)
     elif a.kind == "wayback":
         print(SRC.wayback(a.query) or "no snapshot")
+
+
+def cmd_recheck(a):
+    """Re-verify every claim from scratch (repairs state after any interrupted or racing run)."""
+    h = _h(a)
+    d = ST.idea_dir(h, a.slug)
+    with ST.lock(d):
+        claims = ST.read_json(d / "claims.json", [])
+    results = V.check_claims(claims, snap_dir=d / "snapshots")
+    by_id = {r["id"]: r for r in results}
+    with ST.lock(d):
+        cur = ST.read_json(d / "claims.json", [])
+        for c in cur:
+            if c["id"] in by_id:
+                c["check"] = by_id[c["id"]]
+        ST.write_json(d / "claims.json", cur)
+    import collections
+    print(dict(collections.Counter(r["status"] for r in results)))
 
 
 # ---------- score / board / next ----------
@@ -529,6 +553,7 @@ def main(argv=None):
     s = sp.add_parser("source", help="keyless public sources (hn | ted | eurostat | wayback) whose rows code can re-check")
     s.add_argument("kind", choices=["hn", "ted", "eurostat", "wayback"]); s.add_argument("query", help="search text, Eurostat table code, or URL")
     s.add_argument("--tags", default="comment"); s.add_argument("-n", type=int, default=10); s.add_argument("--filter", action="append", help="Eurostat filter k=v"); s.set_defaults(f=cmd_source)
+    s = sp.add_parser("recheck"); s.add_argument("slug"); s.set_defaults(f=cmd_recheck)
     s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--log", action="store_true", help="append the verdict and open predictions to ledger.jsonl"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
     s = sp.add_parser("next"); s.add_argument("slug"); s.add_argument("--screen", action="store_true", help="quick screen: demand, market, rules only"); s.set_defaults(f=cmd_next)
     s = sp.add_parser("board"); s.add_argument("--html", action="store_true"); s.set_defaults(f=cmd_board)

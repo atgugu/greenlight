@@ -1,6 +1,8 @@
 """Workspace layout and file IO. The workspace is private to the user and lives outside the repo."""
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import hashlib
 import json
 import os
@@ -125,3 +127,16 @@ def prereg_hash(obj: dict) -> str:
 def ledger_append(h: Path, row: dict) -> None:
     with (h / "ledger.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+@contextlib.contextmanager
+def lock(d: Path):
+    """Exclusive lock on an idea directory. Parallel roles call `gl submit` concurrently; every read-modify-write of
+    claims.json / factors.json / state.json must happen inside this lock and be short (no network inside)."""
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / ".lock", "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)

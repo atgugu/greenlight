@@ -581,11 +581,12 @@
   "role": "channels"
  },
  "redteam_open_fatals": {
-  "value": 2,
+  "value": 0,
   "claims": [
-   "redteam.c1",
-   "redteam.c2",
-   "redteam.c3"
+   "redteam.c4",
+   "redteam.c8",
+   "redteam.c9",
+   "redteam.c10"
   ],
   "math": [
    {
@@ -593,7 +594,7 @@
     "result": 3348
    }
   ],
-  "note": "Counted: feature-parity German tool priced below plan (c1,c2); free Annex IV template (c3). Not counted: SME simplification (form not confirmed published), 5-15% scope (market arithmetic keeps count above 100), incumbent bundling (scored on its own row). Searched Secureframe/Drata pages (404/blocked), Commission simplified form (not found).",
+  "note": "Searched: Commission simplified SME form (unpublished), free Annex IV templates (Witness, covers skeleton only), RDG case law (BGH Smartlaw favourable, no AI ruling), German enforcement (KI-MIG in force). Price pressure, free partial substitute, scope narrowing and bundling are BLOCKER-level and scored on other rows. Nothing found that leaves no demand at any price.",
   "role": "redteam"
  },
  "new_customers_per_month": {

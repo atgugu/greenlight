@@ -196,3 +196,30 @@ def test_bad_range_flagged(ws, capsys):
     r = result(); r["factors"]["qualified_buyers"]["range"] = [5000, 6000]
     out = submit(ws, capsys, r)
     assert any(v["kind"] == "bad_range" for v in out["violations"])
+
+
+def test_parallel_submits_do_not_lose_updates(ws, capsys, monkeypatch):
+    """Regression: parallel roles used to overwrite each other's claims.json (read, slow network check, write)."""
+    import threading, time
+    real = V.check_claims
+    def slow(claims, snap_dir=None, fetcher=None, workers=8):
+        time.sleep(0.15)                       # widen the old read-modify-write window
+        return real(claims, snap_dir=snap_dir, fetcher=fetcher, workers=workers)
+    monkeypatch.setattr(V, "check_claims", slow)
+    roles = {"market": "qualified_buyers", "demand": "buyer_voices", "build": "mvp_cash_eur", "channels": "weeks_to_first_customer", "rules": "legal_class"}
+    def mk(role, fid):
+        a = good_analysis().replace("[c:c1]", "[c:c1]")
+        facs = {f: {"value": None, "note": "none"} for f in __import__("engine.factors", fromlist=["x"]).role_factors(__import__("engine.factors", fromlist=["x"]).load(), role)}
+        facs[fid] = {"value": 3, "claims": ["c1"]}
+        r = {"analysis": a, "claims": [{"id": "c1", "url": f"https://v{role}.example.com/p", "quote": "the Pro plan costs 49 EUR per user per month",
+                                         "value": "49 EUR", "factor": fid, "strength": "money", "about": {"entity": "Pro plan", "unit": "per user per month"}}], "factors": facs}
+        p = ws / f"{role}.json"; p.write_text(json.dumps(r)); return p
+    paths = {r: mk(r, f) for r, f in roles.items()}
+    ts = [threading.Thread(target=cli.main, args=(["submit", "t1", r, str(p)],)) for r, p in paths.items()]
+    [t.start() for t in ts]; [t.join() for t in ts]
+    claims = json.loads((ws / "ideas/t1/claims.json").read_text())
+    assert len(claims) == 5 and all(c["check"]["status"] == "VERIFIED" for c in claims), [(c["id"], c.get("check")) for c in claims]
+    st = json.loads((ws / "ideas/t1/state.json").read_text())
+    assert set(st["roles"]) == set(roles)
+    facs = json.loads((ws / "ideas/t1/factors.json").read_text())
+    assert all(f in facs for f in roles.values())
