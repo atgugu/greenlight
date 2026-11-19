@@ -17,7 +17,7 @@ def _val(v, unit) -> str:
         elif unit == "percent":
             s = f"{v:g}%"
         elif unit in ("ratio", "ratio_to_price", "multiple"):
-            s = f"{v:.2f}".rstrip("0").rstrip(".")
+            s = f"{v:.3g}"
         else:
             s = f"{v:g}"
         return s

@@ -1,330 +1,217 @@
 [
  {
-  "id": "demand.c1",
-  "url": "https://gdpr.eu/2019-small-business-survey/",
-  "quote": "over half of small businesses report spending between €1,000 and €50,000 on GDPR compliance, including consultants and technology",
-  "value": "50,000 EUR",
-  "strength": "money",
-  "about": {
-   "entity": "small businesses",
-   "period": "2019",
-   "unit": "EUR one-off",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "demand",
-  "check": {
-   "id": "demand.c1",
-   "url": "https://gdpr.eu/2019-small-business-survey/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:30:29Z",
-   "domain": "gdpr.eu"
-  }
- },
- {
-  "id": "demand.c2",
-  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/",
-  "quote": "the new application dates would be 2 December 2027 for stand-alone high-risk AI systems and 2 August 2028 for high-risk AI systems embedded in products",
-  "value": "2027",
-  "strength": "intent",
-  "about": {
-   "entity": "high-risk AI systems",
-   "period": "2027-12-02",
-   "unit": "application date",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "factor": "why_now_triggers",
-  "role": "demand",
-  "check": {
-   "id": "demand.c2",
-   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/",
-   "via": "wayback",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:33:37Z",
-   "domain": "europa.eu"
-  }
- },
- {
-  "id": "demand.c3",
-  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/",
-  "quote": "reduces the grace period for providers to implement transparency solutions for artificially generated content from 6 months to 3 months, with the new deadline set on 2 December 2026",
-  "value": "2026",
-  "strength": "intent",
-  "about": {
-   "entity": "providers",
-   "period": "2026-12-02",
-   "unit": "deadline",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "factor": "why_now_triggers",
-  "role": "demand",
-  "check": {
-   "id": "demand.c3",
-   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/",
-   "via": "wayback",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:33:37Z",
-   "domain": "europa.eu"
-  }
- },
- {
-  "id": "demand.c4",
-  "url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act",
-  "quote": "The AI Omnibus therefore extends the timeline to 2 December 2027 for high-risk AI systems and 2 August 2028 for AI embedded in products",
-  "value": "2027",
-  "strength": "intent",
-  "about": {
-   "entity": "AI Omnibus",
-   "period": "2027-12-02",
-   "unit": "application date",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "demand",
-  "check": {
-   "id": "demand.c4",
-   "url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:27:58Z",
-   "domain": "europa.eu"
-  }
- },
- {
-  "id": "demand.c5",
-  "url": "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI",
-  "quote": "Von den Unternehmen, die betroffen sind oder das prüfen, rechnen 89 Prozent mit einem hohen Umsetzungsaufwand, 51 Prozent sogar mit einem sehr hohen.",
-  "value": "89",
+  "id": "economics.c1",
+  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+  "quote": "Median annual customer churn = 8% ~ 0.69 monthly",
+  "value": "0.69",
+  "factor": "churn_monthly_pct",
   "strength": "talk",
   "about": {
-   "entity": "Unternehmen",
-   "period": "2026",
-   "unit": "percent expecting high implementation effort",
-   "geo": "DE"
+   "entity": "customer churn",
+   "period": "2015",
+   "unit": "percent per month customer churn",
+   "geo": "global"
   },
   "agent_read": false,
-  "factor": "buyer_voices",
-  "role": "demand",
+  "role": "economics",
   "check": {
-   "id": "demand.c5",
-   "url": "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI",
+   "id": "economics.c1",
+   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:26:59Z",
-   "domain": "bitkom.org"
-  }
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "pointnine.com"
+  },
+  "support": "partial",
+  "support_note": "Annual 8% ~0.69%/mo correct, but Pacific Crest 2014 survey, mostly US, mid/enterprise firms >$2.5M revenue, not global."
  },
  {
-  "id": "demand.c6",
-  "url": "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI",
-  "quote": "37 Prozent der Unternehmen gehen davon aus, als Anwender vom AI Act betroffen zu sein, nach 23 Prozent im Vorjahr.",
-  "value": "37",
+  "id": "economics.c2",
+  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+  "quote": "median monthly user churn = 5.4% ~ 46.% annual",
+  "value": "5.4%",
+  "factor": "churn_monthly_pct",
   "strength": "talk",
   "about": {
-   "entity": "Unternehmen",
-   "period": "2026",
-   "unit": "percent expecting to be affected as AI users",
-   "geo": "DE"
+   "entity": "user churn",
+   "period": "2015",
+   "unit": "percent per month user churn",
+   "geo": "global"
   },
   "agent_read": false,
-  "factor": "education_needed",
-  "role": "demand",
+  "role": "economics",
   "check": {
-   "id": "demand.c6",
-   "url": "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI",
+   "id": "economics.c2",
+   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:26:59Z",
-   "domain": "bitkom.org"
-  }
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "pointnine.com"
+  },
+  "support": "partial",
+  "support_note": "5.4% monthly user churn correct, but small Baremetrics open-startup SMB sample (ACV $552), not global benchmark."
  },
  {
-  "id": "demand.c7",
-  "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
-  "quote": "Von den Unternehmen, die erwarten unter die EU-Regulierung zu fallen, gehen 93 Prozent davon aus, dass das für sie einen hohen Aufwand bedeutet: 49 Prozent rechnen mit sehr hohem Aufwand, 44 Prozent mit eher hohem Aufwand.",
-  "value": "93",
+  "id": "economics.c3",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "Sub-$5K ACV: 11-month median.",
+  "value": "11",
+  "factor": "cac_payback_months",
   "strength": "talk",
   "about": {
-   "entity": "Unternehmen",
+   "entity": "Sub-$5K ACV",
    "period": "2025",
-   "unit": "percent expecting high effort",
-   "geo": "DE"
+   "unit": "months CAC payback",
+   "geo": "global"
   },
   "agent_read": false,
-  "factor": "buyer_voices",
-  "role": "demand",
+  "role": "economics",
   "check": {
-   "id": "demand.c7",
-   "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
+   "id": "economics.c3",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:28:51Z",
-   "domain": "bitkom.org"
-  }
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
+  },
+  "support": "confirmed",
+  "support_note": "Aleph x Benchmarkit CY2025 data: Sub-$5K ACV 11-month median CAC payback; geography unstated."
  },
  {
-  "id": "demand.c8",
-  "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
-  "quote": "Dabei erwarten 23 Prozent der Unternehmen, dass sie als Anwender vom AI Act betroffen sind, 1 Prozent als Anbieter.",
-  "value": "1",
+  "id": "economics.c4",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "The median B2B SaaS company recovers its customer acquisition cost in 16 months",
+  "value": "16",
+  "factor": "cac_payback_months",
   "strength": "talk",
   "about": {
-   "entity": "Unternehmen",
+   "entity": "median B2B SaaS company",
    "period": "2025",
-   "unit": "percent expecting to be affected as provider",
-   "geo": "DE"
+   "unit": "months CAC payback",
+   "geo": "global"
   },
   "agent_read": false,
-  "role": "demand",
+  "role": "economics",
   "check": {
-   "id": "demand.c8",
-   "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
+   "id": "economics.c4",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:28:51Z",
-   "domain": "bitkom.org"
-  }
- },
- {
-  "id": "demand.c9",
-  "url": "https://www.boersen-zeitung.de/konjunktur-politik/deutsche-unternehmen-blicken-kritisch-auf-die-ki-regulierung-der-eu",
-  "quote": "haben sich 48,6% der befragten Unternehmen noch nicht intensiv auf die Umsetzung vorbereitet",
-  "value": "48.6%",
-  "strength": "talk",
-  "about": {
-   "entity": "Unternehmen",
-   "period": "2024",
-   "unit": "percent not yet intensively prepared",
-   "geo": "DE"
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
   },
-  "agent_read": false,
-  "factor": "pain_acuity",
-  "role": "demand",
-  "check": {
-   "id": "demand.c9",
-   "url": "https://www.boersen-zeitung.de/konjunktur-politik/deutsche-unternehmen-blicken-kritisch-auf-die-ki-regulierung-der-eu",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:26:34Z",
-   "domain": "boersen-zeitung.de"
-  }
+  "support": "confirmed",
+  "support_note": "CY2025 benchmark of B2B SaaS companies: median CAC payback 16 months."
  },
  {
-  "id": "demand.c10",
-  "url": "https://www.boersen-zeitung.de/konjunktur-politik/deutsche-unternehmen-blicken-kritisch-auf-die-ki-regulierung-der-eu",
-  "quote": "Zugleich fürchten 52,3% eine Einschränkung ihrer Innovationsmöglichkeit im Bereich KI durch die Regulierung",
-  "value": "52.3%",
+  "id": "economics.c5",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "New Name CAC Ratio: $1.63",
+  "value": "1.63",
+  "factor": "ltv_cac",
   "strength": "talk",
   "about": {
-   "entity": "Innovationsmöglichkeit",
-   "period": "2024",
-   "unit": "percent fearing restriction",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "factor": "buyer_voices",
-  "role": "demand",
-  "check": {
-   "id": "demand.c10",
-   "url": "https://www.boersen-zeitung.de/konjunktur-politik/deutsche-unternehmen-blicken-kritisch-auf-die-ki-regulierung-der-eu",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:26:34Z",
-   "domain": "boersen-zeitung.de"
-  }
- },
- {
-  "id": "demand.c11",
-  "url": "https://www.business-punk.com/deutsche-startups-ki-boom-trifft-auf-eu-regulierungsfrust/",
-  "quote": "45 Prozent befürchten konkrete Einschränkungen durch den AI Act, 43 Prozent sehen Wettbewerbsnachteile gegenüber US- oder chinesischen Unternehmen.",
-  "value": "45",
-  "strength": "talk",
-  "about": {
-   "entity": "Startups",
+   "entity": "New Name CAC Ratio",
    "period": "2025",
-   "unit": "percent of tech startups fearing concrete restrictions",
-   "geo": "DE"
+   "unit": "USD S&M per USD new ARR",
+   "geo": "global"
   },
   "agent_read": false,
-  "factor": "buyer_voices",
-  "role": "demand",
+  "role": "economics",
   "check": {
-   "id": "demand.c11",
-   "url": "https://www.business-punk.com/deutsche-startups-ki-boom-trifft-auf-eu-regulierungsfrust/",
+   "id": "economics.c5",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:32:08Z",
-   "domain": "business-punk.com"
-  }
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
+  },
+  "support": "confirmed",
+  "support_note": "New Name CAC Ratio $1.63, described as S&M dollars per dollar new ARR, CY2025."
  },
  {
-  "id": "demand.c12",
-  "url": "https://www.actuia.com/en/news/ai-act-will-slow-down-innovation-in-europes-ai-ecosystem-survey-finds/",
-  "quote": "50% of startups are in the estimated cost range of EUR 160k - 330k",
-  "value": "EUR 160k",
+  "id": "economics.c6",
+  "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
+  "quote": "The 2025 median software gross margin is 80%",
+  "value": "80%",
+  "factor": "gross_margin_pct",
   "strength": "talk",
   "about": {
-   "entity": "startups",
-   "period": "2022",
-   "unit": "EUR expected compliance cost per high-risk system",
-   "geo": "EU"
+   "entity": "software gross margin",
+   "period": "2025",
+   "unit": "percent",
+   "geo": "global"
   },
   "agent_read": false,
-  "factor": "buyer_voices",
-  "role": "demand",
+  "role": "economics",
   "check": {
-   "id": "demand.c12",
-   "url": "https://www.actuia.com/en/news/ai-act-will-slow-down-innovation-in-europes-ai-ecosystem-survey-finds/",
+   "id": "economics.c6",
+   "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:32:25Z",
-   "domain": "actuia.com"
-  }
+   "fetched_at": "2026-11-19T11:34:53Z",
+   "domain": "getaleph.com"
+  },
+  "support": "confirmed",
+  "support_note": "2025 median software gross margin 80% (blended total 76%), B2B SaaS sample."
  },
  {
-  "id": "demand.c13",
-  "url": "https://europeanpurpose.com/tool/simpleact",
-  "quote": "Starter €199 per month (€159 billed yearly), Professional €349 (€279 yearly)",
-  "value": "159 EUR",
-  "strength": "money",
+  "id": "economics.c7",
+  "url": "https://toolradar.com/tools/complipath",
+  "quote": "Starter €499 / month For one team with up to 20 AI systems. €4,990 a year if paid yearly.",
+  "value": "4,990",
+  "factor": "pricing_model_fit",
+  "strength": "talk",
   "about": {
    "entity": "Starter",
    "period": "2026",
-   "unit": "EUR per month billed yearly, net of VAT",
+   "unit": "EUR per year",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c7",
+   "url": "https://toolradar.com/tools/complipath",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:40Z",
+   "domain": "toolradar.com"
+  },
+  "support": "confirmed",
+  "support_note": "Complipath EU AI Act tool Starter: EUR 4,990/year if paid yearly, excl. VAT."
+ },
+ {
+  "id": "economics.c8",
+  "url": "https://europeanpurpose.com/tool/simpleact",
+  "quote": "Starter €199 per month (€159 billed yearly), Professional €349 (€279 yearly), Enterprise on request; net of VAT",
+  "value": "349",
+  "factor": "pricing_model_fit",
+  "strength": "talk",
+  "about": {
+   "entity": "Professional",
+   "period": "2026",
+   "unit": "EUR per month",
    "geo": "DE"
   },
   "agent_read": false,
-  "factor": "paying_today",
-  "role": "demand",
+  "role": "economics",
   "check": {
-   "id": "demand.c13",
+   "id": "economics.c8",
    "url": "https://europeanpurpose.com/tool/simpleact",
    "via": "direct",
    "fetch": "OK",
@@ -332,161 +219,2079 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:29:52Z",
    "domain": "europeanpurpose.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "SimpleAct (German AI Act tool) Professional EUR 349/month monthly billing, net of VAT."
  },
  {
-  "id": "demand.c14",
-  "url": "https://toolradar.com/tools/complipath/pricing",
-  "quote": "Starter €499 / month For one team with up to 20 AI systems. €4,990 a year if paid yearly. Excl. VAT.",
-  "value": "4,990 EUR",
-  "strength": "money",
+  "id": "rules.c1",
+  "url": "https://artificialintelligenceact.eu/article/113/",
+  "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6 (2) and Annex III",
+  "value": "2 December 2027",
+  "strength": "intent",
   "about": {
-   "entity": "Starter",
-   "period": "2026",
-   "unit": "EUR per year excl. VAT",
+   "entity": "Annex III",
+   "period": "2027",
+   "unit": "date",
    "geo": "EU"
   },
   "agent_read": false,
-  "factor": "paying_today",
-  "role": "demand",
+  "role": "rules",
   "check": {
-   "id": "demand.c14",
-   "url": "https://toolradar.com/tools/complipath/pricing",
+   "id": "rules.c1",
+   "url": "https://artificialintelligenceact.eu/article/113/",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:29:56Z",
-   "domain": "toolradar.com"
-  }
+   "fetched_at": "2026-11-19T11:34:28Z",
+   "domain": "artificialintelligenceact.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Amended Art. 113(c)(i) on page: Annex III high-risk applies from 2 December 2027."
  },
  {
-  "id": "demand.c15",
-  "url": "https://toolradar.com/tools/complipath/pricing",
-  "quote": "30-day Free Trial Free Keep one AI system free",
-  "value": "30",
+  "id": "rules.c2",
+  "url": "https://artificialintelligenceact.eu/article/113/",
+  "quote": "Chapters I and II shall apply from 2 February 2025",
+  "value": "2 February 2025",
+  "strength": "intent",
+  "about": {
+   "entity": "Chapters I and II",
+   "period": "2025",
+   "unit": "date",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c2",
+   "url": "https://artificialintelligenceact.eu/article/113/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:28Z",
+   "domain": "artificialintelligenceact.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Art. 113(a): Chapters I and II apply from 2 February 2025."
+ },
+ {
+  "id": "rules.c3",
+  "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus",
+  "quote": "While Article 50 becomes generally applicable on 2 August 2026, the AI Omnibus postpones Article 50(2) (transparency obligations for GPAI models generating synthetic content) to 2 December 2026.",
+  "value": "2 August 2026",
+  "strength": "intent",
+  "about": {
+   "entity": "Article 50",
+   "period": "2026",
+   "unit": "date",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c3",
+   "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:49Z",
+   "domain": "fpf.org"
+  },
+  "support": "confirmed",
+  "support_note": "FPF states Article 50 generally applicable 2 August 2026; 50(2) postponed to December 2026."
+ },
+ {
+  "id": "rules.c4",
+  "url": "https://artificialintelligenceact.eu/article/99/",
+  "quote": "administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher",
+  "value": "EUR 15 000 000 or 3 %",
+  "strength": "intent",
+  "about": {
+   "entity": "administrative fines",
+   "period": "2026",
+   "unit": "EUR or percent of turnover",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c4",
+   "url": "https://artificialintelligenceact.eu/article/99/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:51Z",
+   "domain": "artificialintelligenceact.eu"
+  },
+  "support": "partial",
+  "support_note": "15M/3% tier covers operator obligations only; prohibited practices carry 35M/7%, so not all fines."
+ },
+ {
+  "id": "rules.c5",
+  "url": "https://europeanpurpose.com/tool/simpleact",
+  "quote": "SimpleAct German EU AI Act and GDPR workspace with AI inventory, risk classification and audit history, hosted in Germany, from €199 per month",
+  "value": "199 EUR per month",
   "strength": "talk",
+  "about": {
+   "entity": "SimpleAct",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c5",
+   "url": "https://europeanpurpose.com/tool/simpleact",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:29:52Z",
+   "domain": "europeanpurpose.com"
+  },
+  "support": "confirmed",
+  "support_note": "Review dated Oct 2026: Starter EUR 199/month net, up to five AI systems."
+ },
+ {
+  "id": "rules.c8",
+  "url": "https://gdpr-info.eu/art-35-gdpr/",
+  "quote": "Art. 35 GDPR – Data protection impact assessment",
+  "value": "35",
+  "strength": "talk",
+  "about": {
+   "entity": "Art. 35 GDPR",
+   "period": "2026",
+   "unit": "article",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "gdpr_exposure",
+  "role": "rules",
+  "check": {
+   "id": "rules.c8",
+   "url": "https://gdpr-info.eu/art-35-gdpr/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:08Z",
+   "domain": "gdpr-info.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Page is GDPR Art. 35, data protection impact assessment."
+ },
+ {
+  "id": "rules.c9",
+  "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
+  "quote": "§ 2 Begriff der Rechtsdienstleistung (1) Rechtsdienstleistung ist jede Tätigkeit in konkreten fremden Angelegenheiten, sobald sie eine rechtliche Prüfung des Einzelfalls erfordert.",
+  "value": "2",
+  "strength": "talk",
+  "about": {
+   "entity": "Rechtsdienstleistung",
+   "period": "2026",
+   "unit": "article",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "legal_class",
+  "role": "rules",
+  "check": {
+   "id": "rules.c9",
+   "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:09Z",
+   "domain": "gesetze-im-internet.de"
+  },
+  "support": "confirmed",
+  "support_note": "Official text of RDG § 2 defining Rechtsdienstleistung."
+ },
+ {
+  "id": "rules.c10",
+  "url": "https://www.rosepartner.de/stundensatz-anwalt-kanzlei-zeithonorar.html",
+  "quote": "Wirtschaftsrecht 280 Euro 600 Euro",
+  "value": "280 to 600 EUR per hour",
+  "strength": "talk",
+  "about": {
+   "entity": "Wirtschaftsrecht",
+   "period": "2026",
+   "unit": "EUR per hour",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "compliance_cost_eur",
+  "role": "rules",
+  "check": {
+   "id": "rules.c10",
+   "url": "https://www.rosepartner.de/stundensatz-anwalt-kanzlei-zeithonorar.html",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:31Z",
+   "domain": "rosepartner.de"
+  },
+  "support": "partial",
+  "support_note": "Undated single-firm table; page cites 2018 BRAK data, so 2026 currency unverified."
+ },
+ {
+  "id": "build.c1",
+  "url": "https://www.hetzner.com/cloud/",
+  "quote": "Cost-Optimized Extremely cost-effective Low CPU usage Medium traffic applications starting from max/mo. € 5.99 per month, excl. VAT",
+  "value": "5.99 EUR per month",
+  "factor": "mvp_cash_eur",
+  "strength": "money",
+  "about": {
+   "entity": "Cost-Optimized",
+   "period": "2026",
+   "unit": "per month",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c1",
+   "url": "https://www.hetzner.com/cloud/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:24Z",
+   "domain": "hetzner.com"
+  },
+  "support": "partial",
+  "support_note": "'Starting from' price for Cost-Optimized; page does not tie it to DE location specifically."
+ },
+ {
+  "id": "build.c2",
+  "url": "https://www.hetzner.com/storage/object-storage/",
+  "quote": "We charge a base price of € 6.49 per month, excl. VAT per month for using Object Storage.",
+  "value": "6.49 EUR per month",
+  "factor": "mvp_cash_eur",
+  "strength": "money",
+  "about": {
+   "entity": "Object Storage",
+   "period": "2026",
+   "unit": "per month",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c2",
+   "url": "https://www.hetzner.com/storage/object-storage/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:11Z",
+   "domain": "hetzner.com"
+  },
+  "support": "confirmed",
+  "support_note": "Base fee EUR 6.49/month excl. VAT, includes 1 TB storage and 1 TB egress."
+ },
+ {
+  "id": "build.c3",
+  "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+  "quote": "Claude Sonnet 5.5 The best combination of speed and intelligence $2 / MTok $10 / MTok",
+  "value": "2 USD input and 10 USD output per MTok",
+  "factor": "mvp_cash_eur",
+  "strength": "money",
+  "about": {
+   "entity": "Claude Sonnet 5.5",
+   "period": "2026",
+   "unit": "USD per million tokens",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c3",
+   "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:29Z",
+   "domain": "anthropic.com"
+  },
+  "support": "confirmed",
+  "support_note": "Pricing table lists Sonnet 5.5 at $2 input, $10 output per MTok."
+ },
+ {
+  "id": "build.c4",
+  "url": "https://stripe.com/en-de/pricing",
+  "quote": "1.5% + €0.25 for standard European Economic Area cards",
+  "value": "1.5 percent + 0.25 EUR",
+  "factor": "cash_to_breakeven_eur",
+  "strength": "money",
+  "about": {
+   "entity": "standard European Economic Area cards",
+   "period": "2026",
+   "unit": "per transaction",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c4",
+   "url": "https://stripe.com/en-de/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:46Z",
+   "domain": "stripe.com"
+  },
+  "support": "confirmed",
+  "support_note": "Stripe DE page: 1.5% + EUR 0.25 for standard EEA cards."
+ },
+ {
+  "id": "build.c5",
+  "url": "https://resend.com/pricing",
+  "quote": "Free Recommended $0 / mo 3,000 emails / mo 100 emails a day 3 domains",
+  "value": "3,000 emails per month at 0 USD",
+  "factor": "mvp_cash_eur",
+  "strength": "money",
   "about": {
    "entity": "Free",
    "period": "2026",
-   "unit": "days of free trial plus a free tier",
+   "unit": "emails per month",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c5",
+   "url": "https://resend.com/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:09Z",
+   "domain": "resend.com"
+  },
+  "support": "confirmed",
+  "support_note": "Resend Free plan: $0, 3,000 emails/month, 100/day cap."
+ },
+ {
+  "id": "build.c6",
+  "url": "https://artificialintelligenceact.eu/implementation-timeline/",
+  "quote": "Date 2 December 2027 Application : Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), start applying as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III",
+  "value": "2 December 2027",
+  "factor": "ops_hours_per_week",
+  "strength": "talk",
+  "about": {
+   "entity": "Annex III",
+   "period": "2027",
+   "unit": "date",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c6",
+   "url": "https://artificialintelligenceact.eu/implementation-timeline/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:33Z",
+   "domain": "artificialintelligenceact.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Timeline lists 2 Dec 2027 for Annex III high-risk obligations."
+ },
+ {
+  "id": "build.c7",
+  "url": "https://artificialintelligenceact.eu/annex/4/",
+  "quote": "Annex IV: Technical Documentation Referred to in Article 11(1)",
+  "value": "11(1)",
+  "factor": "data_access",
+  "strength": "talk",
+  "about": {
+   "entity": "Annex IV",
+   "period": "2026",
+   "unit": "legal text",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c7",
+   "url": "https://artificialintelligenceact.eu/annex/4/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:24Z",
+   "domain": "artificialintelligenceact.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Annex IV title references Article 11(1) technical documentation."
+ },
+ {
+  "id": "build.c10",
+  "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
+  "quote": "(1) Rechtsdienstleistung ist jede Tätigkeit in konkreten fremden Angelegenheiten, sobald sie eine rechtliche Prüfung des Einzelfalls erfordert.",
+  "value": "(1)",
+  "factor": "support_load",
+  "strength": "talk",
+  "about": {
+   "entity": "Rechtsdienstleistung",
+   "period": "2026",
+   "unit": "legal text",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c10",
+   "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:09Z",
+   "domain": "gesetze-im-internet.de"
+  },
+  "support": "confirmed",
+  "support_note": "Verbatim RDG §2(1) definition of Rechtsdienstleistung."
+ },
+ {
+  "id": "build.c11",
+  "url": "https://www.it-recht-kanzlei.de/",
+  "quote": "Rechtstexte für eine Verkaufspräsenz 9,90€ mtl. BESTSELLER Premium Rechtstexte für bis zu 5 Präsenzen 24,90€ mtl.",
+  "value": "24.90 EUR per month",
+  "factor": "mvp_cash_eur",
+  "strength": "money",
+  "about": {
+   "entity": "Premium Rechtstexte",
+   "period": "2026",
+   "unit": "per month",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c11",
+   "url": "https://www.it-recht-kanzlei.de/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:11Z",
+   "domain": "it-recht-kanzlei.de"
+  },
+  "support": "confirmed",
+  "support_note": "Page lists Premium Rechtstexte (up to 5 presences) at 24,90 EUR monthly."
+ },
+ {
+  "id": "build.c12",
+  "url": "https://artificialintelligenceact.eu/implementation-timeline/",
+  "quote": "Timeline of key dates Last updated: 31 August 2026",
+  "value": "31 August 2026",
+  "factor": "ops_hours_per_week",
+  "strength": "talk",
+  "about": {
+   "entity": "Timeline of key dates",
+   "period": "2026",
+   "unit": "date",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "role": "build",
+  "check": {
+   "id": "build.c12",
+   "url": "https://artificialintelligenceact.eu/implementation-timeline/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:33Z",
+   "domain": "artificialintelligenceact.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Timeline page states 'Last updated: 31 August 2026'."
+ },
+ {
+  "id": "market.c1",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "5188",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2024",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c1",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:05Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "5188 is J62 DE 2024 but only size class 10-19 employees, not whole sector."
+ },
+ {
+  "id": "market.c2",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "3925",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2024",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c2",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:05Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "3925 is J62 DE 2024 but only size class 20-49 employees, not whole sector."
+ },
+ {
+  "id": "market.c3",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "2064",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2024",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c3",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:05Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "2064 is J62 DE 2024 but only size class 50-249 employees, not whole sector."
+ },
+ {
+  "id": "market.c4",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "5796",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2021",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c4",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:05Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "5796 is J62 DE 2021 but only size class 10-19 employees, not whole sector."
+ },
+ {
+  "id": "market.c5",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "4003",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2021",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c5",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:05Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "4003 is J62 DE 2021 but only size class 20-49 employees, not whole sector."
+ },
+ {
+  "id": "market.c6",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "1998",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2021",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c6",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:05Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "1998 is J62 DE 2021 but only size class 50-249 employees, not whole sector."
+ },
+ {
+  "id": "market.c7",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
+  "value": "159",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2024",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c7",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:06Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "159 is DE software publishing 2024, but only 10-19 employee size band, not all enterprises."
+ },
+ {
+  "id": "market.c8",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
+  "value": "107",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2024",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c8",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:06Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "107 is DE software publishing 2024, but only 20-49 employee size band, not all enterprises."
+ },
+ {
+  "id": "market.c9",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
+  "value": "70",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2024",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c9",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:06Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "70 is DE software publishing 2024, but only 50-249 employee size band, not all enterprises."
+ },
+ {
+  "id": "market.c10",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
+  "value": "218",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2021",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c10",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:06Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "218 is DE software publishing 2021, but only 10-19 employee size band, not all enterprises."
+ },
+ {
+  "id": "market.c11",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
+  "value": "110",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2021",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c11",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:06Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "110 is DE software publishing 2021, but only 20-49 employee size band, not all enterprises."
+ },
+ {
+  "id": "market.c12",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
+  "value": "62",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2021",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c12",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:06Z",
+   "domain": "europa.eu"
+  },
+  "support": "partial",
+  "support_note": "62 is DE software publishing 2021, but only 50-249 employee size band, not all enterprises."
+ },
+ {
+  "id": "market.c13",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=TOTAL",
+  "quote": "\"value\":{\"0\":95922,\"1\":97718,\"2\":99438,\"3\":100697},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "95922",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2021",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c13",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=TOTAL",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:06Z",
+   "domain": "europa.eu"
+  },
+  "support": "confirmed",
+  "support_note": "95922 = DE J62 enterprises, all sizes, 2021 per Eurostat time index."
+ },
+ {
+  "id": "market.c14",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=TOTAL",
+  "quote": "\"value\":{\"0\":95922,\"1\":97718,\"2\":99438,\"3\":100697},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "100697",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2024",
+   "unit": "enterprises",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c14",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=TOTAL",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:06Z",
+   "domain": "europa.eu"
+  },
+  "support": "confirmed",
+  "support_note": "100697 = DE J62 enterprises, all sizes, 2024 per Eurostat time index."
+ },
+ {
+  "id": "market.c15",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
+  "quote": "\"value\":{\"4\":4.44,\"5\":12.19,\"6\":29.62,\"7\":32.32,\"0\":31.59,\"1\":35.85,\"2\":63.94,\"3\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,2,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}}",
+  "value": "32.32",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy, and information service activities",
+   "period": "2025",
+   "unit": "percent of enterprises with 10+ staff using AI for production processes",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c15",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:07Z",
+   "domain": "europa.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Index 7 = E_AI_PPP, 2025, DE, J62_J63, GE10, percent of enterprises: 32.32."
+ },
+ {
+  "id": "market.c16",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
+  "quote": "\"value\":{\"4\":4.44,\"5\":12.19,\"6\":29.62,\"7\":32.32,\"0\":31.59,\"1\":35.85,\"2\":63.94,\"3\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,2,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}}",
+  "value": "78.22",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy, and information service activities",
+   "period": "2025",
+   "unit": "percent of enterprises with 10+ staff using any AI technology",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c16",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:07Z",
+   "domain": "europa.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Index 3 = E_AI_TANY, 2025, DE, J62_J63, GE10: 78.22."
+ },
+ {
+  "id": "market.c17",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
+  "quote": "\"value\":{\"4\":4.44,\"5\":12.19,\"6\":29.62,\"7\":32.32,\"0\":31.59,\"1\":35.85,\"2\":63.94,\"3\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,2,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}}",
+  "value": "35.85",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy, and information service activities",
+   "period": "2023",
+   "unit": "percent of enterprises with 10+ staff using any AI technology",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c17",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:07Z",
+   "domain": "europa.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Index 1 = E_AI_TANY, 2023, DE, J62_J63, GE10: 35.85."
+ },
+ {
+  "id": "market.c18",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
+  "quote": "\"value\":{\"4\":4.44,\"5\":12.19,\"6\":29.62,\"7\":32.32,\"0\":31.59,\"1\":35.85,\"2\":63.94,\"3\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,2,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}}",
+  "value": "31.59",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy, and information service activities",
+   "period": "2021",
+   "unit": "percent of enterprises with 10+ staff using any AI technology",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c18",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:07Z",
+   "domain": "europa.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Index 0 = E_AI_TANY, 2021, DE, J62_J63, GE10: 31.59."
+ },
+ {
+  "id": "market.c19",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=NETTUR_MEUR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249&time=2024",
+  "quote": "\"value\":{\"0\":9998.82,\"1\":20590.83,\"2\":37851.99},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"NETTUR_MEUR\":0},\"label\":{\"NETTUR_MEUR\":\"Net turnover - million euro\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
+  "value": "9998.82",
+  "factor": "buyer_tier",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2024",
+   "unit": "million euro net turnover, enterprises with 10-19 staff",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c19",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=NETTUR_MEUR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249&time=2024",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:38:00Z",
+   "domain": "europa.eu"
+  },
+  "support": "confirmed",
+  "support_note": "Index 0 = size 10-19, J62, DE, 2024, net turnover million euro: 9998.82."
+ },
+ {
+  "id": "market.c20",
+  "url": "https://techinsights.linklaters.com/post/102ms10/omnibus-agreement-how-the-eu-ai-act-changes",
+  "quote": "providers and deployers will now have until December 2027 and August 2028 to make their systems ready for the AI Act",
+  "value": "2027",
+  "factor": "qualified_buyers",
+  "strength": "intent",
+  "about": {
+   "entity": "providers and deployers",
+   "period": "deadline",
+   "unit": "year of application of high-risk AI rules",
    "geo": "EU"
   },
   "agent_read": false,
-  "role": "demand",
+  "role": "market",
   "check": {
-   "id": "demand.c15",
-   "url": "https://toolradar.com/tools/complipath/pricing",
+   "id": "market.c20",
+   "url": "https://techinsights.linklaters.com/post/102ms10/omnibus-agreement-how-the-eu-ai-act-changes",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:29:56Z",
-   "domain": "toolradar.com"
-  }
+   "fetched_at": "2026-11-19T11:35:36Z",
+   "domain": "linklaters.com"
+  },
+  "support": "partial",
+  "support_note": "2027 applies only to standalone high-risk; embedded systems get August 2028; deal provisional."
  },
  {
-  "id": "demand.c16",
-  "url": "https://wavect.io/blog/ai-consulting-austria-2026.md",
-  "quote": "Assessment / potential analysis | 0 to 4,000 euros (often credited as an entry point)",
-  "value": "4,000 euros",
-  "strength": "money",
+  "id": "market.c21",
+  "url": "https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal",
+  "quote": "the rules applicable to stand-alone high-risk AI systems would apply from 2 December 2027",
+  "value": "2027",
+  "factor": "qualified_buyers",
+  "strength": "intent",
   "about": {
-   "entity": "Assessment",
-   "period": "2026",
-   "unit": "EUR one-off",
-   "geo": "AT"
+   "entity": "stand-alone high-risk AI systems",
+   "period": "deadline",
+   "unit": "year of application",
+   "geo": "EU"
   },
   "agent_read": false,
-  "factor": "paying_today",
-  "role": "demand",
+  "role": "market",
   "check": {
-   "id": "demand.c16",
-   "url": "https://wavect.io/blog/ai-consulting-austria-2026.md",
+   "id": "market.c21",
+   "url": "https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:27:16Z",
-   "domain": "wavect.io"
-  }
+   "fetched_at": "2026-11-19T11:35:37Z",
+   "domain": "pinsentmasons.com"
+  },
+  "support": "confirmed",
+  "support_note": "Standalone high-risk rules from 2 December 2027 under provisional, not yet ratified, agreement."
  },
  {
-  "id": "demand.c17",
-  "url": "https://wavect.io/blog/ai-consulting-austria-2026.md",
-  "quote": "Day rate (senior AI/consulting) | 1,200 to 2,000 euros per day",
-  "value": "2,000 euros",
-  "strength": "money",
+  "id": "market.c22",
+  "url": "https://techinsights.linklaters.com/post/102ms10/omnibus-agreement-how-the-eu-ai-act-changes",
+  "quote": "extending the deadline from August to December 2026",
+  "value": "2026",
+  "strength": "intent",
   "about": {
-   "entity": "Day rate",
-   "period": "2026",
-   "unit": "EUR per day",
-   "geo": "AT"
+   "entity": "content watermarking obligations",
+   "period": "deadline",
+   "unit": "year of application",
+   "geo": "EU"
   },
   "agent_read": false,
-  "factor": "paying_today",
-  "role": "demand",
+  "role": "market",
   "check": {
-   "id": "demand.c17",
-   "url": "https://wavect.io/blog/ai-consulting-austria-2026.md",
+   "id": "market.c22",
+   "url": "https://techinsights.linklaters.com/post/102ms10/omnibus-agreement-how-the-eu-ai-act-changes",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:27:16Z",
-   "domain": "wavect.io"
-  }
- },
- {
-  "id": "demand.c18",
-  "url": "https://www.aiactblog.nl/en/diensten",
-  "quote": "From €495 fixed price per item, excluding VAT",
-  "value": "495 EUR",
-  "strength": "money",
-  "about": {
-   "entity": "fixed price",
-   "period": "2026",
-   "unit": "EUR per item, excl. VAT",
-   "geo": "NL"
+   "fetched_at": "2026-11-19T11:35:36Z",
+   "domain": "linklaters.com"
   },
-  "agent_read": false,
-  "factor": "paying_today",
-  "role": "demand",
-  "check": {
-   "id": "demand.c18",
-   "url": "https://www.aiactblog.nl/en/diensten",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:27:19Z",
-   "domain": "aiactblog.nl"
-  }
+  "support": "confirmed",
+  "support_note": "Linklaters: watermarking deadline extended from August to December 2026."
  },
  {
-  "id": "demand.c19",
-  "url": "https://alicelabs.ai/en/insights/eu-ai-act-compliance-consultants-2026",
-  "quote": "A buyer-side comparison of 13 EU AI Act compliance consultants for 2026",
-  "value": "13",
+  "id": "market.c23",
+  "url": "https://www.it-finanzmagazin.de/10-jahre-dsgvo-es-bleibt-kompliziert-244900/",
+  "quote": "Danach hätten 71 Prozent der Unternehmen die DSGVO weitgehend umgesetzt",
+  "value": "71",
   "strength": "talk",
   "about": {
-   "entity": "consultants",
+   "entity": "Unternehmen",
    "period": "2026",
-   "unit": "count of compared consultants",
+   "unit": "percent of companies",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c23",
+   "url": "https://www.it-finanzmagazin.de/10-jahre-dsgvo-es-bleibt-kompliziert-244900/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:36:46Z",
+   "domain": "it-finanzmagazin.de"
+  },
+  "support": "partial",
+  "support_note": "Bitkom figure refers to 2024 wave, not 2026; companies with 20+ employees only."
+ },
+ {
+  "id": "competition.c1",
+  "url": "https://simpleact.de/preise",
+  "quote": "SimpleAct kostet im Paket Starter 199 € pro Monat und im Paket Professional 349 € pro Monat.",
+  "value": "199 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "SimpleAct",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "direct_competitors",
+  "role": "competition",
+  "check": {
+   "id": "competition.c1",
+   "url": "https://simpleact.de/preise",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:53Z",
+   "domain": "simpleact.de"
+  },
+  "support": "confirmed",
+  "support_note": "Starter 199 EUR/month net, monthly billing, on SimpleAct pricing page."
+ },
+ {
+  "id": "competition.c1b",
+  "url": "https://simpleact.de/preise",
+  "quote": "SimpleAct kostet im Paket Starter 199 € pro Monat und im Paket Professional 349 € pro Monat. Bei jährlicher Zahlung sind es 159 € bzw. 279 € pro Monat.",
+  "value": "279 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "SimpleAct",
+   "period": "2026",
+   "unit": "EUR per month, annual billing",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "direct_competitors",
+  "role": "competition",
+  "check": {
+   "id": "competition.c1b",
+   "url": "https://simpleact.de/preise",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:53Z",
+   "domain": "simpleact.de"
+  },
+  "support": "confirmed",
+  "support_note": "279 EUR/month is Professional tier with annual billing; net prices."
+ },
+ {
+  "id": "competition.c2",
+  "url": "https://europeanpurpose.com/category/ai-governance-software",
+  "quote": "Validaitor Germany See & Control: Starter €490 and Team €790 per AI system per year",
+  "value": "490 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "Validaitor",
+   "period": "2026",
+   "unit": "EUR per AI system per year",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "direct_competitors",
+  "role": "competition",
+  "check": {
+   "id": "competition.c2",
+   "url": "https://europeanpurpose.com/category/ai-governance-software",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:41Z",
+   "domain": "europeanpurpose.com"
+  },
+  "support": "confirmed",
+  "support_note": "Third-party review (Nov 2026) states See & Control Starter 490 EUR per AI system/year."
+ },
+ {
+  "id": "competition.c3",
+  "url": "https://www.capterra.com/p/10048926/flowgeist/",
+  "quote": "Currently starting at €59/month with a 72-hour trial period.",
+  "value": "59 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "flowgeist",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
+  },
+  "agent_read": true,
+  "factor": "direct_competitors",
+  "role": "competition",
+  "check": {
+   "id": "competition.c3",
+   "url": "https://www.capterra.com/p/10048926/flowgeist/",
+   "via": "direct",
+   "fetch": "BLOCKED",
+   "status": "UNFETCHABLE",
+   "note": "HTTP 403",
+   "domain": "capterra.com"
+  },
+  "support": "unsupported",
+  "support_note": "Capterra page returned 403; could not verify quote myself."
+ },
+ {
+  "id": "competition.c5",
+  "url": "https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list",
+  "quote": "Microsoft Data Protection Baseline. Premium regulations The regulatory templates listed below may be purchased by your organization. Certain licensing agreements allow for the use of three premium regulations for free. Review licensing details . AI EU Artificial Intelligence Act ISO/IEC 23894:2023",
+  "value": "23894:2023",
+  "strength": "talk",
+  "about": {
+   "entity": "Microsoft",
+   "period": "2026",
+   "unit": "regulation templates",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "incumbent_bundles",
+  "role": "competition",
+  "check": {
+   "id": "competition.c5",
+   "url": "https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:22Z",
+   "domain": "microsoft.com"
+  },
+  "support": "confirmed",
+  "support_note": "EU AI Act and ISO 23894 listed as premium (purchasable) Purview templates; value is an identifier."
+ },
+ {
+  "id": "competition.c6",
+  "url": "https://www.onetrust.com/solutions/ai-governance/",
+  "quote": "OneTrust addresses each stage: built-in assessment templates aligned to EU AI Act, NIST, and ISO 42001",
+  "value": "42001",
+  "strength": "talk",
+  "about": {
+   "entity": "OneTrust",
+   "period": "2026",
+   "unit": "features",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "incumbent_bundles",
+  "role": "competition",
+  "check": {
+   "id": "competition.c6",
+   "url": "https://www.onetrust.com/solutions/ai-governance/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:49Z",
+   "domain": "onetrust.com"
+  },
+  "support": "confirmed",
+  "support_note": "OneTrust page states templates aligned to EU AI Act, NIST, ISO 42001."
+ },
+ {
+  "id": "competition.c7",
+  "url": "https://ccbjournal.com/news/onetrust-on-track-to-surpass-500m-in-arr-as-demand-for-responsible-data-and-ai-solutions-skyrockets",
+  "quote": "today announced it expects to surpass $500 million in Annual Recurring Revenue (ARR) later this year",
+  "value": "500 million USD",
+  "strength": "money",
+  "about": {
+   "entity": "OneTrust",
+   "period": "2024",
+   "unit": "USD ARR",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "competition",
+  "check": {
+   "id": "competition.c7",
+   "url": "https://ccbjournal.com/news/onetrust-on-track-to-surpass-500m-in-arr-as-demand-for-responsible-data-and-ai-solutions-skyrockets",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:26Z",
+   "domain": "ccbjournal.com"
+  },
+  "support": "partial",
+  "support_note": "Forecast of global company ARR (2024), not EU-specific; 'expects to surpass', not actual."
+ },
+ {
+  "id": "competition.c8",
+  "url": "https://www.vanta.com/products/eu-ai-act",
+  "quote": "The EU AI Act spans over 150 controls, 16 policies, and dozens of required artifacts. Vanta helps you cut through the complexity with pre-built templates",
+  "value": "150 controls",
+  "strength": "talk",
+  "about": {
+   "entity": "Vanta",
+   "period": "2026",
+   "unit": "features",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "incumbent_bundles",
+  "role": "competition",
+  "check": {
+   "id": "competition.c8",
+   "url": "https://www.vanta.com/products/eu-ai-act",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:48Z",
+   "domain": "vanta.com"
+  },
+  "support": "partial",
+  "support_note": "150 controls describes the EU AI Act's scope, not Vanta's feature count."
+ },
+ {
+  "id": "competition.c9",
+  "url": "https://en.wikipedia.org/wiki/Vanta_(company)",
+  "quote": "In April 2026, Vanta reported 1,000 employees, over 16,000 customers, and $300 million in ARR",
+  "value": "300 million USD",
+  "strength": "money",
+  "about": {
+   "entity": "Vanta",
+   "period": "2026",
+   "unit": "USD ARR",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "competition",
+  "check": {
+   "id": "competition.c9",
+   "url": "https://en.wikipedia.org/wiki/Vanta_(company)",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:38Z",
+   "domain": "wikipedia.org"
+  },
+  "support": "partial",
+  "support_note": "$300M ARR is company-wide (global), not EU-specific as claimed."
+ },
+ {
+  "id": "competition.c12",
+  "url": "https://www.proliance.ai/en/ai-compliance-consulting",
+  "quote": "Proliance AI Compliance from €125/month",
+  "value": "125 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "Proliance",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "competition",
+  "check": {
+   "id": "competition.c12",
+   "url": "https://www.proliance.ai/en/ai-compliance-consulting",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:11Z",
+   "domain": "proliance.ai"
+  },
+  "support": "confirmed",
+  "support_note": "EUR125/month is Proliance's entry AI Foundation tier price; higher tiers exist."
+ },
+ {
+  "id": "channels.c1",
+  "url": "https://www.bitmi.de/mitglieder",
+  "quote": "Der Verband repräsentiert damit die Interessen von mehr als 2.500 mittelständischen IT-Unternehmen in Deutschland",
+  "value": "2,500",
+  "factor": "first_customers_named",
+  "strength": "talk",
+  "about": {
+   "entity": "BITMi",
+   "period": "2026",
+   "unit": "member companies",
+   "geo": "DE"
+  },
+  "role": "channels",
+  "check": {
+   "id": "channels.c1",
+   "url": "https://www.bitmi.de/mitglieder",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:27Z",
+   "domain": "bitmi.de"
+  },
+  "support": "partial",
+  "support_note": "2,500 includes firms represented via affiliated associations, not only direct member companies."
+ },
+ {
+  "id": "channels.c3",
+  "url": "https://www.bitkom.org/Bitkom/Ueber-uns",
+  "quote": "2.200+ Unternehmen gehören zu unserer Mitgliedschaft, darunter mehr als 1.000 leistungsstarke KMUs",
+  "value": "1,000",
+  "factor": "first_customers_named",
+  "strength": "talk",
+  "about": {
+   "entity": "Digitalverband",
+   "period": "2026",
+   "unit": "SME member companies",
+   "geo": "DE"
+  },
+  "role": "channels",
+  "check": {
+   "id": "channels.c3",
+   "url": "https://www.bitkom.org/Bitkom/Ueber-uns",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:38:46Z",
+   "domain": "bitkom.org"
+  },
+  "support": "confirmed",
+  "support_note": "Bitkom (Digitalverband) states 1,000+ SMEs among its 2,200+ members."
+ },
+ {
+  "id": "channels.c5",
+  "url": "https://osb-alliance.de/",
+  "quote": "300 Mitglieder: Die OSBA wächst so schnell wie nie",
+  "value": "300",
+  "factor": "first_customers_named",
+  "strength": "talk",
+  "about": {
+   "entity": "OSBA",
+   "period": "2026",
+   "unit": "members",
+   "geo": "DE"
+  },
+  "role": "channels",
+  "check": {
+   "id": "channels.c5",
+   "url": "https://osb-alliance.de/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:38:58Z",
+   "domain": "osb-alliance.de"
+  },
+  "support": "confirmed",
+  "support_note": "OSBA reached 300 members, news dated November 2026."
+ },
+ {
+  "id": "channels.c6",
+  "url": "https://www.agorum.com/ueber-uns",
+  "quote": "2025 DSGVO-konforme LLM-Integration agorum core öffnet die nächste Tür",
+  "value": "2025",
+  "factor": "first_customers_named",
+  "strength": "talk",
+  "about": {
+   "entity": "agorum",
+   "period": "2025",
+   "unit": "year AI feature released",
+   "geo": "DE"
+  },
+  "role": "channels",
+  "check": {
+   "id": "channels.c6",
+   "url": "https://www.agorum.com/ueber-uns",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:36:24Z",
+   "domain": "agorum.com"
+  },
+  "support": "partial",
+  "support_note": "Page dates DSGVO LLM integration 2024; 2025 entry is ALBERT AI. Quote stitches entries."
+ },
+ {
+  "id": "channels.c10",
+  "url": "https://www.contracthero.com",
+  "quote": "Über 400 Unternehmen verwalten ihre Verträge mit ContractHero",
+  "value": "400",
+  "factor": "first_customers_named",
+  "strength": "talk",
+  "about": {
+   "entity": "ContractHero",
+   "period": "2026",
+   "unit": "customer companies",
+   "geo": "DE"
+  },
+  "role": "channels",
+  "check": {
+   "id": "channels.c10",
+   "url": "https://www.contracthero.com",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:40:25Z",
+   "domain": "contracthero.com"
+  },
+  "support": "confirmed",
+  "support_note": "Homepage states over 400 companies manage contracts with ContractHero."
+ },
+ {
+  "id": "channels.c7",
+  "url": "https://www.heydata.eu/",
+  "quote": "EINGESETZT VON 2.500+ UNTERNEHMEN",
+  "value": "2,500",
+  "factor": "channel_250",
+  "strength": "money",
+  "about": {
+   "entity": "heyData",
+   "period": "2026",
+   "unit": "customer companies",
+   "geo": "DE"
+  },
+  "role": "channels",
+  "check": {
+   "id": "channels.c7",
+   "url": "https://www.heydata.eu/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:39:55Z",
+   "domain": "heydata.eu"
+  },
+  "support": "partial",
+  "support_note": "Page says 2,500+ companies in Europe, not Germany specifically; vendor self-claim."
+ },
+ {
+  "id": "channels.c8",
+  "url": "https://www.heydata.eu/preise",
+  "quote": "Starter Datenschutz Zum Start für Unternehmen, um einen Basisschutz zu erreichen. ab 65€ 59€ /Monat",
+  "value": "59 EUR",
+  "factor": "channel_250",
+  "strength": "money",
+  "about": {
+   "entity": "Starter Datenschutz",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
+  },
+  "role": "channels",
+  "check": {
+   "id": "channels.c8",
+   "url": "https://www.heydata.eu/preise",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:39:18Z",
+   "domain": "heydata.eu"
+  },
+  "support": "partial",
+  "support_note": "59 EUR is a 'from' price with annual-billing discount (65 EUR monthly); varies by company size."
+ },
+ {
+  "id": "channels.c9",
+  "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+  "quote": "( Annex III ) have been extended to 2 December 2027",
+  "value": "2027",
+  "strength": "intent",
+  "about": {
+   "entity": "Annex III",
+   "period": "2027",
+   "unit": "year",
+   "geo": "EU27"
+  },
+  "role": "channels",
+  "check": {
+   "id": "channels.c9",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:39:35Z",
+   "domain": "europa.eu"
+  },
+  "support": "confirmed",
+  "support_note": "EC page: Annex III high-risk rules extended to 2 December 2027."
+ },
+ {
+  "id": "demand.c1",
+  "url": "https://hn.algolia.com/api/v1/search?query=alphabet%20soup%20regulation%20GDPR%20DSA%20DMA%20CSRD&tags=comment&hitsPerPage=1",
+  "quote": "As a European founder building startups since 2015",
+  "value": "2015",
+  "strength": "talk",
+  "about": {
+   "entity": "European founder",
+   "period": "2026",
+   "unit": "founder since (year)",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "buyer_voices",
+  "role": "demand",
+  "check": {
+   "id": "demand.c1",
+   "url": "https://hn.algolia.com/api/v1/search?query=alphabet%20soup%20regulation%20GDPR%20DSA%20DMA%20CSRD&tags=comment&hitsPerPage=1",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:38:16Z",
+   "domain": "algolia.com"
+  },
+  "support": "confirmed",
+  "support_note": "HN comment by European founder building startups since 2015; anecdotal single voice."
+ },
+ {
+  "id": "demand.c2",
+  "url": "https://hn.algolia.com/api/v1/items/45735148",
+  "quote": "In my experience working in multiple tech startups in Germany, the power compliance, legal and all other 2nd line has over engineering is quite immense.",
+  "value": "2",
+  "strength": "talk",
+  "about": {
+   "entity": "tech startups in Germany",
+   "period": "2025",
+   "unit": "2nd line functions",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "buyer_voices",
+  "role": "demand",
+  "check": {
+   "id": "demand.c2",
+   "url": "https://hn.algolia.com/api/v1/items/45735148",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:26:23Z",
+   "domain": "algolia.com"
+  },
+  "support": "unsupported",
+  "support_note": "'2nd line' names the compliance function, not a count of two functions."
+ },
+ {
+  "id": "demand.c3",
+  "url": "https://hn.algolia.com/api/v1/items/39133477",
+  "quote": "An enterprise employing 50 persons would pay roughly EUR 159,000-EUR 202,000 for upgrading and maintaining the QMS, and bringing one AI product to market.",
+  "value": "159,000",
+  "strength": "talk",
+  "about": {
+   "entity": "An enterprise employing 50 persons",
+   "period": "2024",
+   "unit": "EUR per AI product (EC study quoted by HN commenter)",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "pain_acuity",
+  "role": "demand",
+  "check": {
+   "id": "demand.c3",
+   "url": "https://hn.algolia.com/api/v1/items/39133477",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:41:58Z",
+   "domain": "algolia.com"
+  },
+  "support": "partial",
+  "support_note": "EC estimate applies to firms already having a QMS, excludes legal costs; second-hand via HN."
+ },
+ {
+  "id": "demand.c4",
+  "url": "https://www.dlapiper.com/en/insights/publications/law-in-tech/2026/digital-omnibus-on-ai",
+  "quote": "employment, access to essential services, law enforcement, migration and administration of justice 2 December 2027",
+  "value": "2 December 2027",
+  "strength": "talk",
+  "about": {
+   "entity": "administration of justice",
+   "period": "2027",
+   "unit": "application date",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "factor": "why_now_triggers",
+  "role": "demand",
+  "check": {
+   "id": "demand.c4",
+   "url": "https://www.dlapiper.com/en/insights/publications/law-in-tech/2026/digital-omnibus-on-ai",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:40Z",
+   "domain": "dlapiper.com"
+  },
+  "support": "confirmed",
+  "support_note": "DLA table: Annex III areas incl. administration of justice apply from 2 December 2027."
+ },
+ {
+  "id": "demand.c5",
+  "url": "https://www.dlapiper.com/en/insights/publications/law-in-tech/2026/digital-omnibus-on-ai",
+  "quote": "that were placed on the market before 2 August 2026 must comply with Article 50(2) by 2 December 2026.",
+  "value": "2 December 2026",
+  "strength": "talk",
+  "about": {
+   "entity": "Article 50(2)",
+   "period": "2026",
+   "unit": "application date",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "factor": "why_now_triggers",
+  "role": "demand",
+  "check": {
+   "id": "demand.c5",
+   "url": "https://www.dlapiper.com/en/insights/publications/law-in-tech/2026/digital-omnibus-on-ai",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:40Z",
+   "domain": "dlapiper.com"
+  },
+  "support": "partial",
+  "support_note": "Prose says 2 Dec 2026, but page table reportedly gives 2 Dec 2027 for same group."
+ },
+ {
+  "id": "demand.c6",
+  "url": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
+  "quote": "following publication in the Official Journal of the EU on 24 July 2026 as Regulation (EU) 2026/1744",
+  "value": "24 July 2026",
+  "strength": "talk",
+  "about": {
+   "entity": "Regulation (EU) 2026/1744",
+   "period": "2026",
+   "unit": "publication date",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "factor": "hype_risk",
+  "role": "demand",
+  "check": {
+   "id": "demand.c6",
+   "url": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
+   "via": "wayback",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:42:32Z",
+   "domain": "whitecase.com"
+  },
+  "support": "confirmed",
+  "support_note": "Live fetch 403; code snapshot shows OJ publication 24 July 2026 as Regulation (EU) 2026/1744."
+ },
+ {
+  "id": "demand.c7",
+  "url": "https://europeanpurpose.com/tool/simpleact",
+  "quote": "Starter €199 per month (€159 billed yearly), Professional €349 (€279 yearly), Enterprise on request; net of VAT",
+  "value": "159 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "SimpleAct",
+   "period": "2026",
+   "unit": "EUR per month, billed yearly",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "paying_today",
+  "role": "demand",
+  "check": {
+   "id": "demand.c7",
+   "url": "https://europeanpurpose.com/tool/simpleact",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:29:52Z",
+   "domain": "europeanpurpose.com"
+  },
+  "support": "confirmed",
+  "support_note": "SimpleAct (Recklinghausen, DE) Starter €159/month billed yearly, net of VAT; page reviewed Oct 2026."
+ },
+ {
+  "id": "demand.c8",
+  "url": "https://toolradar.com/tools/complipath",
+  "quote": "From €499/mo (free plan available)",
+  "value": "499 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "Complipath",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "paying_today",
+  "role": "demand",
+  "check": {
+   "id": "demand.c8",
+   "url": "https://toolradar.com/tools/complipath",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:40Z",
+   "domain": "toolradar.com"
+  },
+  "support": "confirmed",
+  "support_note": "Complipath Starter €499/month excl. VAT, pricing checked Nov 12, 2026."
+ },
+ {
+  "id": "demand.c9",
+  "url": "https://www.aiacto.eu/en/pricing",
+  "quote": "Provider For AI system providers 149 € / month",
+  "value": "149 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "AI system providers",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "paying_today",
+  "role": "demand",
+  "check": {
+   "id": "demand.c9",
+   "url": "https://www.aiacto.eu/en/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:36:11Z",
+   "domain": "aiacto.eu"
+  },
+  "support": "partial",
+  "support_note": "149€/month is AIACTO's 'Provider' plan price, not a figure about AI system providers generally."
+ },
+ {
+  "id": "demand.c10",
+  "url": "https://hn.algolia.com/api/v1/search?query=EU%20AI%20Act%20compliance&tags=story&hitsPerPage=1",
+  "quote": "\"nbHits\":72",
+  "value": "72",
+  "strength": "talk",
+  "about": {
+   "entity": "EU AI Act compliance",
+   "period": "to 2026-11",
+   "unit": "Hacker News stories",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "factor": "category_searched",
+  "role": "demand",
+  "check": {
+   "id": "demand.c10",
+   "url": "https://hn.algolia.com/api/v1/search?query=EU%20AI%20Act%20compliance&tags=story&hitsPerPage=1",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:38:46Z",
+   "domain": "algolia.com"
+  },
+  "support": "confirmed",
+  "support_note": "Algolia API returns nbHits 72 for HN stories matching query; keyword matches, not curated."
+ },
+ {
+  "id": "demand.c11",
+  "url": "https://europeanpurpose.com/tool/simpleact",
+  "quote": "#9 in AI Governance and EU AI Act Compliance Software",
+  "value": "9",
+  "strength": "talk",
+  "about": {
+   "entity": "AI Governance and EU AI Act Compliance Software",
+   "period": "2026-10",
+   "unit": "rank of SimpleAct",
    "geo": "EU"
   },
   "agent_read": false,
   "factor": "category_searched",
   "role": "demand",
   "check": {
-   "id": "demand.c19",
-   "url": "https://alicelabs.ai/en/insights/eu-ai-act-compliance-consultants-2026",
+   "id": "demand.c11",
+   "url": "https://europeanpurpose.com/tool/simpleact",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:27:18Z",
-   "domain": "alicelabs.ai"
+   "fetched_at": "2026-11-19T11:29:52Z",
+   "domain": "europeanpurpose.com"
+  },
+  "support": "confirmed",
+  "support_note": "Rank #9 on directory's own list (Oct 2026); publisher notes vendors can pay for visibility."
+ },
+ {
+  "id": "demand.c12",
+  "url": "https://www.appliedai.de/uploads/files/Whitepapers/appliedAI-Whitepaper-Risk-Classification-of-AI-Systems-from-a-Practical-Perspective-2023-EN.pdf",
+  "quote": "18% of the AI systems are in the high-risk class, 42% are low-risk, and for 40% it is unclear whether they fall into the high-risk class or not.",
+  "value": "18%",
+  "strength": "talk",
+  "about": {
+   "entity": "AI systems",
+   "period": "2023",
+   "unit": "percent of systems high-risk",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "demand",
+  "check": {
+   "id": "demand.c12",
+   "url": "https://www.appliedai.de/uploads/files/Whitepapers/appliedAI-Whitepaper-Risk-Classification-of-AI-Systems-from-a-Practical-Perspective-2023-EN.pdf",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:39:52Z",
+   "domain": "appliedai.de"
+  },
+  "support": "partial",
+  "support_note": "Sample of 106 systems in appliedAI database, not EU-wide; 18% is lower bound (18-58%)."
+ },
+ {
+  "id": "redteam.c1",
+  "url": "https://simpleact.eu/pricing",
+  "quote": "SimpleAct costs €199 per month on the Starter plan and €349 per month on Professional. Billed annually, it is €159 and €279 per month.",
+  "value": "279 EUR per month",
+  "factor": "redteam_open_fatals",
+  "strength": "talk",
+  "about": {
+   "entity": "SimpleAct",
+   "period": "2026",
+   "unit": "EUR per month billed annually, excl. VAT",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "redteam",
+  "check": {
+   "id": "redteam.c1",
+   "url": "https://simpleact.eu/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:45:34Z",
+   "domain": "simpleact.eu"
+  }
+ },
+ {
+  "id": "redteam.c2",
+  "url": "https://simpleact.eu/pricing",
+  "quote": "Starter covers up to 5 AI systems and 3 users with the AI inventory, risk classification, checklists and reporting. Professional removes the limits and adds Annex IV documentation or deployer obligations",
+  "value": "5 AI systems",
+  "factor": "redteam_open_fatals",
+  "strength": "talk",
+  "about": {
+   "entity": "Professional",
+   "period": "2026",
+   "unit": "AI systems included in Starter",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "redteam",
+  "check": {
+   "id": "redteam.c2",
+   "url": "https://simpleact.eu/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:45:34Z",
+   "domain": "simpleact.eu"
+  }
+ },
+ {
+  "id": "redteam.c3",
+  "url": "https://www.securityscientist.net/blog/eu-ai-act-technical-documentation-template/",
+  "quote": "The template is built on Article 11, which requires providers of high-risk AI systems to draw up technical documentation before the system is placed on the market",
+  "value": "Article 11",
+  "factor": "redteam_open_fatals",
+  "strength": "talk",
+  "about": {
+   "entity": "template",
+   "period": "2026",
+   "unit": "legal basis",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "redteam",
+  "check": {
+   "id": "redteam.c3",
+   "url": "https://www.securityscientist.net/blog/eu-ai-act-technical-documentation-template/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:44:47Z",
+   "domain": "securityscientist.net"
+  }
+ },
+ {
+  "id": "redteam.c5",
+  "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+  "quote": "The European Commission estimated in an impact study that only 5-15% of applications would be subject to stricter rules.",
+  "value": "5-15%",
+  "factor": "redteam_open_fatals",
+  "strength": "talk",
+  "about": {
+   "entity": "applications",
+   "period": "2021",
+   "unit": "percent of applications",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "redteam",
+  "check": {
+   "id": "redteam.c5",
+   "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:46Z",
+   "domain": "artificialintelligenceact.eu"
   }
  }
 ]

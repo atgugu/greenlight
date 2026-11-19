@@ -42,6 +42,10 @@ You have only the neutral statement in your brief; ignore any enthusiasm or doub
 
 - One row per factor id in your brief. If you could not establish a value, give `"value": null` and say in `note`
   what you searched. **Unknown is a valid answer; a guess presented as fact is the only failure.**
+- `about` must say exactly what the number covers: the entity, the period, the unit, the geography AND the slice
+  (size class, segment, plan tier, "from" price vs list price, forecast vs actual). A reviewer checks the quote against
+  `about`; a sector-wide label on a one-size-class figure is downgraded. When several claims are parts of a sum, each
+  `about.unit` names its part (for example "10-19 employees only").
 - `claims`: every number that matters needs a claim. The quote must be copied from the page text, not paraphrased, must
   contain the number, and must name or sit next to the entity it is about. Code fetches the page and rejects anything else.
 - `strength`: `talk` = someone said it; `intent` = someone stated they would pay or a deadline binds them;

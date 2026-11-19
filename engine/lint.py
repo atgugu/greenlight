@@ -82,6 +82,8 @@ def lint_result(role: str, result: dict, reg: Registry) -> list[dict]:
             v.append({"kind": "claim_missing_field", "detail": f"{cid}: quote and value are required"})
         if c.get("strength", "talk") not in STRENGTHS:
             v.append({"kind": "claim_bad_strength", "detail": f"{cid}: {c.get('strength')}"})
+        if not ((c.get("about") or {}).get("entity") and ((c.get("about") or {}).get("unit") or (c.get("about") or {}).get("period"))):
+            v.append({"kind": "claim_about_thin", "detail": f"{cid}: about needs entity and (unit or period); say what slice the number covers"})
         if c.get("factor") and c["factor"] not in reg.factors:
             v.append({"kind": "claim_unknown_factor", "detail": f"{cid}: {c['factor']}"})
         elif c.get("factor") and c["factor"] not in allowed:

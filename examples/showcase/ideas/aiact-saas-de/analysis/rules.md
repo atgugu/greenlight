@@ -1,0 +1,18 @@
+## Base rate
+Reference class: B2B compliance-documentation SaaS sold to SMEs in a newly regulated area. Priced competitors already exist in this class: SimpleAct (Germany) lists a Starter plan at 199 EUR per month [c:c5], which is about 2,388 EUR per year [E: 199 * 12, vendor list price, no customer count known]. The planned 5,000 EUR per year is therefore roughly double the cheapest German list price [E: 5000 / 2388 = 2.1, planned price from the brief]. No audited base rate for survival of this class was found [E: none available].
+MATH: 199 * 12 = 2388
+
+## Findings
+Legal class of the product itself: the tool stores documentation and runs a questionnaire. It does not fall under a listed Annex III use area, so I classify it `minimal` (it would become `limited` only if it adds LLM-generated text that triggers Article 50 marking duties; Article 50 applies from 2 August 2026 [c:c3]). This is a reading of the Act, not a lawyer's opinion. The relevant other regime is German legal-services law: an activity that requires a legal check of an individual case is a legal service [c:c9]. A tool that tells a named customer "your feature is compliant" risks that line, so wording and a lawyer's opinion are the real next step.
+Demand-side dates: AI literacy duties (Article 4) apply from 2 February 2025 [c:c2], now softened to "support the development" of literacy per the Omnibus. Annex III high-risk duties moved to 2 December 2027 [c:c1], which still lies before 2028, so the first kill condition (obligation before 2028) is not met on timing alone. Fines for provider and deployer obligations reach up to 15 000 000 EUR or 3 % of turnover [c:c4], capped at the lower figure for SMEs under Article 99(6).
+Free substitutes: the Bundesnetzagentur AI Service Desk offers a free interactive compliance compass (press release, July 2025), and SimpleAct offers a free quick check without sign-up; neither could be tied to a numeric claim. This supports the second kill condition for the classification step; it does not cover ongoing documentation.
+Compliance cost to launch (estimate): lawyer hourly rates in business law run 280 to 600 EUR net [c:c10]. Assuming 20 hours for GDPR documents, terms of service and a legal-services (RDG) opinion [E: 20 hours is an assumption, not sourced], at the 440 EUR midpoint:
+MATH: 20 * (280 + 600) / 2 = 8800
+Months to clearance: no licence, notified body or registration is needed to sell documentation software [E: absence of any such requirement found; not a lawyer-confirmed statement]; the lawyer opinion runs in parallel, so 1 month [E: assumed].
+GDPR: customer data is mostly company documents; personal data is limited to account holders. A DPIA is required only where processing is likely to result in a high risk [c:c8] (Article 35 text read on the same page). Exposure rated low.
+
+## Could not find
+The 2021 Commission impact assessment cost figures (not retrieved). A fixed-price quote for an AI-Act-product legal review. White & Case's Omnibus note (HTTP 403). A count of paying customers for SimpleAct or similar tools. Official Commission page for the consolidated Omnibus text (the Article 113 text above is from an unofficial reader site).
+
+## What would change this
+A lawyer opinion that the questionnaire output is a Rechtsdienstleistung would raise cost and months (registration under RDG). A fixed-price quote far from 8,800 EUR [E: estimate above] would move the cost row. If the tool adds an LLM that drafts customer-facing text, `limited` applies. Further delay of the 2 December 2027 date, or a free Commission documentation template, would weaken demand.

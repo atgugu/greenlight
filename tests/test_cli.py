@@ -35,7 +35,7 @@ def submit(ws, capsys, result, role="market"):
 def result(quote="the Pro plan costs 49 EUR per user per month", value="49 EUR", analysis=None):
     return {"analysis": analysis or good_analysis(),
             "claims": [{"id": "c1", "url": "https://vendor.example.com/pricing", "quote": quote, "value": value,
-                        "factor": "qualified_buyers", "strength": "money", "about": {"entity": "Pro plan"}}],
+                        "factor": "qualified_buyers", "strength": "money", "about": {"entity": "Pro plan", "unit": "per user per month"}}],
             "factors": {"qualified_buyers": {"value": 4200, "claims": ["c1"]},
                         "buyer_tier": {"value": "small_business", "claims": ["c1"]},
                         "market_direction": {"value": None, "note": "searched Eurostat, nothing on direction"}}}
@@ -131,3 +131,9 @@ def test_report_and_board_html_render_and_escape(ws, capsys):
     rep = (ws / "ideas/t1/report.html").read_text()
     assert "<script>alert" not in rep and "&lt;script&gt;" in rep and "claim-market.c1" in rep
     assert "t1" in (ws / "board.html").read_text()
+
+
+def test_thin_about_is_flagged(ws, capsys):
+    r = result(); r["claims"][0]["about"] = {"geo": "DE"}
+    out = submit(ws, capsys, r)
+    assert any(v["kind"] == "claim_about_thin" for v in out["violations"])

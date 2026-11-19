@@ -1,103 +1,562 @@
 {
  "buyer_voices": {
-  "value": 5,
+  "value": 2,
   "claims": [
-   "demand.c5",
-   "demand.c7",
-   "demand.c10",
-   "demand.c11",
-   "demand.c12"
+   "demand.c1",
+   "demand.c2"
   ],
-  "note": "Five distinct source URLs, all survey or association voices with numbers. Individual HN voices (clickety_clack, 2rsf, eclipsetheworld) describe AI Act paperwork but contain no number, so they cannot verify and are not counted. None is a German software firm asking for a tool. Engine recounts.",
+  "note": "HN search (several queries incl. Ask HN threads) and association statements. Many HN hits were vendors, excluded. Three further voices (bootstrapped founder, commenter on shifting requirements, German AI association) had no figure the engine can check. No voice states a budget.",
   "role": "demand"
  },
  "paying_today": {
-  "value": 0.38,
+  "value": 0.3816,
   "claims": [
-   "demand.c13",
-   "demand.c14",
-   "demand.c16",
-   "demand.c17",
-   "demand.c18"
+   "demand.c7"
   ],
   "math": [
    {
-    "expr": "159*12",
-    "result": 1908
-   },
-   {
-    "expr": "1908/5000",
+    "expr": "159*12/5000",
     "result": 0.3816
    }
   ],
   "assumptions": [
-   "A buyer's annual spend on a substitute equals the cheapest German tool plan billed yearly (list price, not observed spend)",
-   "No customer counts found, so list prices are treated as the price a buyer must beat"
+   "List price of the cheapest German small-firm substitute stands in for what buyers pay; no customer counts found",
+   "Yearly cost taken as 12 times the yearly-billed monthly price"
   ],
-  "note": "Range of substitute list prices: 1,908 EUR per year (SimpleAct Starter) up to 4,990 EUR per year (Complipath Starter, ratio 0.998) and up to 4,000 EUR one-off consultancy assessment (ratio 0.8). Observed spend per buyer not found.",
+  "note": "Priced substitutes c7-c9; no evidence of purchase volume. Searched for fixed-price consultant offers and fines avoided without a usable source.",
   "role": "demand"
  },
  "why_now_triggers": {
   "value": 2,
   "claims": [
-   "demand.c2",
-   "demand.c3"
+   "demand.c4",
+   "demand.c5"
   ],
-  "note": "High-risk Annex III date 2 Dec 2027 (embedded 2 Aug 2028, same Council sentence) and the 2 Dec 2026 transparency deadline, both from the Council press release of 29 June 2026. Commission FAQ confirms the 2027 dates. Both delay earlier dates, so the need is newer than first claimed.",
+  "note": "Annex III 2 Dec 2027 and Art. 50(2) 2 Dec 2026, both from a law-firm summary; primary text on EUR-Lex needs JavaScript. White & Case confirms publication (c6).",
   "role": "demand"
  },
  "pain_acuity": {
   "value": 3,
   "claims": [
-   "demand.c5",
-   "demand.c9"
+   "demand.c3"
   ],
-  "assumptions": [
-   "Score is a judgement: 89 percent expect high effort, but 48.6 percent had not prepared and free official tools exist"
-  ],
-  "note": "Annoying with workarounds (consultants, cheap tools, free checkers). No evidence of urgent spend by small software firms.",
+  "note": "Complaints exist and one cost estimate is large, but no one states they pay; SME relief and free tools lower urgency; high-risk dates slipped by 16 months.",
   "role": "demand"
  },
  "category_searched": {
   "value": 3,
   "claims": [
-   "demand.c19"
+   "demand.c10",
+   "demand.c11"
   ],
-  "assumptions": [
-   "Inferred from supply-side activity; no search volume or ad data was found"
-  ],
-  "note": "Many consultancies and tools exist, but the Ask HN thread had few replies and no search data was found.",
+  "note": "Visible vendor and open-source activity but no search-volume or buyer 'what tool' thread found.",
   "role": "demand"
  },
  "education_needed": {
   "value": 3,
-  "claims": [
-   "demand.c6"
-  ],
+  "claims": [],
   "assumptions": [
-   "Score is a judgement from awareness figures, not a measure of tool-category awareness"
+   "Judgement from the mix of voices and free official tools; no survey figure on category awareness found"
   ],
-  "note": "Bitkom: 37 percent expect to be affected, up from 23 percent a year earlier, so the regulation is known; the documentation-tool category is not shown to be known.",
+  "note": "Buyers know the Act exists, but classification and scope are unclear to many; an official scoping tool and a free Bitkom guide exist. Judgement, no figure.",
   "role": "demand"
  },
  "trigger_dated": {
   "value": "yes",
   "claims": [
-   "demand.c2",
-   "demand.c3"
+   "demand.c4"
   ],
-  "note": "2 December 2026 and 2 December 2027 both fall within 24 months of 2026-11-19.",
+  "note": "2 December 2027 is within 24 months of 19 Nov 2026.",
   "role": "demand"
  },
  "hype_risk": {
   "value": 3,
   "claims": [
-   "demand.c4"
+   "demand.c6"
+  ],
+  "note": "Statutory obligation is durable, but dates already slipped once, relief for SMEs grew, and enforcement timing is uncertain.",
+  "role": "demand"
+ },
+ "ltv_cac": {
+  "value": 3.1,
+  "claims": [
+   "economics.c4",
+   "economics.c5"
+  ],
+  "math": [
+   {
+    "expr": "310.42 / 0.02",
+    "result": 15521
+   },
+   {
+    "expr": "16 * 310.42",
+    "result": 4966.72
+   },
+   {
+    "expr": "15521 / 4966.72",
+    "result": 3.13
+   }
   ],
   "assumptions": [
-   "Judgement: the law is in force and fines apply, but the high-risk date has already slipped by about 16 months"
+   "gross profit per customer per month of 310.42 EUR rests on assumed hosting+API 25 EUR, payment fees 1.5%, support 1.5h at 50 EUR",
+   "churn 2.0% monthly interpolated between two benchmarks",
+   "CAC taken from the 16-month all-company median payback"
   ],
-  "note": "Durable legal need, but timing is soft.",
-  "role": "demand"
+  "note": "Sensitivity: 11-month payback gives about 4.5; the 26-month new-name CAC ratio case gives about 1.9.",
+  "role": "economics"
+ },
+ "cac_payback_months": {
+  "value": 16,
+  "claims": [
+   "economics.c3",
+   "economics.c4",
+   "economics.c5"
+  ],
+  "math": [],
+  "assumptions": [
+   "benchmark median payback applied to a new entrant at the top of the under-$5K contract band"
+  ],
+  "note": "Range 11 to 26 months depending on which benchmark is applied. No named channel CAC found.",
+  "role": "economics"
+ },
+ "gross_margin_pct": {
+  "value": 74.5,
+  "claims": [
+   "economics.c6"
+  ],
+  "math": [
+   {
+    "expr": "5000 / 12 - 25 - 5000 / 12 * 0.015 - 75",
+    "result": 310.42
+   },
+   {
+    "expr": "310.42 / (5000 / 12) * 100",
+    "result": 74.5
+   }
+  ],
+  "assumptions": [
+   "hosting plus model API cost 25 EUR per customer per month, no vendor quote",
+   "payment fees 1.5% of revenue",
+   "support 1.5 hours per month at 50 EUR per hour"
+  ],
+  "note": "Benchmark median software margin is 80%; bottom-up estimate is lower because support time is included.",
+  "role": "economics"
+ },
+ "revenue_year3": {
+  "value": 113629,
+  "claims": [],
+  "math": [
+   {
+    "expr": "1 / 0.02 * (1 - 0.98 ** 30) * 5000",
+    "result": 113629
+   }
+  ],
+  "assumptions": [
+   "1 new paying customer per month from month 1",
+   "2.0% monthly churn",
+   "price 5000 EUR per year, measured at mid-year-3 customer count"
+  ],
+  "note": "No reference class found for customers per month of comparable small products; searched only general SaaS benchmarks.",
+  "role": "economics"
+ },
+ "pricing_model_fit": {
+  "value": 4,
+  "claims": [
+   "economics.c7",
+   "economics.c8"
+  ],
+  "math": [],
+  "assumptions": [
+   "score is a judgement from competitor price pages, not buyer evidence"
+  ],
+  "note": "Annual billing at about 5000 EUR is offered by Complipath; lower SME tiers at 199-349 EUR per month exist.",
+  "role": "economics"
+ },
+ "better_by_x": {
+  "value": null,
+  "claims": [],
+  "math": [],
+  "assumptions": [],
+  "note": "Searched for German law-firm and consultant prices for AI Act documentation; found only secondary blogs with no hourly rates, so no comparison could be built.",
+  "role": "economics"
+ },
+ "churn_monthly_pct": {
+  "value": 2.0,
+  "claims": [
+   "economics.c1",
+   "economics.c2"
+  ],
+  "math": [
+   {
+    "expr": "1 - 0.98 ** 12",
+    "result": 0.2153
+   }
+  ],
+  "assumptions": [
+   "2.0% interpolated between 0.69% at $21K median contract value and 5.4% at $552 median contract value; no benchmark found for the 5000 EUR band"
+  ],
+  "note": "Benchmarks are from 2015 surveys with unclear gross/net definitions.",
+  "role": "economics"
+ },
+ "legal_class": {
+  "value": "minimal",
+  "claims": [
+   "rules.c9"
+  ],
+  "assumptions": [
+   "Product is a documentation and questionnaire tool with no Annex III use area; becomes limited if LLM-generated text triggers Article 50"
+  ],
+  "note": "Read Annex III and Articles 6, 50; other regime: German RDG (legal services). Not legal advice; lawyer opinion is next step.",
+  "role": "rules"
+ },
+ "compliance_cost_eur": {
+  "value": 8800,
+  "claims": [
+   "rules.c10"
+  ],
+  "math": [
+   {
+    "expr": "20*(280+600)/2",
+    "result": 8800
+   }
+  ],
+  "assumptions": [
+   "20 lawyer hours assumed for GDPR documents, terms and RDG opinion",
+   "midpoint of 280-600 EUR net hourly range"
+  ],
+  "note": "Searched for fixed-price AI Act product reviews and Commission impact-assessment figures; none retrieved.",
+  "role": "rules"
+ },
+ "months_to_clearance": {
+  "value": 1,
+  "claims": [],
+  "assumptions": [
+   "No licence, notified body or registration applies to documentation software; 1 month for a parallel lawyer opinion is assumed"
+  ],
+  "note": "Searched Annex III, Articles 6 and 50; found nothing requiring pre-sale clearance for this product.",
+  "role": "rules"
+ },
+ "gdpr_exposure": {
+  "value": "low",
+  "claims": [
+   "rules.c8"
+  ],
+  "assumptions": [
+   "Customer uploads are company documents, not personal data; only account-holder data processed"
+  ],
+  "note": "Article 35 DPIA trigger read; no high-risk processing identified.",
+  "role": "rules"
+ },
+ "mvp_cash_eur": {
+  "value": 4971.64,
+  "claims": [
+   "build.c1",
+   "build.c2",
+   "build.c3",
+   "build.c5"
+  ],
+  "math": [
+   {
+    "expr": "(5.99*2+6.49)*12",
+    "result": 221.64
+   },
+   {
+    "expr": "50*2+5*10",
+    "result": 150
+   },
+   {
+    "expr": "221.64+150+3000+1500+100",
+    "result": 4971.64
+   }
+  ],
+  "assumptions": [
+   "3000 EUR lawyer review of content and contract templates",
+   "1500 EUR test ads",
+   "100 EUR domain and misc",
+   "50M input and 5M output LLM tokens, USD treated as EUR"
+  ],
+  "note": "Public prices for hosting, storage, LLM, email; legal review and ads are assumptions.",
+  "role": "build"
+ },
+ "cash_to_breakeven_eur": {
+  "value": 7971.64,
+  "claims": [
+   "build.c4"
+  ],
+  "math": [
+   {
+    "expr": "4971.64+5*1100-6*(5000/12)",
+    "result": 7971.64
+   }
+  ],
+  "assumptions": [
+   "launch at month 5",
+   "running cost 300 EUR per month",
+   "sales and content 800 EUR per month",
+   "customers won at months 6, 8, 10, 12",
+   "monthly-equivalent billing of 5000 EUR per year"
+  ],
+  "note": "Peak cumulative need at month 9 under the stated plan; customer-win pace is unsourced.",
+  "role": "build"
+ },
+ "mvp_weeks": {
+  "value": 16,
+  "claims": [],
+  "math": [
+   {
+    "expr": "4+3+3+2+2+2",
+    "result": 16
+   }
+  ],
+  "assumptions": [
+   "block weeks are builder estimates for one developer with AI coding tools"
+  ],
+  "note": "Blocks: legal content 4, core app 3, doc generator 3, LLM drafting 2, billing and security 2, pilot fixes and review 2.",
+  "role": "build"
+ },
+ "support_load": {
+  "value": 3,
+  "claims": [
+   "build.c10"
+  ],
+  "assumptions": [
+   "moderate: self-serve wizard, but customers will ask case-specific classification questions that the product cannot answer as legal advice"
+  ],
+  "note": "Estimate from product shape; no support-volume data found.",
+  "role": "build"
+ },
+ "platform_dependency": {
+  "value": 4,
+  "claims": [
+   "build.c3"
+  ],
+  "assumptions": [
+   "LLM, hosting and payments are each replaceable; drafting can fall back to templates"
+  ],
+  "note": "Vendors: LLM API, Hetzner, Stripe, email provider. Anthropic usage policy read but no passage on this use found; terms unverified.",
+  "role": "build"
+ },
+ "data_access": {
+  "value": "open",
+  "claims": [
+   "build.c7"
+  ],
+  "assumptions": [],
+  "note": "AI Act text and Annex IV are published openly; customer-specific inputs come from the customer.",
+  "role": "build"
+ },
+ "ops_hours_per_week": {
+  "value": 8,
+  "claims": [
+   "build.c6",
+   "build.c12"
+  ],
+  "assumptions": [
+   "8 hours per week at about 5 to 20 customers: content upkeep, support, infra"
+  ],
+  "note": "Rules and dates change, so upkeep is recurring; hours are an estimate.",
+  "role": "build"
+ },
+ "qualified_buyers": {
+  "value": 3721,
+  "claims": [
+   "market.c1",
+   "market.c2",
+   "market.c3",
+   "market.c7",
+   "market.c8",
+   "market.c9",
+   "market.c15",
+   "market.c20",
+   "market.c21"
+  ],
+  "math": [
+   {
+    "expr": "5188+3925+2064+159+107+70",
+    "result": 11513
+   },
+   {
+    "expr": "(5188+3925+2064+159+107+70)*0.3232",
+    "result": 3721
+   }
+  ],
+  "assumptions": [
+   "Share of firms that ship AI features in a product is proxied by the share of firms in NACE J62-J63 with 10+ staff that use AI technologies for production processes (32.32 percent, DE, 2025); this is a proxy, not a measured count of AI providers.",
+   "All 10-249 staff firms in J62 and J582 are counted as possible buyers; contract-only developers are not separated out."
+  ],
+  "note": "Bottom-up from Eurostat sbs_sc_ovw (enterprise counts, DE, 2024) times an AI proxy share. Lower-bound check: even 1 percent of 11513 firms is above the 100 bar. Excluding the 10-19 staff band gives 1993. No independent top-down count of German software firms with AI products found.",
+  "role": "market"
+ },
+ "buyer_tier": {
+  "value": "small_business",
+  "claims": [
+   "market.c19",
+   "market.c1"
+  ],
+  "math": [
+   {
+    "expr": "9998.82*1000000/5188",
+    "result": 1927297.61
+   },
+   {
+    "expr": "5000/(9998.82*1000000/5188)",
+    "result": 0.0025943
+   }
+  ],
+  "note": "Buyers are firms with 10-249 staff; average turnover of the smallest band is about 1.9M EUR, so the 5000 EUR price is a managing-director or CTO purchase under about 0.3 percent of turnover.",
+  "role": "market"
+ },
+ "market_direction": {
+  "value": "growing",
+  "claims": [
+   "market.c1",
+   "market.c2",
+   "market.c3",
+   "market.c4",
+   "market.c5",
+   "market.c6",
+   "market.c7",
+   "market.c8",
+   "market.c9",
+   "market.c10",
+   "market.c11",
+   "market.c12",
+   "market.c13",
+   "market.c14",
+   "market.c16",
+   "market.c17",
+   "market.c18"
+  ],
+  "math": [
+   {
+    "expr": "100697/95922",
+    "result": 1.04978
+   },
+   {
+    "expr": "(5188+3925+2064+159+107+70)/(5796+4003+1998+218+110+62)",
+    "result": 0.9447
+   }
+  ],
+  "note": "Count of 10-249 staff software firms is flat to slightly down (2021 to 2024); all J62 firms up about 5 percent; AI adoption in the sector up from 31.59 to 78.22 percent (2024 questionnaire change breaks comparability, 2021 to 2023 alone is up). Direction rests on adopter growth plus the dated regulatory deadlines, not on firm counts.",
+  "role": "market"
+ },
+ "direct_competitors": {
+  "value": 3,
+  "claims": [
+   "competition.c1",
+   "competition.c1b",
+   "competition.c2",
+   "competition.c3"
+  ],
+  "math": [
+   {
+    "expr": "279*12",
+    "result": 3348
+   }
+  ],
+  "note": "SimpleAct, Validaitor, flowgeist. flowgeist read via directory listing only (agent_read). Excluded: AICompliance Hub (Launching Soon), quote-only vendors (Saidot, Modulos, secjur, heyData), consultancies (Proliance, EuroAIGuard).",
+  "role": "competition"
+ },
+ "incumbent_bundles": {
+  "value": 3,
+  "claims": [
+   "competition.c5",
+   "competition.c6",
+   "competition.c7",
+   "competition.c8",
+   "competition.c9"
+  ],
+  "note": "Microsoft, OneTrust, Vanta. Revenue shown for OneTrust (c7) and Vanta (c9); Microsoft is far above 100M EUR. IBM not counted: product page does not name the EU AI Act.",
+  "role": "competition"
+ },
+ "moat_type": {
+  "value": "none",
+  "claims": [],
+  "assumptions": [
+   "No mechanism named: entry prices of 59 and 199 EUR per month and free official tools suggest a commodity feature set."
+  ],
+  "note": "Judgement from the competitor set, not a measured value.",
+  "role": "competition"
+ },
+ "incumbent_response_months": {
+  "value": 0,
+  "claims": [
+   "competition.c8"
+  ],
+  "assumptions": [
+   "Nearest incumbent (Vanta) already ships EU AI Act aligned assessments, so 0 months to a credible copy."
+  ],
+  "note": "Vanta and OneTrust already ship; German-specific depth could take longer but was not measured.",
+  "role": "competition"
+ },
+ "price_trend": {
+  "value": null,
+  "claims": [],
+  "note": "Archived Validaitor pricing only has a 2026 capture; Vanta and OneTrust pricing pages carry no comparable public list prices; SimpleAct archive returned 404.",
+  "role": "competition"
+ },
+ "first_customers_named": {
+  "value": 5,
+  "claims": [
+   "channels.c1",
+   "channels.c3",
+   "channels.c5",
+   "channels.c6",
+   "channels.c10"
+  ],
+  "note": "Three associations with a public member route (BITMi, Bitkom on its own about page, OSBA) plus two software firms with AI features (agorum, ContractHero). Headcount fit unverified; associations are channels, not buyers. Searched Wikipedia, company about pages, KI Bundesverband; heyData excluded as competitor.",
+  "role": "channels"
+ },
+ "weeks_to_first_customer": {
+  "value": 14,
+  "claims": [],
+  "math": [
+   {
+    "expr": "2+6+4+2",
+    "result": 14
+   }
+  ],
+  "assumptions": [
+   "2 weeks outreach through association contacts",
+   "6 weeks pilot",
+   "4 weeks contract and security review",
+   "2 weeks signature by managing director",
+   "no comparable cycle found"
+  ],
+  "note": "Searched HubSpot, Salesforce, Pipedrive, SaaStr, HN comments; no usable sales-cycle figure. Private buyers, so no TED timeline applies.",
+  "role": "channels"
+ },
+ "channel_250": {
+  "value": 3,
+  "claims": [
+   "channels.c1",
+   "channels.c3",
+   "channels.c7",
+   "channels.c8"
+  ],
+  "math": [
+   {
+    "expr": "250/2500*100",
+    "result": 10
+   }
+  ],
+  "note": "One plausible channel family (IT-Mittelstand associations: BITMi 2,500 members, Bitkom 1,000+ SMEs) and a comparable (heyData, 2,500+ customers) showing the buyer type buys compliance SaaS. Not proven for AI Act tooling and the comparable's entry price is 59 EUR per month versus 5000 EUR per year planned; heyData already sells an AI Act module.",
+  "role": "channels"
+ },
+ "redteam_open_fatals": {
+  "value": 2,
+  "claims": [
+   "redteam.c1",
+   "redteam.c2",
+   "redteam.c3"
+  ],
+  "math": [
+   {
+    "expr": "279*12",
+    "result": 3348
+   }
+  ],
+  "note": "Counted: feature-parity German tool priced below plan (c1,c2); free Annex IV template (c3). Not counted: SME simplification (form not confirmed published), 5-15% scope (market arithmetic keeps count above 100), incumbent bundling (scored on its own row). Searched Secureframe/Drata pages (404/blocked), Commission simplified form (not found).",
+  "role": "redteam"
  }
 }

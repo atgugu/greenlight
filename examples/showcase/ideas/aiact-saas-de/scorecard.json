@@ -2,55 +2,70 @@
  "idea": "aiact-saas-de",
  "scale": "L1",
  "geo": "EU27",
- "verdict": "DEFER",
+ "verdict": "NO-GO",
  "confidence": "low",
  "reasons": [
-  "required gates unknown: qualified_buyers, weeks_to_first_customer, ltv_cac, revenue_year3, mvp_cash_eur",
-  "16 of 19 gates unknown"
+  "FATAL: Red-team findings left standing = 2"
  ],
  "tags": {
-  "FATAL": 0,
-  "BLOCKER": 1,
-  "RISK": 0,
+  "FATAL": 1,
+  "BLOCKER": 3,
+  "RISK": 7,
   "ADVANTAGE": 0
  },
  "gates": {
-  "GO": 2,
-  "WATCH": 0,
-  "NOGO": 1,
-  "UNKNOWN": 16
+  "GO": 1,
+  "WATCH": 15,
+  "NOGO": 3,
+  "UNKNOWN": 0
  },
  "receipts": {
-  "verified": 19,
+  "verified": 51,
   "agent_read": 0,
   "rejected": 0,
-  "unfetchable": 0,
-  "estimates": 5
+  "unfetchable": 1,
+  "estimates": 30
  },
  "source_domains": [
-  "actuia.com",
-  "aiactblog.nl",
-  "alicelabs.ai",
+  "algolia.com",
+  "anthropic.com",
+  "artificialintelligenceact.eu",
   "bitkom.org",
-  "boersen-zeitung.de",
-  "business-punk.com",
+  "contracthero.com",
+  "dlapiper.com",
   "europa.eu",
   "europeanpurpose.com",
-  "gdpr.eu",
+  "fpf.org",
+  "gdpr-info.eu",
+  "gesetze-im-internet.de",
+  "getaleph.com",
+  "hetzner.com",
+  "it-recht-kanzlei.de",
+  "linklaters.com",
+  "microsoft.com",
+  "onetrust.com",
+  "osb-alliance.de",
+  "pinsentmasons.com",
+  "proliance.ai",
+  "resend.com",
+  "securityscientist.net",
+  "simpleact.de",
+  "simpleact.eu",
+  "stripe.com",
   "toolradar.com",
-  "wavect.io"
+  "whitecase.com"
  ],
  "dimensions": {
   "demand": "red",
-  "reach": "grey",
-  "money": "grey",
-  "build": "grey",
-  "durability": "grey",
-  "rules": "grey",
-  "founder": "grey",
-  "timing": "amber"
+  "reach": "amber",
+  "money": "amber",
+  "build": "amber",
+  "durability": "red",
+  "rules": "amber",
+  "founder": "amber",
+  "timing": "green"
  },
- "factors_assessed": 8,
+ "factors_assessed": 37,
  "factors_total": 48,
  "rows": [
   {
@@ -62,20 +77,16 @@
    "assessor": "computed",
    "unit": "count",
    "bar": ">= 5",
-   "value": 5,
+   "value": 1,
    "grade": "verified",
-   "result": "GO",
-   "tag": null,
+   "result": "WATCH",
+   "tag": "BLOCKER",
    "strength": "talk",
    "claims": [
-    "demand.c5",
-    "demand.c7",
-    "demand.c10",
-    "demand.c11",
-    "demand.c12"
+    "demand.c1"
    ],
    "capped": false,
-   "note": "Five distinct source URLs, all survey or association voices with numbers. Individual HN voices (clickety_clack, 2rsf, eclipsetheworld) describe AI Act paperwork but contain no number, so they cannot verify and are not counted. None is a German software firm asking for a tool. Engine recounts."
+   "note": "HN search (several queries incl. Ask HN threads) and association statements. Many HN hits were vendors, excluded. Three further voices (bootstrapped founder, commenter on shifting requirements, German AI association) had no figure the engine can check. No voice states a budget."
   },
   {
    "id": "paying_today",
@@ -86,20 +97,16 @@
    "assessor": "agent",
    "unit": "ratio_to_price",
    "bar": ">= 1× planned price",
-   "value": 0.38,
+   "value": 0.3816,
    "grade": "estimate",
    "result": "NOGO",
    "tag": "BLOCKER",
-   "strength": "money",
+   "strength": "talk",
    "claims": [
-    "demand.c13",
-    "demand.c14",
-    "demand.c16",
-    "demand.c17",
-    "demand.c18"
+    "demand.c7"
    ],
    "capped": false,
-   "note": "Range of substitute list prices: 1,908 EUR per year (SimpleAct Starter) up to 4,990 EUR per year (Complipath Starter, ratio 0.998) and up to 4,000 EUR one-off consultancy assessment (ratio 0.8). Observed spend per buyer not found."
+   "note": "Priced substitutes c7-c9; no evidence of purchase volume. Searched for fixed-price consultant offers and fines avoided without a usable source."
   },
   {
    "id": "why_now_triggers",
@@ -114,13 +121,12 @@
    "grade": "verified",
    "result": "GO",
    "tag": null,
-   "strength": "intent",
+   "strength": "talk",
    "claims": [
-    "demand.c2",
-    "demand.c3"
+    "demand.c4"
    ],
    "capped": false,
-   "note": "High-risk Annex III date 2 Dec 2027 (embedded 2 Aug 2028, same Council sentence) and the 2 Dec 2026 transparency deadline, both from the Council press release of 29 June 2026. Commission FAQ confirms the 2027 dates. Both delay earlier dates, so the need is newer than first claimed."
+   "note": "Annex III 2 Dec 2027 and Art. 50(2) 2 Dec 2026, both from a law-firm summary; primary text on EUR-Lex needs JavaScript. White & Case confirms publication (c6)."
   },
   {
    "id": "qualified_buyers",
@@ -131,14 +137,24 @@
    "assessor": "agent",
    "unit": "count",
    "bar": ">= 100 (L1) / 1,000 (L2) / 10,000 (L3)",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 3721,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "intent",
+   "claims": [
+    "market.c1",
+    "market.c2",
+    "market.c3",
+    "market.c7",
+    "market.c8",
+    "market.c9",
+    "market.c15",
+    "market.c20",
+    "market.c21"
+   ],
+   "capped": true,
+   "note": "Bottom-up from Eurostat sbs_sc_ovw (enterprise counts, DE, 2024) times an AI proxy share. Lower-bound check: even 1 percent of 11513 firms is above the 100 bar. Excluding the 10-19 staff band gives 1993. No independent top-down count of German software firms with AI products found."
   },
   {
    "id": "first_customers_named",
@@ -149,14 +165,20 @@
    "assessor": "agent",
    "unit": "count",
    "bar": "10",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
-   "strength": null,
-   "claims": [],
+   "value": 5,
+   "grade": "estimate",
+   "result": "WATCH",
+   "tag": "RISK",
+   "strength": "talk",
+   "claims": [
+    "channels.c1",
+    "channels.c3",
+    "channels.c5",
+    "channels.c6",
+    "channels.c10"
+   ],
    "capped": false,
-   "note": ""
+   "note": "Three associations with a public member route (BITMi, Bitkom on its own about page, OSBA) plus two software firms with AI features (agorum, ContractHero). Headcount fit unverified; associations are channels, not buyers. Searched Wikipedia, company about pages, KI Bundesverband; heyData excluded as competitor."
   },
   {
    "id": "weeks_to_first_customer",
@@ -167,14 +189,14 @@
    "assessor": "agent",
    "unit": "weeks",
    "bar": "< 12 (> 26 no-go) at L1",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
+   "value": 14,
+   "grade": "estimate",
+   "result": "WATCH",
+   "tag": "RISK",
    "strength": null,
    "claims": [],
    "capped": false,
-   "note": ""
+   "note": "Searched HubSpot, Salesforce, Pipedrive, SaaStr, HN comments; no usable sales-cycle figure. Private buyers, so no TED timeline applies."
   },
   {
    "id": "ltv_cac",
@@ -185,14 +207,17 @@
    "assessor": "agent",
    "unit": "ratio",
    "bar": ">= 3 good · < 2 blocker · < 1 fatal",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 3.1,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "economics.c4",
+    "economics.c5"
+   ],
+   "capped": true,
+   "note": "Sensitivity: 11-month payback gives about 4.5; the 26-month new-name CAC ratio case gives about 1.9."
   },
   {
    "id": "cac_payback_months",
@@ -203,14 +228,18 @@
    "assessor": "agent",
    "unit": "months",
    "bar": "< 12 (> 24 no-go) at L1",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
-   "strength": null,
-   "claims": [],
+   "value": 16,
+   "grade": "estimate",
+   "result": "WATCH",
+   "tag": "RISK",
+   "strength": "talk",
+   "claims": [
+    "economics.c3",
+    "economics.c4",
+    "economics.c5"
+   ],
    "capped": false,
-   "note": ""
+   "note": "Range 11 to 26 months depending on which benchmark is applied. No named channel CAC found."
   },
   {
    "id": "gross_margin_pct",
@@ -221,14 +250,16 @@
    "assessor": "agent",
    "unit": "percent",
    "bar": ">= 50% (< 40% no-go) at L1",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 74.5,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "economics.c6"
+   ],
+   "capped": true,
+   "note": "Benchmark median software margin is 80%; bottom-up estimate is lower because support time is included."
   },
   {
    "id": "revenue_year3",
@@ -239,14 +270,14 @@
    "assessor": "agent",
    "unit": "eur_per_year",
    "bar": ">= €50k (< €20k fatal) at L1",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 113629,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
    "strength": null,
    "claims": [],
-   "capped": false,
-   "note": ""
+   "capped": true,
+   "note": "No reference class found for customers per month of comparable small products; searched only general SaaS benchmarks."
   },
   {
    "id": "mvp_cash_eur",
@@ -257,14 +288,19 @@
    "assessor": "agent",
    "unit": "eur",
    "bar": "< €10k (> €20k no-go) at L1",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 4971.64,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "money",
+   "claims": [
+    "build.c1",
+    "build.c2",
+    "build.c3",
+    "build.c5"
+   ],
+   "capped": true,
+   "note": "Public prices for hosting, storage, LLM, email; legal review and ads are assumptions."
   },
   {
    "id": "cash_to_breakeven_eur",
@@ -275,14 +311,16 @@
    "assessor": "agent",
    "unit": "eur",
    "bar": "< €10k (> €50k wrong scale) at L1",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 7971.64,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "money",
+   "claims": [
+    "build.c4"
+   ],
+   "capped": true,
+   "note": "Peak cumulative need at month 9 under the stated plan; customer-win pace is unsourced."
   },
   {
    "id": "mvp_weeks",
@@ -293,14 +331,14 @@
    "assessor": "agent",
    "unit": "weeks",
    "bar": "< 16 (> 26 no-go)",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
+   "value": 16,
+   "grade": "estimate",
+   "result": "WATCH",
+   "tag": "RISK",
    "strength": null,
    "claims": [],
    "capped": false,
-   "note": ""
+   "note": "Blocks: legal content 4, core app 3, doc generator 3, LLM drafting 2, billing and security 2, pilot fixes and review 2."
   },
   {
    "id": "direct_competitors",
@@ -311,14 +349,19 @@
    "assessor": "agent",
    "unit": "count",
    "bar": "1–5 (none and > 10 are both bad)",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 3,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "competition.c1",
+    "competition.c1b",
+    "competition.c2",
+    "competition.c3"
+   ],
+   "capped": true,
+   "note": "SimpleAct, Validaitor, flowgeist. flowgeist read via directory listing only (agent_read). Excluded: AICompliance Hub (Launching Soon), quote-only vendors (Saidot, Modulos, secjur, heyData), consultancies (Proliance, EuroAIGuard)."
   },
   {
    "id": "incumbent_bundles",
@@ -329,14 +372,20 @@
    "assessor": "agent",
    "unit": "count",
    "bar": "0",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "value": 3,
+   "grade": "estimate",
+   "result": "NOGO",
+   "tag": "BLOCKER",
+   "strength": "talk",
+   "claims": [
+    "competition.c5",
+    "competition.c6",
+    "competition.c7",
+    "competition.c8",
+    "competition.c9"
+   ],
+   "capped": true,
+   "note": "Microsoft, OneTrust, Vanta. Revenue shown for OneTrust (c7) and Vanta (c9); Microsoft is far above 100M EUR. IBM not counted: product page does not name the EU AI Act."
   },
   {
    "id": "legal_class",
@@ -347,14 +396,16 @@
    "assessor": "agent",
    "unit": "enum:minimal|limited|high-risk|unacceptable|not-in-scope",
    "bar": "not unacceptable",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": "minimal",
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "rules.c9"
+   ],
+   "capped": true,
+   "note": "Read Annex III and Articles 6, 50; other regime: German RDG (legal services). Not legal advice; lawyer opinion is next step."
   },
   {
    "id": "redteam_open_fatals",
@@ -365,14 +416,18 @@
    "assessor": "agent",
    "unit": "count",
    "bar": "0",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
-   "strength": null,
-   "claims": [],
+   "value": 2,
+   "grade": "verified",
+   "result": "NOGO",
+   "tag": "FATAL",
+   "strength": "talk",
+   "claims": [
+    "redteam.c1",
+    "redteam.c2",
+    "redteam.c3"
+   ],
    "capped": false,
-   "note": ""
+   "note": "Counted: feature-parity German tool priced below plan (c1,c2); free Annex IV template (c3). Not counted: SME simplification (form not confirmed published), 5-15% scope (market arithmetic keeps count above 100), incumbent bundling (scored on its own row). Searched Secureframe/Drata pages (404/blocked), Commission simplified form (not found)."
   },
   {
    "id": "customers_vs_buyers",
@@ -383,14 +438,24 @@
    "assessor": "computed",
    "unit": "ratio",
    "bar": "<= 5% (> 100% is impossible)",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 0.003225,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "intent",
+   "claims": [
+    "market.c1",
+    "market.c2",
+    "market.c3",
+    "market.c7",
+    "market.c8",
+    "market.c9",
+    "market.c15",
+    "market.c20",
+    "market.c21"
+   ],
+   "capped": true,
+   "note": "12 customers at €5,000/yr to reach €60,000/yr, of 3,721 reachable buyers"
   },
   {
    "id": "runway_vs_first_revenue",
@@ -401,14 +466,14 @@
    "assessor": "computed",
    "unit": "ratio",
    "bar": ">= 2",
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
+   "value": 1.3,
+   "grade": "computed",
+   "result": "WATCH",
+   "tag": "RISK",
    "strength": null,
    "claims": [],
    "capped": false,
-   "note": ""
+   "note": "runway 9 months (profile) vs 6.9 months to first revenue"
   },
   {
    "id": "pain_acuity",
@@ -423,13 +488,12 @@
    "grade": "estimate",
    "result": "WATCH",
    "tag": null,
-   "strength": "talk",
+   "strength": null,
    "claims": [
-    "demand.c5",
-    "demand.c9"
+    "demand.c3"
    ],
    "capped": true,
-   "note": "Annoying with workarounds (consultants, cheap tools, free checkers). No evidence of urgent spend by small software firms."
+   "note": "Complaints exist and one cost estimate is large, but no one states they pay; SME relief and free tools lower urgency; high-risk dates slipped by 16 months."
   },
   {
    "id": "category_searched",
@@ -441,15 +505,16 @@
    "unit": null,
    "bar": null,
    "value": 3,
-   "grade": "estimate",
-   "result": "WATCH",
+   "grade": "verified",
+   "result": "GO",
    "tag": null,
    "strength": "talk",
    "claims": [
-    "demand.c19"
+    "demand.c10",
+    "demand.c11"
    ],
-   "capped": true,
-   "note": "Many consultancies and tools exist, but the Ask HN thread had few replies and no search data was found."
+   "capped": false,
+   "note": "Visible vendor and open-source activity but no search-volume or buyer 'what tool' thread found."
   },
   {
    "id": "market_direction",
@@ -460,14 +525,32 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": "growing",
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "market.c1",
+    "market.c2",
+    "market.c3",
+    "market.c4",
+    "market.c5",
+    "market.c6",
+    "market.c7",
+    "market.c8",
+    "market.c9",
+    "market.c10",
+    "market.c11",
+    "market.c12",
+    "market.c13",
+    "market.c14",
+    "market.c16",
+    "market.c17",
+    "market.c18"
+   ],
+   "capped": true,
+   "note": "Count of 10-249 staff software firms is flat to slightly down (2021 to 2024); all J62 firms up about 5 percent; AI adoption in the sector up from 31.59 to 78.22 percent (2024 questionnaire change breaks comparability, 2021 to 2023 alone is up). Direction rests on adopter growth plus the dated regulatory deadlines, not on firm counts."
   },
   {
    "id": "education_needed",
@@ -482,12 +565,10 @@
    "grade": "estimate",
    "result": "WATCH",
    "tag": null,
-   "strength": "talk",
-   "claims": [
-    "demand.c6"
-   ],
+   "strength": null,
+   "claims": [],
    "capped": true,
-   "note": "Bitkom: 37 percent expect to be affected, up from 23 percent a year earlier, so the regulation is known; the documentation-tool category is not shown to be known."
+   "note": "Buyers know the Act exists, but classification and scope are unclear to many; an official scoping tool and a free Bitkom guide exist. Judgement, no figure."
   },
   {
    "id": "best_evidence_strength",
@@ -516,14 +597,17 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": "small_business",
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "market.c19",
+    "market.c1"
+   ],
+   "capped": true,
+   "note": "Buyers are firms with 10-249 staff; average turnover of the smallest band is about 1.9M EUR, so the 5000 EUR price is a managing-director or CTO purchase under about 0.3 percent of turnover."
   },
   {
    "id": "sales_motion_fit",
@@ -570,14 +654,19 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 3,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "channels.c1",
+    "channels.c3",
+    "channels.c7",
+    "channels.c8"
+   ],
+   "capped": true,
+   "note": "One plausible channel family (IT-Mittelstand associations: BITMi 2,500 members, Bitkom 1,000+ SMEs) and a comparable (heyData, 2,500+ customers) showing the buyer type buys compliance SaaS. Not proven for AI Act tooling and the comparable's entry price is 59 EUR per month versus 5000 EUR per year planned; heyData already sells an AI Act module."
   },
   {
    "id": "pricing_model_fit",
@@ -588,14 +677,17 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 4,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "economics.c7",
+    "economics.c8"
+   ],
+   "capped": true,
+   "note": "Annual billing at about 5000 EUR is offered by Complipath; lower SME tiers at 199-349 EUR per month exist."
   },
   {
    "id": "better_by_x",
@@ -613,7 +705,7 @@
    "strength": null,
    "claims": [],
    "capped": false,
-   "note": ""
+   "note": "Searched for German law-firm and consultant prices for AI Act documentation; found only secondary blogs with no hourly rates, so no comparison could be built."
   },
   {
    "id": "churn_monthly_pct",
@@ -624,14 +716,17 @@
    "assessor": "agent",
    "unit": "percent",
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 2.0,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
    "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "claims": [
+    "economics.c1",
+    "economics.c2"
+   ],
+   "capped": true,
+   "note": "Benchmarks are from 2015 surveys with unclear gross/net definitions."
   },
   {
    "id": "revenue_ceiling_monthly",
@@ -660,14 +755,16 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 3,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "build.c10"
+   ],
+   "capped": true,
+   "note": "Estimate from product shape; no support-volume data found."
   },
   {
    "id": "platform_dependency",
@@ -678,14 +775,16 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 4,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "money",
+   "claims": [
+    "build.c3"
+   ],
+   "capped": true,
+   "note": "Vendors: LLM API, Hetzner, Stripe, email provider. Anthropic usage policy read but no passage on this use found; terms unverified."
   },
   {
    "id": "data_access",
@@ -696,14 +795,16 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": "open",
+   "grade": "verified",
+   "result": "GO",
    "tag": null,
-   "strength": null,
-   "claims": [],
+   "strength": "talk",
+   "claims": [
+    "build.c7"
+   ],
    "capped": false,
-   "note": ""
+   "note": "AI Act text and Annex IV are published openly; customer-specific inputs come from the customer."
   },
   {
    "id": "ops_hours_per_week",
@@ -714,14 +815,17 @@
    "assessor": "agent",
    "unit": "hours",
    "bar": null,
-   "value": null,
-   "grade": "unknown",
+   "value": 8,
+   "grade": "estimate",
    "result": "UNKNOWN",
    "tag": null,
-   "strength": null,
-   "claims": [],
+   "strength": "talk",
+   "claims": [
+    "build.c6",
+    "build.c12"
+   ],
    "capped": false,
-   "note": ""
+   "note": "Rules and dates change, so upkeep is recurring; hours are an estimate."
   },
   {
    "id": "moat_type",
@@ -732,14 +836,14 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
+   "value": "none",
+   "grade": "estimate",
+   "result": "WATCH",
+   "tag": "RISK",
    "strength": null,
    "claims": [],
    "capped": false,
-   "note": ""
+   "note": "Judgement from the competitor set, not a measured value."
   },
   {
    "id": "incumbent_response_months",
@@ -750,14 +854,16 @@
    "assessor": "agent",
    "unit": "months",
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
-   "tag": null,
+   "value": 0,
+   "grade": "estimate",
+   "result": "WATCH",
+   "tag": "RISK",
    "strength": null,
-   "claims": [],
+   "claims": [
+    "competition.c8"
+   ],
    "capped": false,
-   "note": ""
+   "note": "Vanta and OneTrust already ship; German-specific depth could take longer but was not measured."
   },
   {
    "id": "price_trend",
@@ -775,7 +881,7 @@
    "strength": null,
    "claims": [],
    "capped": false,
-   "note": ""
+   "note": "Archived Validaitor pricing only has a 2026 capture; Vanta and OneTrust pricing pages carry no comparable public list prices; SimpleAct archive returned 404."
   },
   {
    "id": "compliance_cost_eur",
@@ -786,14 +892,16 @@
    "assessor": "agent",
    "unit": "eur",
    "bar": null,
-   "value": null,
-   "grade": "unknown",
+   "value": 8800,
+   "grade": "estimate",
    "result": "UNKNOWN",
    "tag": null,
    "strength": null,
-   "claims": [],
+   "claims": [
+    "rules.c10"
+   ],
    "capped": false,
-   "note": ""
+   "note": "Searched for fixed-price AI Act product reviews and Commission impact-assessment figures; none retrieved."
   },
   {
    "id": "months_to_clearance",
@@ -804,14 +912,14 @@
    "assessor": "agent",
    "unit": "months",
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 1,
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
    "strength": null,
    "claims": [],
-   "capped": false,
-   "note": ""
+   "capped": true,
+   "note": "Searched Annex III, Articles 6 and 50; found nothing requiring pre-sale clearance for this product."
   },
   {
    "id": "gdpr_exposure",
@@ -822,14 +930,16 @@
    "assessor": "agent",
    "unit": null,
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": "low",
+   "grade": "estimate",
+   "result": "WATCH",
    "tag": null,
-   "strength": null,
-   "claims": [],
-   "capped": false,
-   "note": ""
+   "strength": "talk",
+   "claims": [
+    "rules.c8"
+   ],
+   "capped": true,
+   "note": "Article 35 DPIA trigger read; no high-risk processing identified."
   },
   {
    "id": "domain_background",
@@ -894,14 +1004,14 @@
    "assessor": "computed",
    "unit": "ratio",
    "bar": null,
-   "value": null,
-   "grade": "unknown",
-   "result": "UNKNOWN",
+   "value": 0.27,
+   "grade": "computed",
+   "result": "GO",
    "tag": null,
    "strength": null,
    "claims": [],
    "capped": false,
-   "note": ""
+   "note": "8 h/week needed vs 30 available"
   },
   {
    "id": "trigger_dated",
@@ -916,13 +1026,12 @@
    "grade": "verified",
    "result": "UNKNOWN",
    "tag": null,
-   "strength": "intent",
+   "strength": "talk",
    "claims": [
-    "demand.c2",
-    "demand.c3"
+    "demand.c4"
    ],
    "capped": false,
-   "note": "2 December 2026 and 2 December 2027 both fall within 24 months of 2026-11-19."
+   "note": "2 December 2027 is within 24 months of 19 Nov 2026."
   },
   {
    "id": "hype_risk",
@@ -934,15 +1043,15 @@
    "unit": null,
    "bar": null,
    "value": 3,
-   "grade": "estimate",
-   "result": "WATCH",
+   "grade": "verified",
+   "result": "GO",
    "tag": null,
-   "strength": "intent",
+   "strength": "talk",
    "claims": [
-    "demand.c4"
+    "demand.c6"
    ],
-   "capped": true,
-   "note": "Durable legal need, but timing is soft."
+   "capped": false,
+   "note": "Statutory obligation is durable, but dates already slipped once, relief for SMEs grew, and enforcement timing is uncertain."
   }
  ],
  "prereg": {
