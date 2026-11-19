@@ -233,3 +233,18 @@ def test_abridged_scorecard_keeps_decisive_rows(ws, capsys):
     full = render.scorecard_text(card, F.load(), "d")
     short = render.scorecard_text(card, F.load(), "d", abridged=True)
     assert len(short) < len(full) and "VERDICT" in short and "DIMENSIONS" in short
+
+
+def test_claim_shards_partition_the_list_even_as_verdicts_arrive(ws, capsys):
+    d = ws / "ideas/t1"
+    claims = [{"id": f"r.c{i:02d}", "url": "u", "quote": "q", "value": "1", "check": {"status": "VERIFIED"}} for i in range(23)]
+    (d / "claims.json").write_text(json.dumps(claims))
+    seen = []
+    for shard in range(3):
+        cli.main(["claims", "t1", "--pending", "--shard", str(shard), "--of", "3"])
+        out = json.loads(capsys.readouterr().out)
+        seen += [c["id"] for c in out]
+        # a sibling reviewer records verdicts between slices: must not shift anyone else's shard
+        sup = [{"id": c["id"], "support": "confirmed"} for c in out]
+        (ws / "s.json").write_text(json.dumps(sup)); cli.main(["support", "t1", str(ws / "s.json")]); capsys.readouterr()
+    assert sorted(seen) == sorted(c["id"] for c in claims)

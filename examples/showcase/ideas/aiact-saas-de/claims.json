@@ -23,7 +23,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:38:16Z",
    "domain": "algolia.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Jan 2026 HN comment by EU founder stating building startups since 2015; anecdotal single voice."
  },
  {
   "id": "demand.c2",
@@ -49,7 +51,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:26:23Z",
    "domain": "algolia.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "'2nd line' is an ordinal label (second line of defense), not a count; anecdotal sentiment only."
  },
  {
   "id": "demand.c3",
@@ -75,7 +79,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:41:58Z",
    "domain": "algolia.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "Secondhand HN quote of older EC study; applies to firms already having a QMS, excludes legal costs."
  },
  {
   "id": "demand.c4",
@@ -101,7 +107,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:40Z",
    "domain": "dlapiper.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "DLA table: Annex III high-risk areas incl. administration of justice apply from 2 December 2027."
  },
  {
   "id": "demand.c5",
@@ -127,7 +135,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:40Z",
    "domain": "dlapiper.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "Prose says 2 Dec 2026, but same page's table gives 2 Dec 2027 for Art 50(2) legacy systems."
  },
  {
   "id": "demand.c6",
@@ -153,7 +163,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:58:03Z",
    "domain": "whitecase.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "White & Case: AI Omnibus published in OJ 24 July 2026 as Regulation (EU) 2026/1744."
  },
  {
   "id": "demand.c7",
@@ -179,7 +191,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:29:52Z",
    "domain": "europeanpurpose.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Directory listing: SimpleAct Starter EUR159/month billed yearly, net of VAT; German vendor."
  },
  {
   "id": "demand.c8",
@@ -205,7 +219,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:40Z",
    "domain": "toolradar.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Toolradar: Complipath Starter EUR499/month, free tier available; EU SME AI Act tool."
  },
  {
   "id": "demand.c9",
@@ -231,7 +247,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:36:11Z",
    "domain": "aiacto.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "AiActo pricing page lists Provider plan for AI system providers at 149 EUR/month."
  },
  {
   "id": "demand.c10",
@@ -257,7 +275,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:38:46Z",
    "domain": "algolia.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Algolia HN story search nbHits; now 73, minor drift; word-match search, not exact phrase."
  },
  {
   "id": "demand.c11",
@@ -283,7 +303,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:29:52Z",
    "domain": "europeanpurpose.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Hero badge #9 in that category on European Purpose review, published 28 Oct 2026; one directory's ranking."
  },
  {
   "id": "demand.c12",
@@ -308,7 +330,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:39:52Z",
    "domain": "appliedai.de"
-  }
+  },
+  "support": "partial",
+  "support_note": "Sample of ~100 enterprise AI systems under 2021 draft; high-risk range 18-58%, not population share."
  },
  {
   "id": "market.c1",
@@ -334,7 +358,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:12Z",
    "domain": "europa.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Eurostat sbs_sc_ovw: DE, J62, 10-19 employed, 2024, 5188 enterprises."
  },
  {
   "id": "market.c2",
@@ -360,7 +386,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:48:48Z",
    "domain": "europa.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Eurostat sbs_sc_ovw: DE, J62, 20-49 employed, 2024, 3925 enterprises."
  },
  {
   "id": "market.c3",
@@ -386,7 +414,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:14Z",
    "domain": "europa.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Eurostat sbs_sc_ovw: DE, J62, 50-249 employed, 2024, 2064 enterprises."
  },
  {
   "id": "market.c4",
@@ -412,7 +442,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:15Z",
    "domain": "europa.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Eurostat sbs_sc_ovw: DE, J582 software publishing, 10-19 employed, 2024, 159 enterprises."
  },
  {
   "id": "market.c5",
@@ -662,7 +694,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:20Z",
    "domain": "europa.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Eurostat JSON: DE, J62_J63, GE10 enterprises, AI use, 2025, 78.22%."
  },
  {
   "id": "market.c14",
@@ -688,7 +722,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:19Z",
    "domain": "europa.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Eurostat JSON: DE, J62_J63, GE10 enterprises, AI use, 2021, 31.59%."
  },
  {
   "id": "market.c15",
@@ -714,7 +750,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:20Z",
    "domain": "europa.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Eurostat JSON: DE, J62_J63, GE10 enterprises, AI use, 2024, 63.94%."
  },
  {
   "id": "market.c19",
@@ -740,7 +778,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:49:36Z",
    "domain": "sidley.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "Date is from a provisional trilogue agreement still requiring formal adoption, not enacted law."
  },
  {
   "id": "market.c20",
@@ -766,7 +806,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:49:36Z",
    "domain": "sidley.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "Provisional; 2 Dec 2026 applies only to providers already on market before 2 Aug 2026."
  },
  {
   "id": "market.c21",
@@ -792,7 +834,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:02Z",
    "domain": "retail-news.de"
-  }
+  },
+  "support": "partial",
+  "support_note": "37% expect to be directly affected by AI Act; population is Bitkom firms with 20+ employees."
  },
  {
   "id": "market.c22",
@@ -818,7 +862,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:02Z",
    "domain": "retail-news.de"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Bitkom: 57% (2026), 36% (2025), 20% (2024) of DE firms with 20+ employees use AI."
  },
  {
   "id": "market.c23",
@@ -844,7 +890,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "artificialintelligenceact.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Page cites old Commission impact study estimating 5-15% of AI applications high-risk."
  },
  {
   "id": "competition.c1",
@@ -870,7 +918,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:53Z",
    "domain": "simpleact.de"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Pricing page: Starter 199 EUR/month net, SimpleAct, Germany."
  },
  {
   "id": "competition.c1b",
@@ -896,7 +946,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:53Z",
    "domain": "simpleact.de"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Professional annual billing 279 EUR/month net stated on SimpleAct page."
  },
  {
   "id": "competition.c2",
@@ -922,7 +974,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:41Z",
    "domain": "europeanpurpose.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Validaitor GmbH Karlsruhe; See & Control Starter 490 EUR per AI system per year."
  },
  {
   "id": "competition.c3",
@@ -947,7 +1001,9 @@
    "status": "UNFETCHABLE",
    "note": "HTTP 403",
    "domain": "capterra.com"
-  }
+  },
+  "support": "unsupported",
+  "support_note": "Capterra returned 403; could not see the quote myself."
  },
  {
   "id": "competition.c5",
@@ -973,7 +1029,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:22Z",
    "domain": "microsoft.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "EU AI Act template exists but is a paid premium add-on; 23894:2023 is a standard ID, not a count."
  },
  {
   "id": "competition.c6",
@@ -999,7 +1057,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:49Z",
    "domain": "onetrust.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "OneTrust page lists EU AI Act, NIST, ISO 42001 assessment templates."
  },
  {
   "id": "competition.c7",
@@ -1024,7 +1084,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:37:26Z",
    "domain": "ccbjournal.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "$500M ARR is company-wide/global, not EU; article date not shown, so 2024 unverified."
  },
  {
   "id": "competition.c8",
@@ -1050,7 +1112,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:48Z",
    "domain": "vanta.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "150 controls describes EU AI Act scope as Vanta frames it, not Vanta's feature count."
  },
  {
   "id": "competition.c9",
@@ -1075,7 +1139,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:37:38Z",
    "domain": "wikipedia.org"
-  }
+  },
+  "support": "partial",
+  "support_note": "Global company ARR of US-based Vanta; page gives no EU breakdown, geo EU mismatched."
  },
  {
   "id": "competition.c12",
@@ -1100,7 +1166,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:11Z",
    "domain": "proliance.ai"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Proliance AI Compliance from EUR 125/month; entry consulting tier (AI Foundation, min 5 hrs/year)."
  },
  {
   "id": "channels.c1",
@@ -1125,7 +1193,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:22Z",
    "domain": "gibsondunn.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Provisional omnibus deal 6 May 2026 defers Annex III high-risk to 2 Dec 2027."
  },
  {
   "id": "channels.c2",
@@ -1150,7 +1220,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:22Z",
    "domain": "gibsondunn.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "Art. 50 only 'largely' remains on 2 Aug 2026 schedule; deal still provisional, some parts may shift."
  },
  {
   "id": "channels.c3",
@@ -1176,7 +1248,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:21Z",
    "domain": "ihk.de"
-  }
+  },
+  "support": "partial",
+  "support_note": "July 2025 launch confirmed; page does not say the service desk is free."
  },
  {
   "id": "channels.c5",
@@ -1202,7 +1276,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:44Z",
    "domain": "omr.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "heyData 167 reviews, from 59 EUR/month on OMR page; entry price as labelled."
  },
  {
   "id": "channels.c6",
@@ -1228,7 +1304,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:44Z",
    "domain": "omr.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "OMR AI-compliance category filter shows 42 products."
  },
  {
   "id": "channels.c7",
@@ -1254,7 +1332,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:52:01Z",
    "domain": "bundestag.de"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "KI Bundesverband Lobbyregister entry: 635 members at 31.05.2026, 569 legal entities."
  },
  {
   "id": "channels.c8",
@@ -1280,7 +1360,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:46Z",
    "domain": "ki-verband.de"
-  }
+  },
+  "support": "partial",
+  "support_note": "73 pages confirmed, but entries include logo, date and profile link, not names only."
  },
  {
   "id": "channels.c9",
@@ -1306,7 +1388,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:51:39Z",
    "domain": "pages.dev"
-  }
+  },
+  "support": "partial",
+  "support_note": "Page defines cycle as opportunity creation to closed-won, not lead to close; geography unstated."
  },
  {
   "id": "economics.c1",
@@ -1332,7 +1416,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:39Z",
    "domain": "pointnine.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "Pacific Crest 2015 sample: mid-size/enterprise, >$2.5M revenue, median ACV $21K; not general SaaS."
  },
  {
   "id": "economics.c2",
@@ -1358,7 +1444,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:39Z",
    "domain": "pointnine.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "2015 Baremetrics open startups: small early-stage SMB sample, median ACV $552; not broadly global."
  },
  {
   "id": "economics.c3",
@@ -1384,7 +1472,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:39Z",
    "domain": "getaleph.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Aleph x Benchmarkit 2026 report, CY2025 data, sub-$5K ACV median 11 months."
  },
  {
   "id": "economics.c4",
@@ -1410,7 +1500,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:39Z",
    "domain": "getaleph.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Same report, 2025 data, 198 companies reporting CAC payback; median 16 months."
  },
  {
   "id": "economics.c5",
@@ -1436,7 +1528,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:39Z",
    "domain": "getaleph.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "New Name CAC Ratio $1.63 for 2025 per Benchmarkit; not explicitly labeled median."
  },
  {
   "id": "economics.c6",
@@ -1462,7 +1556,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:53Z",
    "domain": "getaleph.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "2025 median gross margin 80%, B2B SaaS/AI sample of ~230 companies."
  },
  {
   "id": "economics.c7",
@@ -1488,7 +1584,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:40Z",
    "domain": "toolradar.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Complipath Starter EUR 4,990/year if paid yearly, excl. VAT, checked Nov 2026."
  },
  {
   "id": "economics.c8",
@@ -1514,7 +1612,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:29:52Z",
    "domain": "europeanpurpose.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "SimpleAct (German vendor) Professional EUR 349/month billed monthly, net of VAT; EUR 279 yearly."
  },
  {
   "id": "build.c1",
@@ -1539,7 +1639,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:28Z",
    "domain": "artificialintelligenceact.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Amended Art. 113 (Digital Omnibus) sets 2 Dec 2027 for Annex III high-risk."
  },
  {
   "id": "build.c2",
@@ -1564,7 +1666,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:34Z",
    "domain": "hetzner.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "CPX12 from EUR 9.99/month excl. VAT (HEL1); German locations EUR 11.99."
  },
  {
   "id": "build.c3",
@@ -1589,7 +1693,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:11Z",
    "domain": "hetzner.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "EUR 6.49/month base excl. VAT, includes 1 TB storage and 1 TB egress."
  },
  {
   "id": "build.c4",
@@ -1614,7 +1720,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:14Z",
    "domain": "postmarkapp.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "Basic $15/mo for 10k emails is lowest paid tier; a free 100-email tier exists below it."
  },
  {
   "id": "build.c5",
@@ -1639,7 +1747,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "stripe.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Stripe DE page: 1.5% + EUR 0.25 standard EEA cards; premium/UK/intl cost more."
  },
  {
   "id": "build.c6",
@@ -1664,7 +1774,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:12Z",
    "domain": "claude.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "$1/$5 is the Batch API price (50% off); standard list price is $2 input/$10 output."
  },
  {
   "id": "build.c7",
@@ -1688,7 +1800,9 @@
    "status": "UNFETCHABLE",
    "note": "HTTP 403",
    "domain": "iso.org"
-  }
+  },
+  "support": "unsupported",
+  "support_note": "ISO page returned 403 to fetch and curl; could not see quote or price myself."
  },
  {
   "id": "build.c8",
@@ -1713,7 +1827,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:44Z",
    "domain": "hiscox.de"
-  }
+  },
+  "support": "partial",
+  "support_note": "Quote present, but same page FAQ says from 15.21 EUR/month plus VAT; entry price inconsistent."
  },
  {
   "id": "build.c9",
@@ -1738,7 +1854,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:45Z",
    "domain": "cencenelec.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Page states JTC 21 unites over 300 experts from more than 20 countries."
  },
  {
   "id": "rules.c1",
@@ -1763,7 +1881,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:28Z",
    "domain": "artificialintelligenceact.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Amended Art 113(c)(i): Annex III high-risk applies from 2 December 2027."
  },
  {
   "id": "rules.c2",
@@ -1788,7 +1908,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:28Z",
    "domain": "artificialintelligenceact.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Art 113(a): Chapters I and II from 2 Feb 2025, some Art 5 exceptions to Dec 2026."
  },
  {
   "id": "rules.c3",
@@ -1813,7 +1935,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:49Z",
    "domain": "fpf.org"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "FPF: Article 50 generally applicable 2 August 2026; omnibus adopted, 50(2) moved to Dec 2026."
  },
  {
   "id": "rules.c4",
@@ -1838,7 +1962,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:51Z",
    "domain": "artificialintelligenceact.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Art 99(4) tier: up to EUR 15M or 3% turnover for operator/transparency obligation breaches."
  },
  {
   "id": "rules.c5",
@@ -1863,7 +1989,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:29:52Z",
    "domain": "europeanpurpose.com"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Page lists SimpleAct, German AI Act/GDPR workspace, from 199 EUR per month (Starter)."
  },
  {
   "id": "rules.c8",
@@ -1889,7 +2017,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:08Z",
    "domain": "gdpr-info.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Page is Art. 35 GDPR, Data protection impact assessment, EU law."
  },
  {
   "id": "rules.c9",
@@ -1915,7 +2045,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:09Z",
    "domain": "gesetze-im-internet.de"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "§ 2 RDG defines Rechtsdienstleistung; German federal law text."
  },
  {
   "id": "rules.c10",
@@ -1941,7 +2073,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:31Z",
    "domain": "rosepartner.de"
-  }
+  },
+  "support": "partial",
+  "support_note": "Net DE range for focused firms only; page undated, no source, so 2026 unsupported."
  },
  {
   "id": "redteam.c1",
@@ -1967,7 +2101,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:45:34Z",
    "domain": "simpleact.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Professional €279/month billed annually, net excl. VAT per page."
  },
  {
   "id": "redteam.c2",
@@ -1993,7 +2129,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:45:34Z",
    "domain": "simpleact.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Starter up to 5 AI systems; Annex IV not in Starter, included in Professional."
  },
  {
   "id": "redteam.c3",
@@ -2019,7 +2157,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:54:00Z",
    "domain": "witness-compliance.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "Witness free template, no sign-up, covers all nine Annex IV sections."
  },
  {
   "id": "redteam.c4",
@@ -2045,7 +2185,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:54:00Z",
    "domain": "witness-compliance.eu"
-  }
+  },
+  "support": "confirmed",
+  "support_note": "50+ fields belong to paid Professional generator under upgrade path, not free template."
  },
  {
   "id": "redteam.c5",
@@ -2071,7 +2213,9 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:58:08Z",
    "domain": "aiactgap.com"
-  }
+  },
+  "support": "partial",
+  "support_note": "Page unreachable to me (DNS/404); context unverified, and Q1 2026 status may be stale."
  },
  {
   "id": "redteam.c6",

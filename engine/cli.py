@@ -190,16 +190,20 @@ def cmd_submit(a):
 
 
 def cmd_claims(a):
-    """Claims for the blind support check: what was claimed and quoted, never the conclusion drawn from it."""
+    """Claims for the blind support check: what was claimed and quoted, never the conclusion drawn from it.
+    Shards are assigned over the STABLE sorted list of all checkable claims, then filtered to pending, so parallel
+    reviewers recording verdicts cannot shift each other's slices (offsets over a shrinking list skipped claims)."""
     h = _h(a)
     d = ST.idea_dir(h, a.slug)
+    allc = [c for c in ST.read_json(d / "claims.json", []) if (c.get("check") or {}).get("status") in ("VERIFIED", "UNFETCHABLE")]
+    allc.sort(key=lambda c: c["id"])
+    if a.of:
+        allc = allc[a.shard::a.of]
     out = []
-    for c in ST.read_json(d / "claims.json", []):
+    for c in allc:
         if a.pending and c.get("support", "unchecked") != "unchecked":
             continue
-        st = (c.get("check") or {}).get("status")
-        if st not in ("VERIFIED", "UNFETCHABLE"):
-            continue
+        st = c["check"]["status"]
         out.append({"id": c["id"], "url": c["url"], "quote": c["quote"], "value": c["value"], "about": c.get("about", {}),
                     "code_check": st, "must_fetch_yourself": st == "UNFETCHABLE"})
     _out(out[a.offset: a.offset + a.limit] if a.limit else out)
@@ -436,10 +440,10 @@ def cmd_next(a):
         return _out({"action": "workflow", "name": "research", "args": {**base, "roles": todo}})
     if a.screen:
         return _out({"action": "shell", "run": f"{gl} score {a.slug}", "why": "screen evidence is in; compute the scorecard"})
-    pending = sum(1 for c in claims if c.get("support", "unchecked") == "unchecked"
-                  and (c.get("check") or {}).get("status") in ("VERIFIED", "UNFETCHABLE"))
+    checkable = [c for c in claims if (c.get("check") or {}).get("status") in ("VERIFIED", "UNFETCHABLE")]
+    pending = sum(1 for c in checkable if c.get("support", "unchecked") == "unchecked")
     if pending or "redteam" not in done:
-        return _out({"action": "workflow", "name": "judge", "args": {**base, "claimCount": pending, "redteam": "redteam" not in done}})
+        return _out({"action": "workflow", "name": "judge", "args": {**base, "claimCount": len(checkable), "redteam": "redteam" not in done}})
     return _out({"action": "shell", "run": f"{gl} score {a.slug}", "why": "all evidence checked; compute the scorecard"})
 
 
@@ -540,7 +544,8 @@ def main(argv=None):
     s = sp.add_parser("verify"); s.add_argument("--claims"); s.add_argument("--claim"); s.add_argument("--url"); s.add_argument("--context"); s.set_defaults(f=cmd_verify)
     s = sp.add_parser("brief"); s.add_argument("slug"); s.add_argument("role"); s.set_defaults(f=cmd_brief)
     s = sp.add_parser("submit"); s.add_argument("slug"); s.add_argument("role"); s.add_argument("result", help="path to result JSON, or - for stdin"); s.set_defaults(f=cmd_submit)
-    s = sp.add_parser("claims"); s.add_argument("slug"); s.add_argument("--pending", action="store_true"); s.add_argument("--offset", type=int, default=0); s.add_argument("--limit", type=int, default=0); s.set_defaults(f=cmd_claims)
+    s = sp.add_parser("claims"); s.add_argument("slug"); s.add_argument("--pending", action="store_true"); s.add_argument("--offset", type=int, default=0); s.add_argument("--limit", type=int, default=0)
+    s.add_argument("--shard", type=int, default=0); s.add_argument("--of", type=int, default=0, help="split the stable claim list into N shards and print shard --shard"); s.set_defaults(f=cmd_claims)
     s = sp.add_parser("support"); s.add_argument("slug"); s.add_argument("file"); s.set_defaults(f=cmd_support)
     s = sp.add_parser("answer"); s.add_argument("slug"); s.add_argument("factor"); s.add_argument("value"); s.add_argument("--note"); s.set_defaults(f=cmd_answer)
     s = sp.add_parser("show"); s.add_argument("slug"); s.set_defaults(f=cmd_show)

@@ -36,7 +36,8 @@ Final reply is data only: status, violation_count, one short note.`,
 }
 
 // Support check runs AFTER the red team so its claims are reviewed too. The count is an upper bound
-// (pending claims plus headroom for the red team's own); slices past the end simply return nothing.
+// (all checkable claims plus headroom for the red team's own). Slices are stable shards of the full claim list,
+// filtered to pending inside the shard, so reviewers recording verdicts cannot shift each other's work.
 const upper = (a.claimCount || 0) + (a.redteam ? 16 : 0)
 const chunks = []
 for (let off = 0; off < upper; off += CHUNK) chunks.push(off)
@@ -46,11 +47,11 @@ phase('Support check')
 const reviews = await parallel(chunks.map((off, i) => () => agent(
   `You are an independent reviewer in a greenlight evidence pipeline.
 Read ${a.root}/roles/support-check.md and follow it. Substitute {GLCMD} = ${GLCMD}  {SLUG} = ${a.slug}  {WORK} = ${WORK}.
-Your slice: instead of the plain \`claims --pending\` command, run \`${GLCMD} claims ${a.slug} --pending --offset ${off} --limit ${CHUNK}\`.
+Your slice: instead of the plain \`claims --pending\` command, run \`${GLCMD} claims ${a.slug} --pending --shard ${i} --of ${chunks.length}\`.
 If that prints an empty list [], there is nothing for you: reply "empty" and stop.
 Otherwise write your verdicts to ${WORK}/support-${i}.json (not support.json) and record them with
 ${GLCMD} support ${a.slug} ${WORK}/support-${i}.json . Reply with one short line of counts.`,
-  { label: `support:${off}-${off + CHUNK}`, phase: 'Support check', schema: REPLY, model: 'opus', effort: 'medium' })))
+  { label: `support:shard-${i}`, phase: 'Support check', schema: REPLY, model: 'opus', effort: 'medium' })))
 const supportDone = reviews.filter(Boolean).length
 if (supportDone < chunks.length) log(`support check: ${chunks.length - supportDone} slice(s) returned nothing`)
 
