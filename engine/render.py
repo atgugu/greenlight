@@ -45,13 +45,13 @@ def scorecard_text(card: dict, reg: Registry, date: str = "") -> str:
         if not grp:
             continue
         if gid == grp[0]["group"] and gid == list(reg.groups)[0]:
-            out.append(f"{title:<34}{'value':<14}{'bar (' + card['scale'] + ')':<26}{'result':<8}{'grade':<15}strength")
+            out.append(f"{title:<42}{'value':<12}{'bar (' + card['scale'] + ')':<24}{'result':<8}{'grade':<14}strength")
         else:
             out.append(title)
         for r in grp:
             tag = f" [{r['tag']}]" if r["tag"] and r["result"] in ("NOGO", "WATCH") and r["tag"] != "RISK" else ""
-            out.append(f"  {r['label'][:32]:<32}{_val(r['value'], r['unit'])[:12]:<14}{(r['bar'] or '')[:24]:<26}"
-                       f"{RES[r['result']]:<8}{r['grade']:<15}{r['strength'] or '-'}{tag}")
+            out.append(f"  {r['label'][:40]:<40}{_val(r['value'], r['unit'])[:10]:<12}{(r['bar'] or '')[:22]:<24}"
+                       f"{RES[r['result']]:<8}{r['grade']:<14}{r['strength'] or '-'}{tag}")
     out.append("─" * W)
     dims = card["dimensions"]
     out.append("DIMENSIONS  " + " · ".join(f"{d} {LIGHT[dims[d]]}" for d in reg.dimensions))

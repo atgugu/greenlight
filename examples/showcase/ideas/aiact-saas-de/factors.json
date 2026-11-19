@@ -1,0 +1,103 @@
+{
+ "buyer_voices": {
+  "value": 5,
+  "claims": [
+   "demand.c5",
+   "demand.c7",
+   "demand.c10",
+   "demand.c11",
+   "demand.c12"
+  ],
+  "note": "Five distinct source URLs, all survey or association voices with numbers. Individual HN voices (clickety_clack, 2rsf, eclipsetheworld) describe AI Act paperwork but contain no number, so they cannot verify and are not counted. None is a German software firm asking for a tool. Engine recounts.",
+  "role": "demand"
+ },
+ "paying_today": {
+  "value": 0.38,
+  "claims": [
+   "demand.c13",
+   "demand.c14",
+   "demand.c16",
+   "demand.c17",
+   "demand.c18"
+  ],
+  "math": [
+   {
+    "expr": "159*12",
+    "result": 1908
+   },
+   {
+    "expr": "1908/5000",
+    "result": 0.3816
+   }
+  ],
+  "assumptions": [
+   "A buyer's annual spend on a substitute equals the cheapest German tool plan billed yearly (list price, not observed spend)",
+   "No customer counts found, so list prices are treated as the price a buyer must beat"
+  ],
+  "note": "Range of substitute list prices: 1,908 EUR per year (SimpleAct Starter) up to 4,990 EUR per year (Complipath Starter, ratio 0.998) and up to 4,000 EUR one-off consultancy assessment (ratio 0.8). Observed spend per buyer not found.",
+  "role": "demand"
+ },
+ "why_now_triggers": {
+  "value": 2,
+  "claims": [
+   "demand.c2",
+   "demand.c3"
+  ],
+  "note": "High-risk Annex III date 2 Dec 2027 (embedded 2 Aug 2028, same Council sentence) and the 2 Dec 2026 transparency deadline, both from the Council press release of 29 June 2026. Commission FAQ confirms the 2027 dates. Both delay earlier dates, so the need is newer than first claimed.",
+  "role": "demand"
+ },
+ "pain_acuity": {
+  "value": 3,
+  "claims": [
+   "demand.c5",
+   "demand.c9"
+  ],
+  "assumptions": [
+   "Score is a judgement: 89 percent expect high effort, but 48.6 percent had not prepared and free official tools exist"
+  ],
+  "note": "Annoying with workarounds (consultants, cheap tools, free checkers). No evidence of urgent spend by small software firms.",
+  "role": "demand"
+ },
+ "category_searched": {
+  "value": 3,
+  "claims": [
+   "demand.c19"
+  ],
+  "assumptions": [
+   "Inferred from supply-side activity; no search volume or ad data was found"
+  ],
+  "note": "Many consultancies and tools exist, but the Ask HN thread had few replies and no search data was found.",
+  "role": "demand"
+ },
+ "education_needed": {
+  "value": 3,
+  "claims": [
+   "demand.c6"
+  ],
+  "assumptions": [
+   "Score is a judgement from awareness figures, not a measure of tool-category awareness"
+  ],
+  "note": "Bitkom: 37 percent expect to be affected, up from 23 percent a year earlier, so the regulation is known; the documentation-tool category is not shown to be known.",
+  "role": "demand"
+ },
+ "trigger_dated": {
+  "value": "yes",
+  "claims": [
+   "demand.c2",
+   "demand.c3"
+  ],
+  "note": "2 December 2026 and 2 December 2027 both fall within 24 months of 2026-11-19.",
+  "role": "demand"
+ },
+ "hype_risk": {
+  "value": 3,
+  "claims": [
+   "demand.c4"
+  ],
+  "assumptions": [
+   "Judgement: the law is in force and fines apply, but the high-risk date has already slipped by about 16 months"
+  ],
+  "note": "Durable legal need, but timing is soft.",
+  "role": "demand"
+ }
+}

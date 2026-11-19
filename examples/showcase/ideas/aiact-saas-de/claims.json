@@ -1,0 +1,492 @@
+[
+ {
+  "id": "demand.c1",
+  "url": "https://gdpr.eu/2019-small-business-survey/",
+  "quote": "over half of small businesses report spending between €1,000 and €50,000 on GDPR compliance, including consultants and technology",
+  "value": "50,000 EUR",
+  "strength": "money",
+  "about": {
+   "entity": "small businesses",
+   "period": "2019",
+   "unit": "EUR one-off",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "demand",
+  "check": {
+   "id": "demand.c1",
+   "url": "https://gdpr.eu/2019-small-business-survey/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:30:29Z",
+   "domain": "gdpr.eu"
+  }
+ },
+ {
+  "id": "demand.c2",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/",
+  "quote": "the new application dates would be 2 December 2027 for stand-alone high-risk AI systems and 2 August 2028 for high-risk AI systems embedded in products",
+  "value": "2027",
+  "strength": "intent",
+  "about": {
+   "entity": "high-risk AI systems",
+   "period": "2027-12-02",
+   "unit": "application date",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "why_now_triggers",
+  "role": "demand",
+  "check": {
+   "id": "demand.c2",
+   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/",
+   "via": "wayback",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:33:37Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "demand.c3",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/",
+  "quote": "reduces the grace period for providers to implement transparency solutions for artificially generated content from 6 months to 3 months, with the new deadline set on 2 December 2026",
+  "value": "2026",
+  "strength": "intent",
+  "about": {
+   "entity": "providers",
+   "period": "2026-12-02",
+   "unit": "deadline",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "why_now_triggers",
+  "role": "demand",
+  "check": {
+   "id": "demand.c3",
+   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/",
+   "via": "wayback",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:33:37Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "demand.c4",
+  "url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act",
+  "quote": "The AI Omnibus therefore extends the timeline to 2 December 2027 for high-risk AI systems and 2 August 2028 for AI embedded in products",
+  "value": "2027",
+  "strength": "intent",
+  "about": {
+   "entity": "AI Omnibus",
+   "period": "2027-12-02",
+   "unit": "application date",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "demand",
+  "check": {
+   "id": "demand.c4",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:27:58Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "demand.c5",
+  "url": "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI",
+  "quote": "Von den Unternehmen, die betroffen sind oder das prüfen, rechnen 89 Prozent mit einem hohen Umsetzungsaufwand, 51 Prozent sogar mit einem sehr hohen.",
+  "value": "89",
+  "strength": "talk",
+  "about": {
+   "entity": "Unternehmen",
+   "period": "2026",
+   "unit": "percent expecting high implementation effort",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "buyer_voices",
+  "role": "demand",
+  "check": {
+   "id": "demand.c5",
+   "url": "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:26:59Z",
+   "domain": "bitkom.org"
+  }
+ },
+ {
+  "id": "demand.c6",
+  "url": "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI",
+  "quote": "37 Prozent der Unternehmen gehen davon aus, als Anwender vom AI Act betroffen zu sein, nach 23 Prozent im Vorjahr.",
+  "value": "37",
+  "strength": "talk",
+  "about": {
+   "entity": "Unternehmen",
+   "period": "2026",
+   "unit": "percent expecting to be affected as AI users",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "education_needed",
+  "role": "demand",
+  "check": {
+   "id": "demand.c6",
+   "url": "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:26:59Z",
+   "domain": "bitkom.org"
+  }
+ },
+ {
+  "id": "demand.c7",
+  "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
+  "quote": "Von den Unternehmen, die erwarten unter die EU-Regulierung zu fallen, gehen 93 Prozent davon aus, dass das für sie einen hohen Aufwand bedeutet: 49 Prozent rechnen mit sehr hohem Aufwand, 44 Prozent mit eher hohem Aufwand.",
+  "value": "93",
+  "strength": "talk",
+  "about": {
+   "entity": "Unternehmen",
+   "period": "2025",
+   "unit": "percent expecting high effort",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "buyer_voices",
+  "role": "demand",
+  "check": {
+   "id": "demand.c7",
+   "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:28:51Z",
+   "domain": "bitkom.org"
+  }
+ },
+ {
+  "id": "demand.c8",
+  "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
+  "quote": "Dabei erwarten 23 Prozent der Unternehmen, dass sie als Anwender vom AI Act betroffen sind, 1 Prozent als Anbieter.",
+  "value": "1",
+  "strength": "talk",
+  "about": {
+   "entity": "Unternehmen",
+   "period": "2025",
+   "unit": "percent expecting to be affected as provider",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "demand",
+  "check": {
+   "id": "demand.c8",
+   "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:28:51Z",
+   "domain": "bitkom.org"
+  }
+ },
+ {
+  "id": "demand.c9",
+  "url": "https://www.boersen-zeitung.de/konjunktur-politik/deutsche-unternehmen-blicken-kritisch-auf-die-ki-regulierung-der-eu",
+  "quote": "haben sich 48,6% der befragten Unternehmen noch nicht intensiv auf die Umsetzung vorbereitet",
+  "value": "48.6%",
+  "strength": "talk",
+  "about": {
+   "entity": "Unternehmen",
+   "period": "2024",
+   "unit": "percent not yet intensively prepared",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "pain_acuity",
+  "role": "demand",
+  "check": {
+   "id": "demand.c9",
+   "url": "https://www.boersen-zeitung.de/konjunktur-politik/deutsche-unternehmen-blicken-kritisch-auf-die-ki-regulierung-der-eu",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:26:34Z",
+   "domain": "boersen-zeitung.de"
+  }
+ },
+ {
+  "id": "demand.c10",
+  "url": "https://www.boersen-zeitung.de/konjunktur-politik/deutsche-unternehmen-blicken-kritisch-auf-die-ki-regulierung-der-eu",
+  "quote": "Zugleich fürchten 52,3% eine Einschränkung ihrer Innovationsmöglichkeit im Bereich KI durch die Regulierung",
+  "value": "52.3%",
+  "strength": "talk",
+  "about": {
+   "entity": "Innovationsmöglichkeit",
+   "period": "2024",
+   "unit": "percent fearing restriction",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "buyer_voices",
+  "role": "demand",
+  "check": {
+   "id": "demand.c10",
+   "url": "https://www.boersen-zeitung.de/konjunktur-politik/deutsche-unternehmen-blicken-kritisch-auf-die-ki-regulierung-der-eu",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:26:34Z",
+   "domain": "boersen-zeitung.de"
+  }
+ },
+ {
+  "id": "demand.c11",
+  "url": "https://www.business-punk.com/deutsche-startups-ki-boom-trifft-auf-eu-regulierungsfrust/",
+  "quote": "45 Prozent befürchten konkrete Einschränkungen durch den AI Act, 43 Prozent sehen Wettbewerbsnachteile gegenüber US- oder chinesischen Unternehmen.",
+  "value": "45",
+  "strength": "talk",
+  "about": {
+   "entity": "Startups",
+   "period": "2025",
+   "unit": "percent of tech startups fearing concrete restrictions",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "buyer_voices",
+  "role": "demand",
+  "check": {
+   "id": "demand.c11",
+   "url": "https://www.business-punk.com/deutsche-startups-ki-boom-trifft-auf-eu-regulierungsfrust/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:32:08Z",
+   "domain": "business-punk.com"
+  }
+ },
+ {
+  "id": "demand.c12",
+  "url": "https://www.actuia.com/en/news/ai-act-will-slow-down-innovation-in-europes-ai-ecosystem-survey-finds/",
+  "quote": "50% of startups are in the estimated cost range of EUR 160k - 330k",
+  "value": "EUR 160k",
+  "strength": "talk",
+  "about": {
+   "entity": "startups",
+   "period": "2022",
+   "unit": "EUR expected compliance cost per high-risk system",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "buyer_voices",
+  "role": "demand",
+  "check": {
+   "id": "demand.c12",
+   "url": "https://www.actuia.com/en/news/ai-act-will-slow-down-innovation-in-europes-ai-ecosystem-survey-finds/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:32:25Z",
+   "domain": "actuia.com"
+  }
+ },
+ {
+  "id": "demand.c13",
+  "url": "https://europeanpurpose.com/tool/simpleact",
+  "quote": "Starter €199 per month (€159 billed yearly), Professional €349 (€279 yearly)",
+  "value": "159 EUR",
+  "strength": "money",
+  "about": {
+   "entity": "Starter",
+   "period": "2026",
+   "unit": "EUR per month billed yearly, net of VAT",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "paying_today",
+  "role": "demand",
+  "check": {
+   "id": "demand.c13",
+   "url": "https://europeanpurpose.com/tool/simpleact",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:29:52Z",
+   "domain": "europeanpurpose.com"
+  }
+ },
+ {
+  "id": "demand.c14",
+  "url": "https://toolradar.com/tools/complipath/pricing",
+  "quote": "Starter €499 / month For one team with up to 20 AI systems. €4,990 a year if paid yearly. Excl. VAT.",
+  "value": "4,990 EUR",
+  "strength": "money",
+  "about": {
+   "entity": "Starter",
+   "period": "2026",
+   "unit": "EUR per year excl. VAT",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "paying_today",
+  "role": "demand",
+  "check": {
+   "id": "demand.c14",
+   "url": "https://toolradar.com/tools/complipath/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:29:56Z",
+   "domain": "toolradar.com"
+  }
+ },
+ {
+  "id": "demand.c15",
+  "url": "https://toolradar.com/tools/complipath/pricing",
+  "quote": "30-day Free Trial Free Keep one AI system free",
+  "value": "30",
+  "strength": "talk",
+  "about": {
+   "entity": "Free",
+   "period": "2026",
+   "unit": "days of free trial plus a free tier",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "demand",
+  "check": {
+   "id": "demand.c15",
+   "url": "https://toolradar.com/tools/complipath/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:29:56Z",
+   "domain": "toolradar.com"
+  }
+ },
+ {
+  "id": "demand.c16",
+  "url": "https://wavect.io/blog/ai-consulting-austria-2026.md",
+  "quote": "Assessment / potential analysis | 0 to 4,000 euros (often credited as an entry point)",
+  "value": "4,000 euros",
+  "strength": "money",
+  "about": {
+   "entity": "Assessment",
+   "period": "2026",
+   "unit": "EUR one-off",
+   "geo": "AT"
+  },
+  "agent_read": false,
+  "factor": "paying_today",
+  "role": "demand",
+  "check": {
+   "id": "demand.c16",
+   "url": "https://wavect.io/blog/ai-consulting-austria-2026.md",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:27:16Z",
+   "domain": "wavect.io"
+  }
+ },
+ {
+  "id": "demand.c17",
+  "url": "https://wavect.io/blog/ai-consulting-austria-2026.md",
+  "quote": "Day rate (senior AI/consulting) | 1,200 to 2,000 euros per day",
+  "value": "2,000 euros",
+  "strength": "money",
+  "about": {
+   "entity": "Day rate",
+   "period": "2026",
+   "unit": "EUR per day",
+   "geo": "AT"
+  },
+  "agent_read": false,
+  "factor": "paying_today",
+  "role": "demand",
+  "check": {
+   "id": "demand.c17",
+   "url": "https://wavect.io/blog/ai-consulting-austria-2026.md",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:27:16Z",
+   "domain": "wavect.io"
+  }
+ },
+ {
+  "id": "demand.c18",
+  "url": "https://www.aiactblog.nl/en/diensten",
+  "quote": "From €495 fixed price per item, excluding VAT",
+  "value": "495 EUR",
+  "strength": "money",
+  "about": {
+   "entity": "fixed price",
+   "period": "2026",
+   "unit": "EUR per item, excl. VAT",
+   "geo": "NL"
+  },
+  "agent_read": false,
+  "factor": "paying_today",
+  "role": "demand",
+  "check": {
+   "id": "demand.c18",
+   "url": "https://www.aiactblog.nl/en/diensten",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:27:19Z",
+   "domain": "aiactblog.nl"
+  }
+ },
+ {
+  "id": "demand.c19",
+  "url": "https://alicelabs.ai/en/insights/eu-ai-act-compliance-consultants-2026",
+  "quote": "A buyer-side comparison of 13 EU AI Act compliance consultants for 2026",
+  "value": "13",
+  "strength": "talk",
+  "about": {
+   "entity": "consultants",
+   "period": "2026",
+   "unit": "count of compared consultants",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "category_searched",
+  "role": "demand",
+  "check": {
+   "id": "demand.c19",
+   "url": "https://alicelabs.ai/en/insights/eu-ai-act-compliance-consultants-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:27:18Z",
+   "domain": "alicelabs.ai"
+  }
+ }
+]

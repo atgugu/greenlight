@@ -1,0 +1,35 @@
+════════════════════════════════════════════════════════════════════════════════════════════════════════
+GREENLIGHT  aiact-saas-de  ·  L1 replace-salary  ·  EU27  ·  2026-11-19
+════════════════════════════════════════════════════════════════════════════════════════════════════════
+VERDICT   DEFER   confidence low   gates 2 GO · 0 WATCH · 1 NO-GO · 16 unknown
+RECEIPTS  19 verified · 0 agent-read · 5 estimated rows · 0 rejected · 0 unfetchable   factors 8 of 48 assessed
+WHY       required gates unknown: qualified_buyers, weeks_to_first_customer, ltv_cac, revenue_year3, mvp_cash_eur; 16 of 19 gates unknown
+────────────────────────────────────────────────────────────────────────────────────────────────────────
+DO PEOPLE WANT IT?                value         bar (L1)                  result  grade          strength
+  Buyer voices quoting the pain   5             >= 5                      GO      verified       talk
+  Already paying for a fix (€/yr p0.38          >= 1× planned price       NO-GO   estimate       money [BLOCKER]
+  Why-now triggers that hold (date1             >= 1                      GO      verified       intent
+CAN I REACH THEM?
+  Qualified buyers reachable (coun-             >= 100 (L1) / 1,000 (L2)  ?       unknown        -
+  First 10 customers named, with a-             10                        ?       unknown        -
+  Weeks to first paying customer  -             < 12 (> 26 no-go) at L1   ?       unknown        -
+DOES THE MONEY WORK?
+  LTV / CAC                       -             >= 3 good · < 2 blocker   ?       unknown        -
+  CAC payback (months)            -             < 12 (> 24 no-go) at L1   ?       unknown        -
+  Gross margin (%)                -             >= 50% (< 40% no-go) at   ?       unknown        -
+  Revenue in year 3 (€/yr)        -             >= €50k (< €20k fatal) a  ?       unknown        -
+CAN I BUILD IT?
+  MVP cash cost (€, excl. founder -             < €10k (> €20k no-go) at  ?       unknown        -
+  Cash needed to break even (€)   -             < €10k (> €50k wrong sca  ?       unknown        -
+  Weeks to an MVP (founder, alone)-             < 16 (> 26 no-go)         ?       unknown        -
+  Runway months ÷ months to first -             >= 2                      ?       unknown        -
+WHAT KILLS IT?
+  Direct competitors with a shippe-             1–5 (none and > 10 are b  ?       unknown        -
+  Large incumbents whose product a-             0                         ?       unknown        -
+  Legal showstopper (EU AI Act cla-             not unacceptable          ?       unknown        -
+  Red-team findings left standing -             0                         ?       unknown        -
+  Customers needed ÷ reachable buy-             <= 5% (> 100% is impossi  ?       unknown        -
+────────────────────────────────────────────────────────────────────────────────────────────────────────
+DIMENSIONS  demand RED · reach grey · money grey · build grey · durability grey · rules grey · founder grey · timing AMBER
+TAGS        FATAL: 0  BLOCKER: 1  RISK: 0  ADVANTAGE: 0
+════════════════════════════════════════════════════════════════════════════════════════════════════════

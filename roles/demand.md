@@ -5,10 +5,14 @@ Your rows: `buyer_voices`, `paying_today`, `why_now_triggers`, `pain_acuity`, `c
 
 ## What to establish
 
-- **buyer_voices** — distinct buyers or users, in their own words, describing this pain: forum posts, Hacker News and
-  Stack Exchange comments, GitHub issues, public product reviews you can fetch, conference talks, regulator consultations.
-  One claim per distinct source URL. Vendors talking about their own product do not count. Tag `strength: talk`, or `intent`
-  if the buyer says they would pay or have asked for a quote. Code counts verified claims; you do not supply the count.
+- **buyer_voices** — individual buyers or users, in their own words, describing THIS pain in the buyer segment of the
+  neutral statement: a forum post, a Hacker News or Stack Exchange comment, a GitHub issue, a public review, a conference
+  talk, a consultation response. One claim per distinct person or organisation speaking, from a distinct source URL.
+  Aggregate survey statistics ("89 percent of firms expect high effort") and vendor or press-release claims are NOT voices:
+  use them as evidence for `pain_acuity` and leave their `factor` unset or set to `pain_acuity`. A voice may carry no
+  number; quote the statement and put the word or figure that makes it checkable in `value` (for example the amount they
+  mention, or the count of people affected). If a voice states a budget, a quote request or a price, tag it `intent`.
+  Code counts verified claims tagged `buyer_voices`; you do not supply the count.
 - **paying_today** — what buyers spend now to solve it by hand or with a substitute, per buyer per year, divided by the planned
   price per customer per year in your brief (ratio). Evidence: public prices of paid alternatives, freelance or agency rates
   for the manual version, salaries or job postings for the manual role, consultancy fees, fines or penalties avoided.
