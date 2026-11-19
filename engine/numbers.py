@@ -27,7 +27,11 @@ CURRENCY_SYMBOLS = {"€": "EUR", "$": "USD", "£": "GBP", "¥": "JPY"}
 CURRENCY_WORDS = {"eur": "EUR", "euro": "EUR", "euros": "EUR", "usd": "USD", "dollar": "USD",
                   "dollars": "USD", "gbp": "GBP", "pounds": "GBP", "chf": "CHF"}
 
-_NUM = r"(?:\d{1,3}(?:[,.  ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)"
+_CUR_AFTER = r"(?:€|EUR|eur|euro|euros|USD|\$|£|GBP|CHF|PLN|zł|CZK|Kč)"
+# Plain-space grouping ("210 000,00 EUR", "1 250 000 EUR") is only a thousands separator when a decimal comma or a
+# currency follows; otherwise "in 2021 300 people" would fuse two numbers.
+_NUM = (r"(?:\d{1,3}(?:[   ]\d{3})+(?=,\d{1,2}(?!\d)|[  ]?" + _CUR_AFTER + r"(?![A-Za-z]))(?:[.,]\d+)?"
+        r"|\d{1,3}(?:[,.  ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)")
 _MAG_WORDS = "|".join(sorted(MAG, key=len, reverse=True))
 _CUR_WORDS = "|".join(sorted(CURRENCY_WORDS, key=len, reverse=True))
 
@@ -69,7 +73,7 @@ class Num:
 
 def _candidates(s: str) -> tuple:
     """All plausible float readings of a numeric string."""
-    s = s.replace(" ", "").replace(" ", "")
+    s = re.sub(r"[ \u00a0\u202f]", "", s)
     has_dot, has_comma = "." in s, "," in s
     out: list[float] = []
 
@@ -136,6 +140,9 @@ def extract_numbers(text: str) -> list[Num]:
 def claim_number(text: str) -> Optional[Num]:
     """The load-bearing number in a claim: prefer decorated (currency/percent/magnitude) over bare
     years and counts; among equals take the first."""
+    # a claim value is just a number expression, so space grouping is unambiguous here ("210 000")
+    if re.fullmatch(r"\s*\D{0,12}\d{1,3}(?: \d{3})+(?:[.,]\d+)?\D{0,12}\s*", text):
+        text = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", text)
     nums = extract_numbers(text)
     if not nums:
         return None

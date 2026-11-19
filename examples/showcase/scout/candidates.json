@@ -1,0 +1,1240 @@
+[
+ {
+  "id": "manual_work-1",
+  "neutral": "Small e-commerce sellers selling across EU borders pay advisers a monthly fee to prepare and file their recurring OSS VAT and Intrastat returns; a product would collect marketplace and shop exports and prepare these filings for review.",
+  "buyer": "small cross-border EU online sellers (Amazon, Shopify, Etsy)",
+  "signal": "manual_work",
+  "strength": "money",
+  "why_now": "",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://vaytax.pages.dev/pricing",
+    "quote": "Intrastat (EU trade statistics return), once you pass the German threshold €99 / month per direction, billed yearly",
+    "value": "99 EUR per month per direction",
+    "about": {
+     "entity": "Intrastat",
+     "unit": "EUR per month per direction",
+     "period": "month"
+    },
+    "check": {
+     "id": "manual_work-1.0",
+     "url": "https://vaytax.pages.dev/pricing",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:24Z",
+     "domain": "pages.dev"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://countx.com/en/pricing",
+    "quote": "OSS-Meldung (One-Stop-Shop) Laufende OSS-Meldung, auf Wunsch direkt beim BZSt für dich eingereicht. 99 € / Monat",
+    "value": "99",
+    "about": {
+     "entity": "OSS",
+     "unit": "EUR per month",
+     "period": "month"
+    },
+    "check": {
+     "id": "manual_work-1.1",
+     "url": "https://countx.com/en/pricing",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:48Z",
+     "domain": "countx.com"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://taxdoo.marosavat.com/pricing",
+    "quote": "Additional OSS VAT filings €949 yearly",
+    "value": "949",
+    "about": {
+     "entity": "OSS",
+     "unit": "EUR per year",
+     "period": "year"
+    },
+    "check": {
+     "id": "manual_work-1.2",
+     "url": "https://taxdoo.marosavat.com/pricing",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:25Z",
+     "domain": "marosavat.com"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:35Z"
+ },
+ {
+  "id": "manual_work-2",
+  "neutral": "Online sellers shipping packaged goods to EU consumers pay compliance agencies a yearly fee per country to register and report under packaging extended producer responsibility; a product would map obligations per country and handle registration and reporting.",
+  "buyer": "small and mid-size EU and non-EU online sellers shipping packaged goods cross-border",
+  "signal": "manual_work",
+  "strength": "money",
+  "why_now": "EU Packaging and Packaging Waste Regulation (PPWR) applies from 12 August 2026",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://ecocomply.ai/ppwr-compliance",
+    "quote": "€1,000 per country / year Scope agreed before work begins. Scheme and PRO fees, authority charges and VAT are additional.",
+    "value": "1000",
+    "about": {
+     "entity": "EPR",
+     "unit": "EUR per country per year",
+     "period": "year"
+    },
+    "check": {
+     "id": "manual_work-2.0",
+     "url": "https://ecocomply.ai/ppwr-compliance",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:27Z",
+     "domain": "ecocomply.ai"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://www.listadum.com/blog/eu-packaging-regulations-for-etsy-sellers",
+    "quote": "Mid (~€300 to €700 a year each): France , Italy , Ireland , Sweden , Belgium .",
+    "value": "300",
+    "about": {
+     "entity": "France",
+     "unit": "EUR per country per year",
+     "period": "year"
+    },
+    "check": {
+     "id": "manual_work-2.1",
+     "url": "https://www.listadum.com/blog/eu-packaging-regulations-for-etsy-sellers",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:47Z",
+     "domain": "listadum.com"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://www.listadum.com/blog/eu-packaging-regulations-for-etsy-sellers",
+    "quote": "the EU’s new packaging law, PPWR, has applied since 12 August 2026",
+    "value": "12 August 2026",
+    "about": {
+     "entity": "PPWR",
+     "unit": "date",
+     "period": "2026"
+    },
+    "check": {
+     "id": "manual_work-2.2",
+     "url": "https://www.listadum.com/blog/eu-packaging-regulations-for-etsy-sellers",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:47Z",
+     "domain": "listadum.com"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:35Z"
+ },
+ {
+  "id": "manual_work-3",
+  "neutral": "Foreign sellers into Germany and France pay a tax adviser a flat yearly fee for VAT registration, every periodic return and reading of tax-office letters; a product would automate return preparation from marketplace exports and translate tax-office letters.",
+  "buyer": "non-German small online sellers with stock in Germany or France",
+  "signal": "manual_work",
+  "strength": "money",
+  "why_now": "",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://vaytax.pages.dev/pricing",
+    "quote": "Standard , Germany: €1,299 a year, registration included. Every routine return and every tax-office letter read and explained.",
+    "value": "1299",
+    "about": {
+     "entity": "VAT",
+     "unit": "EUR per year",
+     "period": "year"
+    },
+    "check": {
+     "id": "manual_work-3.0",
+     "url": "https://vaytax.pages.dev/pricing",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:24Z",
+     "domain": "pages.dev"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://taxdoo.marosavat.com/pricing",
+    "quote": "Standard Price 1100 per country / year",
+    "value": "1100",
+    "about": {
+     "entity": "VAT",
+     "unit": "currency per country per year",
+     "period": "year"
+    },
+    "check": {
+     "id": "manual_work-3.1",
+     "url": "https://taxdoo.marosavat.com/pricing",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:25Z",
+     "domain": "marosavat.com"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:35Z"
+ },
+ {
+  "id": "manual_work-4",
+  "neutral": "Small companies in Germany pay an external data protection officer a monthly retainer to meet GDPR duties; a product would deliver a software-led DPO service at the low end of the retainer range.",
+  "buyer": "small EU companies with up to 20 employees",
+  "signal": "manual_work",
+  "strength": "money",
+  "why_now": "",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://iitr.de/en/products-services/external-data-protection-officer",
+    "quote": "External DPO for small businesses 32,50 €/Month For companies with up to 20 employees",
+    "value": "32.50",
+    "about": {
+     "entity": "DPO",
+     "unit": "EUR per month",
+     "period": "month"
+    },
+    "check": {
+     "id": "manual_work-4.0",
+     "url": "https://iitr.de/en/products-services/external-data-protection-officer",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:46Z",
+     "domain": "iitr.de"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://www.kertos.io/en/compliance-hub/costs-external-dpo-gdpr",
+    "quote": "the German Association of Data Protection Officers puts the floor considerably higher, at EUR 100 to 150 (as of September 2026)",
+    "value": "100",
+    "about": {
+     "entity": "Data Protection Officers",
+     "unit": "EUR per month",
+     "period": "month"
+    },
+    "check": {
+     "id": "manual_work-4.1",
+     "url": "https://www.kertos.io/en/compliance-hub/costs-external-dpo-gdpr",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:46Z",
+     "domain": "kertos.io"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:35Z"
+ },
+ {
+  "id": "regulation-5",
+  "neutral": "Small software and connected-hardware makers selling in the EU must meet Cyber Resilience Act vulnerability and incident reporting duties and, from December 2027, full cybersecurity requirements; a product would generate the technical documentation, SBOM, vulnerability handling process and ENISA reporting workflow for tiny manufacturers.",
+  "buyer": "micro and small manufacturers of products with digital elements (apps, firmware, IoT devices) placed on the EU market",
+  "signal": "regulation",
+  "strength": "intent",
+  "why_now": "CRA reporting obligations apply from 11 September 2026; full application 11 December 2027.",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary",
+    "quote": "It will be fully applicable as of 11 December 2027 with some provisions starting to apply earlier: Chapter IV on the notification of conformity assessment bodies will apply from 11 June 2026, whereas reporting obligations set out in Article 14 apply from 11 September 2026.",
+    "value": "11 December 2027",
+    "about": {
+     "entity": "CRA",
+     "unit": "application date",
+     "period": "2026-2027"
+    },
+    "check": {
+     "id": "regulation-5.0",
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:06Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary",
+    "quote": "manufacturers that qualify as microenterprises or small enterprises may not be fined for failures to meet the 24h deadline for reporting vulnerabilities and severe incidents",
+    "value": "24h",
+    "about": {
+     "entity": "microenterprises",
+     "unit": "reporting deadline hours",
+     "period": "from 2026-09-11"
+    },
+    "check": {
+     "id": "regulation-5.1",
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:06Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:51Z"
+ },
+ {
+  "id": "regulation-6",
+  "neutral": "Micro and small EU operators and traders that place cattle, cocoa, coffee, palm oil, soy, rubber or wood products on the EU market must file due-diligence statements with geolocation data from mid-2027; a product would collect supplier geodata and produce the statements.",
+  "buyer": "micro and small operators and traders of EUDR-covered commodities in the EU",
+  "signal": "regulation",
+  "strength": "intent",
+  "why_now": "EUDR applies to micro and small operators from 30 June 2027 (large and medium from 30 December 2026).",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en",
+    "quote": "30 June 2027 EUDR applies to micro & small operators 30 December 2026 EUDR entry into application for medium & large operators",
+    "value": "30 June 2027",
+    "about": {
+     "entity": "EUDR",
+     "unit": "application date",
+     "period": "2027"
+    },
+    "check": {
+     "id": "regulation-6.0",
+     "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:28Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:51Z"
+ },
+ {
+  "id": "regulation-7",
+  "neutral": "French micro-entreprises and SMEs must be able to issue electronic invoices and transmit e-reporting data from 1 September 2027; a product would produce compliant invoices via an accredited platform and handle e-reporting for very small firms.",
+  "buyer": "French micro-entreprises, freelancers and small businesses (B2B invoicing)",
+  "signal": "regulation",
+  "strength": "intent",
+  "why_now": "Obligation to receive e-invoices from 1 September 2026 for all firms; to issue from 1 September 2027 for SMEs and micro-entreprises.",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://www.economie.gouv.fr/node/3240685",
+    "quote": "1 er septembre 2027 Les petites et micro-entreprises doivent être en capacité d' émettre électroniquement leurs factures et de transmettre leurs données de e-reporting .",
+    "value": "1 September 2027",
+    "about": {
+     "entity": "micro-entreprises",
+     "unit": "e-invoicing issuance date",
+     "period": "2027"
+    },
+    "check": {
+     "id": "regulation-7.0",
+     "url": "https://www.economie.gouv.fr/node/3240685",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:49Z",
+     "domain": "gouv.fr"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://single-market-economy.ec.europa.eu/smes_en",
+    "quote": "99% of European businesses are SMEs.",
+    "value": "99%",
+    "about": {
+     "entity": "SMEs",
+     "unit": "share that are SMEs",
+     "period": "current"
+    },
+    "check": {
+     "id": "regulation-7.1",
+     "url": "https://single-market-economy.ec.europa.eu/smes_en",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:01Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:51Z"
+ },
+ {
+  "id": "regulation-8",
+  "neutral": "German businesses with prior-year turnover under 800,000 euros must issue structured B2B e-invoices from 1 January 2028 (larger ones from 1 January 2027); a product would create and archive EN 16931-compliant invoices (XRechnung/ZUGFeRD) for small firms and freelancers.",
+  "buyer": "German small businesses, freelancers and sole traders issuing B2B invoices",
+  "signal": "regulation",
+  "strength": "intent",
+  "why_now": "Issuing mandate from 1 January 2027 above 800,000 euros prior-year revenue and from 1 January 2028 for all companies.",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/718735697/2024+Germany+2024+eInvoicing+Country+Sheet",
+    "quote": "Starting from 01/01/2027: Companies with an annual revenue of over 800,000 euros from the previous year must send B2B e-invoices.",
+    "value": "01/01/2027; 800,000 euros",
+    "about": {
+     "entity": "Companies",
+     "unit": "e-invoicing issuance threshold",
+     "period": "2027"
+    },
+    "check": {
+     "id": "regulation-8.0",
+     "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/718735697/2024+Germany+2024+eInvoicing+Country+Sheet",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:49Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/718735697/2024+Germany+2024+eInvoicing+Country+Sheet",
+    "quote": "Starting from 01/01/2028: All companies must send B2B e-invoices.",
+    "value": "01/01/2028",
+    "about": {
+     "entity": "companies",
+     "unit": "e-invoicing issuance date",
+     "period": "2028"
+    },
+    "check": {
+     "id": "regulation-8.1",
+     "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/718735697/2024+Germany+2024+eInvoicing+Country+Sheet",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:49Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:51Z"
+ },
+ {
+  "id": "platform_change-9",
+  "neutral": "Polish sole traders and micro-businesses with invoiced sales up to 10,000 PLN a month, previously exempt, must issue all invoices through the government KSeF 2.0 system from 1 January 2027; a product would connect their existing invoicing or bookkeeping tool to the KSeF API.",
+  "buyer": "Polish micro-businesses and sole traders (JDG) with up to 10,000 PLN monthly invoiced sales, and their accountants",
+  "signal": "platform_change",
+  "strength": "intent",
+  "why_now": "KSeF 2.0 mandatory for previously exempt small firms from 2027-01-01",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef",
+    "quote": "1 stycznia 2027 r. KSeF obowiązkowy dla wszystkich KSeF 2.0 obowiązkowy dla wcześniej zwolnionych przedsiębiorców (do 10 tys. zł miesięcznie).",
+    "value": "10 tys",
+    "about": {
+     "entity": "KSeF",
+     "unit": "mandate start date",
+     "period": "2027"
+    },
+    "check": {
+     "id": "platform_change-9.0",
+     "url": "https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:57Z",
+     "domain": "podatki.gov.pl"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:53Z"
+ },
+ {
+  "id": "platform_change-10",
+  "neutral": "French SMEs and micro-businesses must issue electronic invoices through a state-approved platform from 1 September 2027 and add new mandatory invoice fields; a product would give them a compliant, low-cost issuing and e-reporting workflow.",
+  "buyer": "French PME, TPE and micro-entreprises subject to VAT",
+  "signal": "platform_change",
+  "strength": "intent",
+  "why_now": "Issuing obligation for PME and micro-entreprises starts 2027-09-01",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://entreprendre.service-public.gouv.fr/actualites/A17450",
+    "quote": "le 1 er septembre 2026 pour les grandes entreprises et les entreprises de taille intermédiaire (ETI) ; le 1 er septembre 2027 pour les petites et moyennes entreprises (PME) et les micro-entreprises.",
+    "value": "2027",
+    "about": {
+     "entity": "micro-entreprises",
+     "unit": "e-invoice issuing obligation start date",
+     "period": "2027"
+    },
+    "check": {
+     "id": "platform_change-10.0",
+     "url": "https://entreprendre.service-public.gouv.fr/actualites/A17450",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:58Z",
+     "domain": "gouv.fr"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:53Z"
+ },
+ {
+  "id": "platform_change-11",
+  "neutral": "Spanish freelancers and small businesses must use Veri*Factu-compliant invoicing software (traceable, unalterable invoices with QR code and optional real-time reporting to the tax agency) from 1 July 2027, and other companies from 1 January 2027; a product would supply compliant invoicing for micro-businesses.",
+  "buyer": "Spanish autonomos and small companies using invoicing software",
+  "signal": "platform_change",
+  "strength": "intent",
+  "why_now": "Deadline postponed by Royal Decree-Law of 2 December 2025 to 2027-01-01 and 2027-07-01; a further delay is reported but unconfirmed",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://www.bdo.global/en-gb/insights/tax/indirect-tax/spain-veri-factu-obligation-postponed-until-2027",
+    "quote": "the government approved a Royal Decree-Law postponing the mandatory application of Veri*Factu until 1 January 2027 (1 July 2027 for freelancers and some businesses).",
+    "value": "2027",
+    "about": {
+     "entity": "Veri*Factu",
+     "unit": "Veri*Factu application dates",
+     "period": "2027"
+    },
+    "check": {
+     "id": "platform_change-11.0",
+     "url": "https://www.bdo.global/en-gb/insights/tax/indirect-tax/spain-veri-factu-obligation-postponed-until-2027",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:58Z",
+     "domain": "bdo.global"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:07:53Z"
+ },
+ {
+  "id": "tenders-12",
+  "neutral": "Public bodies in several EU countries pay for outsourced Data Protection Officer services required under GDPR Article 37; a product or service would supply a packaged external DPO and compliance routine to small organisations that cannot justify a full-time hire.",
+  "buyer": "Small and mid-size organisations (public bodies today; private firms and housing associations bound by GDPR Article 37) that must appoint a DPO",
+  "signal": "tenders",
+  "strength": "money",
+  "why_now": "Repeated DPO tenders awarded 2025-2026 by different buyers in IE, BE, FR, IT",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://ted.europa.eu/en/notice/565402-2026/html",
+    "quote": "Estimated value excluding VAT : 210 000,00 EUR",
+    "value": "210 000",
+    "about": {
+     "entity": "Data Protection Office Services",
+     "unit": "EUR estimated contract value",
+     "period": "award notice 14/08/2026"
+    },
+    "check": {
+     "id": "tenders-12.0",
+     "url": "https://ted.europa.eu/en/notice/565402-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:22Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://ted.europa.eu/en/notice/206907-2026/html",
+    "quote": "Estimated value excluding VAT : 60 000,00 EUR",
+    "value": "60 000",
+    "about": {
+     "entity": "Data Protection Officer",
+     "unit": "EUR estimated contract value",
+     "period": "award notice 25/03/2026"
+    },
+    "check": {
+     "id": "tenders-12.1",
+     "url": "https://ted.europa.eu/en/notice/206907-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:21Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://ted.europa.eu/en/notice/537341-2026/html",
+    "quote": "Value of the tender : 138 124,80 EUR",
+    "value": "138 124",
+    "about": {
+     "entity": "DOM2026-004",
+     "unit": "EUR winning tender value",
+     "period": "contract concluded 03/08/2026"
+    },
+    "check": {
+     "id": "tenders-12.2",
+     "url": "https://ted.europa.eu/en/notice/537341-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:09Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c4",
+    "url": "https://ted.europa.eu/en/notice/110974-2026/html",
+    "quote": "Estimated value excluding VAT : 400 000,00 EUR",
+    "value": "400 000",
+    "about": {
+     "entity": "Data Protection Officer",
+     "unit": "EUR estimated contract value",
+     "period": "award notice 17/02/2026"
+    },
+    "check": {
+     "id": "tenders-12.3",
+     "url": "https://ted.europa.eu/en/notice/110974-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:20Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:08:05Z"
+ },
+ {
+  "id": "tenders-13",
+  "neutral": "Organisations bound by the EU whistleblower directive buy hosted internal reporting-channel software with case management; a product would offer a low-cost compliant reporting channel for small firms.",
+  "buyer": "Employers with 50 or more workers and public bodies obliged to run an internal reporting channel",
+  "signal": "tenders",
+  "strength": "money",
+  "why_now": "Whistleblower system tenders awarded Feb 2025 (Malta) and Feb 2026 (Italy)",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://ted.europa.eu/en/notice/123832-2025/html",
+    "quote": "Estimated value excluding VAT : 330 000,00 EUR",
+    "value": "330 000",
+    "about": {
+     "entity": "Whistleblower",
+     "unit": "EUR estimated contract value",
+     "period": "award notice 25/02/2025"
+    },
+    "check": {
+     "id": "tenders-13.0",
+     "url": "https://ted.europa.eu/en/notice/123832-2025/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:41Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://ted.europa.eu/en/notice/131065-2026/html",
+    "quote": "Duration : 90 Months 5.1.5. Value Estimated value excluding VAT : 351 900,00 EUR",
+    "value": "351 900",
+    "about": {
+     "entity": "WHISTLEBLOWING",
+     "unit": "EUR estimated contract value",
+     "period": "award notice 17/02/2026"
+    },
+    "check": {
+     "id": "tenders-13.1",
+     "url": "https://ted.europa.eu/en/notice/131065-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:42Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://ted.europa.eu/en/notice/131065-2026/html",
+    "quote": "Value of the tender : 258 780,00 EUR",
+    "value": "258 780",
+    "about": {
+     "entity": "DigitalPA",
+     "unit": "EUR winning tender value",
+     "period": "award notice 17/02/2026"
+    },
+    "check": {
+     "id": "tenders-13.2",
+     "url": "https://ted.europa.eu/en/notice/131065-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:42Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:08:05Z"
+ },
+ {
+  "id": "tenders-14",
+  "neutral": "Public buyers pay external consultants for NIS2 gap analyses and transition support; a product would give smaller in-scope entities a structured NIS2 gap-assessment and evidence checklist.",
+  "buyer": "Mid-size entities and municipalities newly in scope of NIS2 cybersecurity obligations",
+  "signal": "tenders",
+  "strength": "money",
+  "why_now": "NIS2 compliance tenders awarded Sep 2025 to May 2026 (HR, NL)",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://ted.europa.eu/en/notice/316290-2026/html",
+    "quote": "Estimated value excluding VAT : 400 000,00 EUR",
+    "value": "400 000",
+    "about": {
+     "entity": "NIS2",
+     "unit": "EUR estimated contract value",
+     "period": "award notice 08/05/2026"
+    },
+    "check": {
+     "id": "tenders-14.0",
+     "url": "https://ted.europa.eu/en/notice/316290-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:43Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://ted.europa.eu/en/notice/316290-2026/html",
+    "quote": "Value of the tender : 349 100,00 EUR",
+    "value": "349 100",
+    "about": {
+     "entity": "Cyber Security",
+     "unit": "EUR winning tender value",
+     "period": "award notice 08/05/2026"
+    },
+    "check": {
+     "id": "tenders-14.1",
+     "url": "https://ted.europa.eu/en/notice/316290-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:43Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://ted.europa.eu/en/notice/793924-2025/html",
+    "quote": "Value of the tender : 300 068,00 EUR",
+    "value": "300 068",
+    "about": {
+     "entity": "0029283",
+     "unit": "EUR winning tender value",
+     "period": "contract concluded 28/11/2025"
+    },
+    "check": {
+     "id": "tenders-14.2",
+     "url": "https://ted.europa.eu/en/notice/793924-2025/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:23Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:08:05Z"
+ },
+ {
+  "id": "tenders-15",
+  "neutral": "French public buyers pay for digital accessibility audits, advice and training under framework contracts; a product would audit small business websites for accessibility compliance and track remediation.",
+  "buyer": "Operators of websites and apps that must meet accessibility requirements (European Accessibility Act applies from 28 June 2025)",
+  "signal": "tenders",
+  "strength": "money",
+  "why_now": "Accessibility audit frameworks awarded Sep 2025 and Mar 2026 by different French buyers",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://ted.europa.eu/en/notice/580037-2025/html",
+    "quote": "Estimated value excluding VAT : 3 200 000,00 EUR",
+    "value": "3 200 000",
+    "about": {
+     "entity": "Temesis",
+     "unit": "EUR estimated contract value",
+     "period": "contract concluded 04/09/2025"
+    },
+    "check": {
+     "id": "tenders-15.0",
+     "url": "https://ted.europa.eu/en/notice/580037-2025/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:07Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://ted.europa.eu/en/notice/190193-2026/html",
+    "quote": "Value of the tender : 250 000,00 EUR",
+    "value": "250 000",
+    "about": {
+     "entity": "2025220911mva",
+     "unit": "EUR winning tender value",
+     "period": "contract concluded 06/03/2026"
+    },
+    "check": {
+     "id": "tenders-15.1",
+     "url": "https://ted.europa.eu/en/notice/190193-2026/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:08Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://ted.europa.eu/en/notice/592237-2025/html",
+    "quote": "Montant mini Ht : 60 000 euro(s)",
+    "value": "60 000",
+    "about": {
+     "entity": "Montant",
+     "unit": "EUR minimum ordered amount",
+     "period": "2x2 years from 2025"
+    },
+    "check": {
+     "id": "tenders-15.2",
+     "url": "https://ted.europa.eu/en/notice/592237-2025/html",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:10Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:08:05Z"
+ },
+ {
+  "id": "complaints-16",
+  "neutral": "Small EU-based or non-EU online sellers of electronics, batteries and packaged goods pay per-country fees to registration intermediaries for packaging, WEEE and battery producer-responsibility registration and authorised-representative appointment; a product would check which obligations apply per country, total the costs and handle registration and reporting centrally.",
+  "buyer": "small hardware and e-commerce sellers shipping to several EU countries",
+  "signal": "complaints",
+  "strength": "money",
+  "why_now": "Regulation (EU) 2025/40 (PPWR) applies from 12 August 2026; a December 2025 Commission proposal to suspend the authorised-representative duty for direct-to-consumer sales is still before Parliament and Council.",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://hn.algolia.com/api/v1/items/49422546",
+    "quote": "We pay 800-2,000 EUR per country annually for the authorized representative (AR) and producer responsibility organization (PRO) fees.",
+    "value": "800-2,000 EUR per country per year",
+    "about": {
+     "entity": "authorized representative",
+     "unit": "EUR per country per year",
+     "period": "2026"
+    },
+    "check": {
+     "id": "complaints-16.0",
+     "url": "https://hn.algolia.com/api/v1/items/49422546",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:08:34Z",
+     "domain": "algolia.com"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://hn.algolia.com/api/v1/items/49422546",
+    "quote": "Then we pay 975 EUR annually per country to keep compliance.",
+    "value": "975 EUR per country per year",
+    "about": {
+     "entity": "PRONEXA",
+     "unit": "EUR per country per year",
+     "period": "2026"
+    },
+    "check": {
+     "id": "complaints-16.1",
+     "url": "https://hn.algolia.com/api/v1/items/49422546",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:08:34Z",
+     "domain": "algolia.com"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://hn.algolia.com/api/v1/items/49374029",
+    "quote": "Commercial providers such as Lizenzero charge €300 for an authorised representative, which would mean an additional cost of €600 per year for me for each EU country.",
+    "value": "EUR 600 per year per country",
+    "about": {
+     "entity": "Lizenzero",
+     "unit": "EUR per country per year",
+     "period": "2026"
+    },
+    "check": {
+     "id": "complaints-16.2",
+     "url": "https://hn.algolia.com/api/v1/items/49374029",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:08:35Z",
+     "domain": "algolia.com"
+    }
+   },
+   {
+    "id": "c4",
+    "url": "https://hn.algolia.com/api/v1/items/49438442",
+    "quote": "Germany: LUCID/ZSVR plus a dual-system contract; WEEE: Stiftung EAR. P €360 + W €1,185 = €1,545/yr.",
+    "value": "EUR 1,545 per year for Germany (packaging plus WEEE service price)",
+    "about": {
+     "entity": "Germany",
+     "unit": "EUR per year",
+     "period": "2026"
+    },
+    "check": {
+     "id": "complaints-16.3",
+     "url": "https://hn.algolia.com/api/v1/items/49438442",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:08:34Z",
+     "domain": "algolia.com"
+    }
+   },
+   {
+    "id": "c5",
+    "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste_en",
+    "quote": "Legislation : Regulation (EU) 2025/40 on packaging and packaging waste Status: In force since 11 February 2025 Application date : 12 August 2026",
+    "value": "2026-08-12",
+    "about": {
+     "entity": "Regulation (EU) 2025/40",
+     "unit": "application date",
+     "period": "2026"
+    },
+    "check": {
+     "id": "complaints-16.4",
+     "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste_en",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:08:42Z",
+     "domain": "europa.eu"
+    }
+   },
+   {
+    "id": "c6",
+    "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste_en",
+    "quote": "the Commission proposed, in December 2025, in its so-called Environmental Omnibus , to suspend the obligation for producers to appoint an authorised representative when they sell packaged products directly to consumers in Member States other than the one where they are located.",
+    "value": "2025-12 proposal, pending",
+    "about": {
+     "entity": "Environmental Omnibus",
+     "unit": "proposal date",
+     "period": "2025-12"
+    },
+    "check": {
+     "id": "complaints-16.5",
+     "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste_en",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:08:42Z",
+     "domain": "europa.eu"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:09:42Z"
+ },
+ {
+  "id": "complaints-17",
+  "neutral": "Small businesses in Germany and France that must receive and later issue structured EN 16931 e-invoices (XRechnung, ZUGFeRD/Factur-X, UBL) would use a tool that creates, validates and archives compliant e-invoices from their existing PDFs or a simple form.",
+  "buyer": "freelancers and small B2B businesses in Germany and France",
+  "signal": "complaints",
+  "strength": "money",
+  "why_now": "Germany: paper invoices allowed only until 31 Dec 2026 (to end of 2027 for issuers with prior-year turnover up to EUR 800,000); France: issuing obligation for remaining businesses from 1 Sep 2027; EU cross-border B2B digital reporting from 1 Jul 2030.",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "https://de.wikipedia.org/wiki/Elektronische_Rechnung",
+    "quote": "Hatte der Rechnungsaussteller einen Vorjahresumsatz bis 800.000 EUR, gilt diese Regelung noch bis Ende 2027.",
+    "value": "end of 2027; EUR 800,000 prior-year turnover",
+    "about": {
+     "entity": "Rechnungsaussteller",
+     "unit": "paper-invoice transition end",
+     "period": "2027"
+    },
+    "check": {
+     "id": "complaints-17.0",
+     "url": "https://de.wikipedia.org/wiki/Elektronische_Rechnung",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:25Z",
+     "domain": "wikipedia.org"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://de.wikipedia.org/wiki/Elektronische_Rechnung",
+    "quote": "ab dem 1. September 2027 gilt die Ausstellungspflicht für alle übrigen Unternehmen.",
+    "value": "2027-09-01",
+    "about": {
+     "entity": "Ausstellungspflicht",
+     "unit": "e-invoice issuing obligation start",
+     "period": "2027"
+    },
+    "check": {
+     "id": "complaints-17.1",
+     "url": "https://de.wikipedia.org/wiki/Elektronische_Rechnung",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:25Z",
+     "domain": "wikipedia.org"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://www.invoice-converter.com/en",
+    "quote": "Starter €10 /month with annual billing (€120 per year) · excl. taxes",
+    "value": "EUR 10 per month",
+    "about": {
+     "entity": "Starter",
+     "unit": "EUR per month",
+     "period": "2026"
+    },
+    "check": {
+     "id": "complaints-17.2",
+     "url": "https://www.invoice-converter.com/en",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:27Z",
+     "domain": "invoice-converter.com"
+    }
+   },
+   {
+    "id": "c4",
+    "url": "https://www.invoice-converter.com/en",
+    "quote": "One-time €5 per conversion",
+    "value": "EUR 5 per conversion",
+    "about": {
+     "entity": "conversion",
+     "unit": "EUR per invoice",
+     "period": "2026"
+    },
+    "check": {
+     "id": "complaints-17.3",
+     "url": "https://www.invoice-converter.com/en",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:27Z",
+     "domain": "invoice-converter.com"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:09:42Z"
+ },
+ {
+  "id": "price_rise-18",
+  "neutral": "Small German-speaking businesses and freelancers that pay for Lexware Office (formerly lexoffice) invoicing, e-invoicing and VAT-return software; a product would offer a cheaper compliant invoicing and VAT filing alternative after the incumbent's list price rise.",
+  "buyer": "German freelancers and micro-businesses using cloud bookkeeping/invoicing software",
+  "signal": "price_rise",
+  "strength": "money",
+  "why_now": "E-invoice receiving obligation in Germany since 2025-01-01 pushes small firms into such software; incumbent list prices rose between Sept 2024 and Nov 2026.",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "http://web.archive.org/web/20240917232225/https://www.lexoffice.de/preise/",
+    "quote": "E-Rechnungen sind ab dem 01.01.2025 ohne Zusatzkosten in allen Versionen dabei! s Schluss mit der Zettelwirtschaft: Alle Belege an einem Ort. 6,90 € 3,45 € Auswählen",
+    "value": "6.90",
+    "about": {
+     "entity": "Versionen",
+     "unit": "EUR per month excl. VAT, version S list price",
+     "period": "2024-09"
+    },
+    "check": {
+     "id": "price_rise-18.0",
+     "url": "http://web.archive.org/web/20240917232225/https://www.lexoffice.de/preise/",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:07:40Z",
+     "domain": "archive.org"
+    }
+   },
+   {
+    "id": "c2",
+    "url": "https://www.lexware.de/preise/",
+    "quote": "S Belegerfassung und -archiv 3,95 € 7,90 € Auswählen",
+    "value": "7.90",
+    "about": {
+     "entity": "Belegerfassung",
+     "unit": "EUR per month excl. VAT, version S list price",
+     "period": "2026-11"
+    },
+    "check": {
+     "id": "price_rise-18.1",
+     "url": "https://www.lexware.de/preise/",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:42Z",
+     "domain": "lexware.de"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://www.lexware.de/preise/",
+    "quote": "M Angebote, (E-) Rechnungen und Mahnungen 6,45 € 12,90 € Auswählen",
+    "value": "12.90",
+    "about": {
+     "entity": "Lexware Office",
+     "unit": "EUR per month excl. VAT, version M list price (Sept 2024: 11.90)",
+     "period": "2026-11"
+    },
+    "check": {
+     "id": "price_rise-18.2",
+     "url": "https://www.lexware.de/preise/",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:06:42Z",
+     "domain": "lexware.de"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:13:40Z"
+ },
+ {
+  "id": "price_rise-19",
+  "neutral": "Small EU websites and marketing teams that used Piwik PRO's free Core plan (500,000 monthly actions with analytics, tag manager and consent manager) must move to a paid plan from EUR 36 per month; a product would offer GDPR-compliant analytics with consent management at a free or lower price for small sites.",
+  "buyer": "small EU website owners needing privacy-compliant analytics and cookie consent",
+  "signal": "price_rise",
+  "strength": "money",
+  "why_now": "Free Core plan transitioned to paid Business plan with new pricing effective 2025-08-04.",
+  "claims": [
+   {
+    "id": "c1",
+    "url": "http://web.archive.org/web/20241218124302/https://piwik.pro/pricing/",
+    "quote": "Core plan FREE Includes: 3 modules: Analytics, Tag Manager & Consent Manager 500,000 monthly actions for free",
+    "value": "500,000",
+    "about": {
+     "entity": "Core plan",
+     "unit": "monthly actions free",
+     "period": "2024-12"
+    },
+    "check": {
+     "id": "price_rise-19.0",
+     "url": "http://web.archive.org/web/20241218124302/https://piwik.pro/pricing/",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:12:36Z",
+     "domain": "archive.org"
+    }
+   },
+   {
+    "id": "c3",
+    "url": "https://piwik.pro/?p=63107",
+    "quote": "with a new entry-level plan starting from just €36 per month",
+    "value": "36",
+    "about": {
+     "entity": "Business plan",
+     "unit": "EUR per month",
+     "period": "2025"
+    },
+    "check": {
+     "id": "price_rise-19.1",
+     "url": "https://piwik.pro/?p=63107",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:12:10Z",
+     "domain": "piwik.pro"
+    }
+   },
+   {
+    "id": "c4",
+    "url": "https://piwik.pro/?p=63107",
+    "quote": "Our new pricing will take effect on August 4, 2025.",
+    "value": "August 4, 2025",
+    "about": {
+     "entity": "pricing",
+     "unit": "effective date",
+     "period": "2025-08"
+    },
+    "check": {
+     "id": "price_rise-19.2",
+     "url": "https://piwik.pro/?p=63107",
+     "via": "direct",
+     "fetch": "OK",
+     "quote_match": "exact",
+     "status": "VERIFIED",
+     "fetched_at": "2026-11-19T12:12:10Z",
+     "domain": "piwik.pro"
+    }
+   }
+  ],
+  "found_at": "2026-11-19T12:13:40Z"
+ }
+]

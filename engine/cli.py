@@ -549,6 +549,31 @@ def cmd_scout_submit(a):
     _out({"kept": kept, "dropped_no_verified_quote": dropped_unverified, "dropped_duplicate": dropped_dup, "proposed": len(cands)})
 
 
+def cmd_scout_recheck(a):
+    """Re-verify every stored candidate claim from scratch; drop candidates left with no verified claim."""
+    h = _h(a)
+    d = h / "scout"
+    with ST.lock(d):
+        store = ST.read_json(d / "candidates.json", [])
+    flat = [dict(cl, id=f"{c['id']}.{i}") for c in store for i, cl in enumerate(c["claims"])]
+    res = {r["id"]: r for r in V.check_claims(flat, snap_dir=d / "snapshots")}
+    kept, dropped = [], []
+    for c in store:
+        ok = []
+        for i, cl in enumerate(c["claims"]):
+            r = res[f"{c['id']}.{i}"]
+            if r["status"] == "VERIFIED":
+                ok.append(dict(cl, check=r))
+        if ok:
+            c["claims"] = ok
+            kept.append(c)
+        else:
+            dropped.append(c["id"])
+    with ST.lock(d):
+        ST.write_json(d / "candidates.json", kept)
+    _out({"kept": len(kept), "dropped": dropped})
+
+
 def cmd_candidates(a):
     h = _h(a)
     store = ST.read_json(h / "scout" / "candidates.json", [])
@@ -668,6 +693,7 @@ def main(argv=None):
     s = sp.add_parser("recheck"); s.add_argument("slug"); s.set_defaults(f=cmd_recheck)
     s = sp.add_parser("readme-sync"); s.add_argument("slug"); s.add_argument("--readme", default="README.md"); s.set_defaults(f=cmd_readme_sync)
     s = sp.add_parser("scout-submit"); s.add_argument("hunter"); s.add_argument("result"); s.set_defaults(f=cmd_scout_submit)
+    s = sp.add_parser("scout-recheck"); s.set_defaults(f=cmd_scout_recheck)
     s = sp.add_parser("candidates"); s.set_defaults(f=cmd_candidates)
     s = sp.add_parser("promote"); s.add_argument("id"); s.add_argument("--price", type=float); s.add_argument("--slug"); s.add_argument("--scale", choices=["L1", "L2", "L3"]); s.set_defaults(f=cmd_promote)
     s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--log", action="store_true", help="append the verdict and open predictions to ledger.jsonl"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)

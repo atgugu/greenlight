@@ -161,7 +161,7 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:58:03Z",
+   "fetched_at": "2026-11-19T12:15:19Z",
    "domain": "whitecase.com"
   },
   "support": "confirmed",
@@ -2211,7 +2211,7 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:58:08Z",
+   "fetched_at": "2026-11-19T12:15:22Z",
    "domain": "aiactgap.com"
   },
   "support": "partial",
@@ -2239,7 +2239,7 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:58:08Z",
+   "fetched_at": "2026-11-19T12:15:22Z",
    "domain": "aiactgap.com"
   },
   "support": "confirmed",
@@ -2295,7 +2295,7 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:58:09Z",
+   "fetched_at": "2026-11-19T12:15:19Z",
    "domain": "whitecase.com"
   },
   "support": "unsupported",

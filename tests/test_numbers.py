@@ -79,3 +79,23 @@ def test_k_vs_full():
 
 def test_page_omits_currency_with_magnitude():
     assert matches(claim_number("MVP cost €350k"), extract_numbers("cost was 350k")[0]) == "exact"
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Estimated value excluding VAT : 210 000,00 EUR", 210000.0),
+    ("1 250 000 EUR", 1250000.0),
+    ("12 345,67 €", 12345.67),
+    ("EUR 60 000,00", 60000.0),
+])
+def test_space_grouped_european_numbers(text, expected):
+    assert any(abs(v - expected) < 1e-6 for n in extract_numbers(text) for v in n.values), [n.values for n in extract_numbers(text)]
+
+
+def test_claim_value_with_space_grouping():
+    assert 210000.0 in claim_number("210 000").values
+    assert matches(claim_number("210 000"), extract_numbers("Estimated value 210 000,00 EUR")[0]) == "exact"
+
+
+def test_space_grouping_does_not_fuse_years_and_counts():
+    assert [n.value for n in extract_numbers("in 2021 300 people left")] == [2021.0, 300.0]
+    assert [n.value for n in extract_numbers("Q3 2025 250 employees")] == [2025.0, 250.0]

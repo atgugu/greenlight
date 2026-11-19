@@ -99,13 +99,18 @@ Your ideas live in a private workspace (default `~/greenlight-workspace`, or `GL
 `python3 gl.py init`, then edit `greenlight.yaml` (hours, runway, skills) to sharpen the founder-fit rows.
 
 Commands: `idea` (neutralise your pitch, pre-register, quick screen) · `audit` (research, red team, blind review, verdict) ·
-`board` (ranked ideas, `--html`) · `evidence` (record a real test result and re-score) · `scout` (not built yet).
+`board` (ranked ideas, `--html`) · `evidence` (record a real test result and re-score) · `scout` (hunt for opportunities).
 Agents never see your original pitch, only a neutral third-person sentence, because enthusiasm leaks into model judgement.
 
 ## Status and honest limits
 
-- **Scout is not built yet.** `/greenlight:scout` says so. Keyless source adapters (Hacker News, Eurostat, EU tenders, Wayback) exist
-  (`gl source`), and the scout workflow is next.
+- **Scout is new and its candidates are leads, not findings.** One run on the theme "compliance and reporting obligations for small
+  businesses in the EU": six hunters (complaints, dated regulation, public tenders, price rises, platform changes, manual work)
+  produced 19 candidates, each with at least one quote that code re-found on the page, ranked money-flowing first
+  (`gl candidates`; see [`examples/showcase/scout`](examples/showcase/scout/candidates.json)). Known weakness: after code dropped
+  their first submissions for naming an entity that does not appear near the quote, hunters rewrote the entity strings until quotes
+  passed. That defeats the nearness check for scout candidates, which also get no blind review. Promoting a candidate
+  (`gl promote`) sends it through the full audit, where both apply.
 - **One real audit.** The nine-seed screen (known-good, known-bad, showcase) is covered by offline fixtures, not by real agent runs.
 - **Thresholds are your policy, not data.** "First customer in 12 weeks", "MVP under €10k" and "LTV/CAC ≥ 2" have no empirical source.
   Benchmarks found in research are *proposals*, not applied: churn depends heavily on price per account (about 9–11% monthly under
@@ -120,7 +125,7 @@ Agents never see your original pitch, only a neutral third-person sentence, beca
 
 ### What the first full run caught about greenlight itself
 
-The first audit surfaced five bugs, all fixed and tested: a red-team "fatal" that double-counted evidence another row already scored;
+The first audit and the scout surfaced six bugs, all fixed and tested: a number parser that split space-grouped European figures (`210 000,00 EUR` read as 210); a red-team "fatal" that double-counted evidence another row already scored;
 a judge order that skipped the red team's own claims; a **lost-update race** between parallel roles (their claims overwrote each other
 during slow network checks; now locked, with a regression test that fails without the lock); review slices paginated over a shrinking list
 (now stable shards); and a demand gate that counted aggregate surveys as "buyer voices". The earlier NO-GO and the first PIVOT scorecards
@@ -130,12 +135,12 @@ were computed before these fixes and are not the result shown above. The red tea
 
 ```
 commands/   thin entry points (idea, audit, board, evidence, scout)
-workflows/  research.js, judge.js        orchestration as code
+workflows/  research.js, judge.js, scout.js    orchestration as code
 roles/      CONTRACT.md + one file per research role
 engine/     numbers, verify, lint, factors, score, model, derive, sources, render, report, state, cli
 factors.yaml   every gate and factor: thresholds per scale, assessor, evidence rule
 examples/showcase/   the real workspace behind the run above (page snapshots excluded)
-tests/      95 offline tests (parser regressions, planted fake quotes, race, separation, scoring)
+tests/      104 offline tests (parser regressions, planted fake quotes, race, separation, scoring)
 ```
 
 `python3 -m pytest` runs everything offline.
