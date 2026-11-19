@@ -157,11 +157,10 @@
   "check": {
    "id": "demand.c6",
    "url": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
-   "via": "wayback",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T12:15:19Z",
+   "via": "direct",
+   "fetch": "BLOCKED",
+   "status": "UNFETCHABLE",
+   "note": "HTTP 403",
    "domain": "whitecase.com"
   },
   "support": "confirmed",
@@ -1795,10 +1794,11 @@
   "check": {
    "id": "build.c7",
    "url": "https://www.iso.org/standard/81230.html",
-   "via": "direct",
-   "fetch": "BLOCKED",
-   "status": "UNFETCHABLE",
-   "note": "HTTP 403",
+   "via": "wayback",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T12:28:44Z",
    "domain": "iso.org"
   },
   "support": "unsupported",
@@ -2079,309 +2079,191 @@
  },
  {
   "id": "redteam.c1",
-  "url": "https://simpleact.eu/pricing",
-  "quote": "SimpleAct costs €199 per month on the Starter plan and €349 per month on Professional. Billed annually, it is €159 and €279 per month.",
-  "value": "279 EUR per month",
-  "factor": "redteam_open_fatals",
+  "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
+  "quote": "Dabei erwarten 23 Prozent der Unternehmen, dass sie als Anwender vom AI Act betroffen sind, 1 Prozent als Anbieter.",
+  "value": "1 Prozent",
   "strength": "talk",
+  "fatal": false,
   "about": {
-   "entity": "SimpleAct",
-   "period": "2026",
-   "unit": "EUR per month billed annually, Professional, excl. VAT",
+   "entity": "Unternehmen",
+   "period": "survey weeks 27-32 of 2025",
+   "unit": "percent of companies, all sectors, 20+ staff, not software-specific",
    "geo": "DE"
   },
-  "agent_read": false,
   "role": "redteam",
   "check": {
    "id": "redteam.c1",
-   "url": "https://simpleact.eu/pricing",
+   "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:45:34Z",
-   "domain": "simpleact.eu"
+   "fetched_at": "2026-11-19T11:28:51Z",
+   "domain": "bitkom.org"
   },
   "support": "confirmed",
-  "support_note": "Pricing page states Professional EUR 279/month billed annually, excl. VAT; list price, labelled talk correctly."
+  "support_note": "Bitkom 2025 survey, 604 DE firms 20+ staff, KW27-32; 1% expect provider role. Talk label fine."
  },
  {
   "id": "redteam.c2",
-  "url": "https://simpleact.eu/pricing",
-  "quote": "Starter covers up to 5 AI systems and 3 users with the AI inventory, risk classification, checklists and reporting. Professional removes the limits and adds Annex IV documentation or deployer obligations",
-  "value": "5 AI systems",
-  "factor": "redteam_open_fatals",
+  "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
+  "quote": "Rund ein Drittel der betroffenen Unternehmen (37 Prozent) geht davon aus, ein sogenanntes Hochrisiko-KI-System zu betreiben",
+  "value": "37 Prozent",
   "strength": "talk",
+  "fatal": false,
   "about": {
-   "entity": "Professional",
-   "period": "2026",
-   "unit": "AI systems included in Starter; Annex IV starts in Professional",
+   "entity": "betroffenen Unternehmen",
+   "period": "survey weeks 27-32 of 2025",
+   "unit": "percent of affected companies, all sectors, 20+ staff",
    "geo": "DE"
   },
-  "agent_read": false,
   "role": "redteam",
   "check": {
    "id": "redteam.c2",
-   "url": "https://simpleact.eu/pricing",
+   "url": "https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:45:34Z",
-   "domain": "simpleact.eu"
+   "fetched_at": "2026-11-19T11:28:51Z",
+   "domain": "bitkom.org"
   },
-  "support": "partial",
-  "support_note": "Page confirms Starter: 5 AI systems; Annex IV only in Professional. Entity mislabeled Professional; page is EU-wide, not DE."
+  "support": "confirmed",
+  "support_note": "37% of firms expecting AI-Act coverage believe they run high-risk AI; Bitkom, 604 DE firms 20+, KW27-32/2025."
  },
  {
   "id": "redteam.c3",
-  "url": "https://www.witness-compliance.eu/en/annex-iv-template",
-  "quote": "Free template — Article 11 / Annex IV Free Annex IV Template An editable technical documentation template covering every section required by Annex IV of the EU AI Act — no sign-up, no guesswork, downloadable in PDF, Word and Excel.",
-  "value": "Article 11 / Annex IV",
-  "factor": "redteam_open_fatals",
+  "url": "https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker",
+  "quote": "The official AI Act Compliance Checker helps users understand which AI Act rules may apply to their AI system, including possible obligations for providers, deployers and other operators under Regulation (EU) 2024/1689.",
+  "value": "2024/1689",
   "strength": "talk",
+  "fatal": false,
   "about": {
-   "entity": "Witness",
-   "period": "2026",
-   "unit": "free template covering all Annex IV sections",
+   "entity": "AI Act Compliance Checker",
+   "period": "page read 2026-11-19",
+   "unit": "regulation number the checker maps to",
    "geo": "EU"
   },
-  "agent_read": false,
   "role": "redteam",
   "check": {
    "id": "redteam.c3",
-   "url": "https://www.witness-compliance.eu/en/annex-iv-template",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:54:00Z",
-   "domain": "witness-compliance.eu"
+   "fetched_at": "2026-11-19T12:25:57Z",
+   "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Witness page offers free Annex IV template covering all nine sections; live page, talk-level label fits."
+  "support_note": "Official EU page states checker maps obligations under Regulation (EU) 2024/1689; strength 'talk' is accurate."
  },
  {
   "id": "redteam.c4",
-  "url": "https://www.witness-compliance.eu/en/annex-iv-template",
-  "quote": "Legal citations on every field Each of the 50+ fields links to the exact Annex IV subparagraph it implements, with EUR-Lex references available inline.",
-  "value": "50+ fields",
-  "factor": "redteam_open_fatals",
+  "url": "https://github.com/hiepler/EuConform",
+  "quote": "Annex III Risk Classification (8 high-risk use cases) Art. 9–15 Risk Management, Data Governance, Transparency, Human Oversight Art. 10 (Para. 2–4) Bias/Fairness metrics with reproducible test protocols Recital 54 Protection against discrimination Annex IV Technical Documentation (report structure)",
+  "value": "8",
   "strength": "talk",
+  "fatal": false,
   "about": {
-   "entity": "Witness",
-   "period": "2026",
-   "unit": "fields in the paid generator, beyond the free template",
+   "entity": "EuConform",
+   "period": "page read 2026-11-19",
+   "unit": "Annex III use cases covered by the risk classification feature; the 129 GitHub stars cited in the text are on the same page",
    "geo": "EU"
   },
-  "agent_read": false,
   "role": "redteam",
   "check": {
    "id": "redteam.c4",
-   "url": "https://www.witness-compliance.eu/en/annex-iv-template",
+   "url": "https://github.com/hiepler/EuConform",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:54:00Z",
-   "domain": "witness-compliance.eu"
+   "fetched_at": "2026-11-19T12:25:35Z",
+   "domain": "github.com"
   },
   "support": "confirmed",
-  "support_note": "Page attributes 50+ fields to paid Professional-tier generator under Upgrade path, distinct from free template."
+  "support_note": "README table: Annex III risk classification, 8 high-risk use cases; repo has 129 stars; talk label fair."
  },
  {
   "id": "redteam.c5",
-  "url": "https://www.aiactgap.com/guides/annex-iv",
-  "quote": "The European Commission is mandated to establish a simplified form. As of Q1 2026, the Commission has not yet published it.",
-  "value": "Q1 2026",
-  "factor": "redteam_open_fatals",
+  "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43",
+  "quote": "For high-risk AI systems listed in points 2 to 8 of Annex III, if they are not simultaneously covered by the EU legislation listed in Section A of Annex I, providers must follow an internal control conformity assessment without involving a notified body.",
+  "value": "2 to 8",
   "strength": "talk",
+  "fatal": false,
   "about": {
-   "entity": "European Commission",
-   "period": "Q1 2026",
-   "unit": "publication status of the simplified SME form",
+   "entity": "providers",
+   "period": "page read 2026-11-19",
+   "unit": "Annex III points covered by internal control",
    "geo": "EU"
   },
-  "agent_read": false,
   "role": "redteam",
   "check": {
    "id": "redteam.c5",
-   "url": "https://www.aiactgap.com/guides/annex-iv",
-   "via": "wayback",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43",
+   "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T12:23:33Z",
-   "domain": "aiactgap.com"
+   "fetched_at": "2026-11-19T12:26:17Z",
+   "domain": "europa.eu"
   },
-  "support": "partial",
-  "support_note": "Quote matches entity/period/unit, but page unreachable (DNS fail) so context unchecked; secondary site, status may be stale."
+  "support": "confirmed",
+  "support_note": "Page summary and Art. 43(2) both say Annex III points 2-8 use internal control, no notified body."
  },
  {
   "id": "redteam.c6",
-  "url": "https://www.aiactgap.com/guides/annex-iv",
-  "quote": "Deployers are not required to produce a technical file, though they have separate obligations under Article 26.",
-  "value": "Article 26",
-  "factor": "redteam_open_fatals",
+  "url": "https://ai-act-service-desk.ec.europa.eu/en/faq",
+  "quote": "The Commission is adjusting the timeline for the application of high-risk rules to a maximum of 16 months. Introducing simplification: Extending certain simplified modalities of fulfilling the legal obligations from SMEs to small mid cap companies (SMCs), such as simplified technical documentation;",
+  "value": "16 months",
   "strength": "talk",
+  "fatal": false,
   "about": {
-   "entity": "Deployers",
-   "period": "2026",
-   "unit": "Annex IV file obligation",
+   "entity": "Commission",
+   "period": "page read 2026-11-19",
+   "unit": "maximum months of delay for high-risk rules (proposal text)",
    "geo": "EU"
   },
-  "agent_read": false,
   "role": "redteam",
   "check": {
    "id": "redteam.c6",
-   "url": "https://www.aiactgap.com/guides/annex-iv",
-   "via": "wayback",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/faq",
+   "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T12:23:33Z",
-   "domain": "aiactgap.com"
+   "fetched_at": "2026-11-19T12:25:54Z",
+   "domain": "europa.eu"
   },
-  "support": "confirmed",
-  "support_note": "Quote states deployers need no Annex IV file, Art. 26 duties instead; matches AI Act Art. 11/26. Page unreachable to me."
+  "support": "partial",
+  "support_note": "Proposal text confirmed; but 16-month max delay is Annex III only, Annex I embedded high-risk max 12 months."
  },
  {
   "id": "redteam.c7",
-  "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
-  "quote": "The European Commission estimated in an impact study that only 5-15% of applications would be subject to stricter rules.",
-  "value": "5-15%",
-  "factor": "redteam_open_fatals",
+  "url": "https://www.pinsentmasons.com/out-law/analysis/ai-omnibus-for-businesses",
+  "quote": "current requirements for system providers to register themselves and their systems in the relevant EU database would be removed. Specifically, Article 6(3) provides that AI systems otherwise defined as high-risk may be exempted from high-risk classification",
+  "value": "6(3)",
   "strength": "talk",
+  "fatal": false,
   "about": {
-   "entity": "applications",
-   "period": "2021",
-   "unit": "percent of applications, not firms",
+   "entity": "system providers",
+   "period": "page read 2026-11-19",
+   "unit": "proposed removal of EU database registration duty",
    "geo": "EU"
   },
-  "agent_read": false,
   "role": "redteam",
   "check": {
    "id": "redteam.c7",
-   "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+   "url": "https://www.pinsentmasons.com/out-law/analysis/ai-omnibus-for-businesses",
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:46Z",
-   "domain": "artificialintelligenceact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Quote in context: Commission impact study (2021) estimated 5-15% of AI applications high-risk; EU-wide, applications not firms."
- },
- {
-  "id": "redteam.c8",
-  "url": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
-  "quote": "2 December 2027 , for stand-alone high-risk AI systems",
-  "value": "2 December 2027",
-  "factor": "redteam_open_fatals",
-  "strength": "talk",
-  "about": {
-   "entity": "stand-alone high-risk AI systems",
-   "period": "2027",
-   "unit": "application date",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "redteam",
-  "check": {
-   "id": "redteam.c8",
-   "url": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
-   "via": "direct",
-   "fetch": "BLOCKED",
-   "status": "UNFETCHABLE",
-   "note": "HTTP 403",
-   "domain": "whitecase.com"
-  },
-  "support": "unsupported",
-  "support_note": "Page returned 403 to my fetch; could not confirm quote on page (must_fetch_yourself)."
- },
- {
-  "id": "redteam.c9",
-  "url": "https://itrechtler.de/Aktuelles/2026/ki-mig-bundesnetzagentur.html",
-  "quote": "Die Bundesnetzagentur ist nach § 2 Abs. 1 KI-MIG die allgemeine Marktüberwachungsbehörde.",
-  "value": "§ 2 Abs. 1 KI-MIG",
-  "factor": "redteam_open_fatals",
-  "strength": "talk",
-  "about": {
-   "entity": "Bundesnetzagentur",
-   "period": "2026",
-   "unit": "authority designation",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "redteam",
-  "check": {
-   "id": "redteam.c9",
-   "url": "https://itrechtler.de/Aktuelles/2026/ki-mig-bundesnetzagentur.html",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:54:27Z",
-   "domain": "itrechtler.de"
-  },
-  "support": "confirmed",
-  "support_note": "Page states BNetzA is general market surveillance authority under § 2 Abs. 1 KI-MIG, enacted July 2026."
- },
- {
-  "id": "redteam.c10",
-  "url": "https://digitalisierungsrecht.eu/digitale-rechtsanwaelte-wann-ist-legaltech-ohne-anwalt-zulaessig/",
-  "quote": "dass das softwarebasierte Erstellen von Verträgen keine unerlaubte Rechtsdienstleistung i.S.d. §§ 2 Abs. 1, 3 RDG darstellt",
-  "value": "§§ 2 Abs. 1, 3 RDG",
-  "factor": "redteam_open_fatals",
-  "strength": "talk",
-  "about": {
-   "entity": "Rechtsdienstleistung",
-   "period": "2021",
-   "unit": "BGH ruling on contract generator",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "redteam",
-  "check": {
-   "id": "redteam.c10",
-   "url": "https://digitalisierungsrecht.eu/digitale-rechtsanwaelte-wann-ist-legaltech-ohne-anwalt-zulaessig/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:54:28Z",
-   "domain": "digitalisierungsrecht.eu"
-  },
-  "support": "confirmed",
-  "support_note": "BGH 09.09.2021 I ZR 113/20 (Smartlaw): software contract generation not unlawful legal service under RDG."
- },
- {
-  "id": "redteam.c11",
-  "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
-  "quote": "A study by appliedAI of 106 enterprise AI systems found that 18% were high-risk, 42% low-risk, and 40% unclear if high or low risk.",
-  "value": "18%",
-  "factor": "redteam_open_fatals",
-  "strength": "talk",
-  "about": {
-   "entity": "enterprise AI systems",
-   "period": "2021 draft rules",
-   "unit": "percent of 106 systems",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "redteam",
-  "check": {
-   "id": "redteam.c11",
-   "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:46Z",
-   "domain": "artificialintelligenceact.eu"
+   "fetched_at": "2026-11-19T12:25:53Z",
+   "domain": "pinsentmasons.com"
   },
   "support": "partial",
-  "support_note": "18% of 106 systems matches; page never states '2021 draft rules' period (only a March-2023 PDF link)."
+  "support_note": "Proposal only; removal applies just to Art 6(3)-exempted providers, not system providers generally."
  }
 ]

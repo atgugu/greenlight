@@ -25,22 +25,26 @@ unedited and abridged to the rows that decide the verdict (a test fails if this 
 ════════════════════════════════════════════════════════════════════════════════════════════════════════
 GREENLIGHT  aiact-saas-de  ·  L1 replace-salary  ·  EU27  ·  2026-11-19
 ════════════════════════════════════════════════════════════════════════════════════════════════════════
-VERDICT   PIVOT   confidence low   gates 1 GO · 15 WATCH · 2 NO-GO · 1 unknown
-RECEIPTS  60 verified · 0 agent-read · 30 estimated rows · 0 rejected · 2 unfetchable   factors 36 of 50 assessed
-WHY       3 BLOCKERs
+VERDICT   PIVOT   confidence low   gates 3 GO · 14 WATCH · 2 NO-GO · 0 unknown
+RECEIPTS  56 verified · 0 agent-read · 31 estimated rows · 0 rejected · 2 unfetchable · 82 of 82 reviewed by a second model   factors 37 of 50 assessed
+WHY       4 BLOCKERs
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
 DO PEOPLE WANT IT?                        value       bar (L1)                result  grade         strength
   Buyer voices quoting the pain           1           >= 5                    WATCH   verified      talk [BLOCKER]
   Already paying for a fix (€/yr per bu…  0.382       >= 1× planned price     NO-GO   estimate      talk [BLOCKER]
   Why-now triggers that hold (dated, ve…  1           >= 1                    GO      verified      talk
+CAN I REACH THEM?
+  First 10 customers named, with an acc…  0           10                      WATCH   computed      - [BLOCKER]
 WHAT KILLS IT?
-  Large incumbents whose product alread…  3           0                       NO-GO   estimate      talk [BLOCKER]
-  ... 15 more gates (WATCH or unknown) omitted from this excerpt; full scorecard in the report
+  Direct competitors with a shipped, pr…  2           1–5 (none and > 10 are  GO      verified      talk
+  Large incumbents whose product alread…  1           0                       NO-GO   verified      talk [BLOCKER]
+  Red-team findings left standing         0           0                       GO      computed      -
+  ... 12 more gates (WATCH or unknown) omitted from this excerpt; full scorecard in the report
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
-DIMENSIONS  demand RED · reach AMBER · money AMBER · build AMBER · durability RED · rules AMBER · founder AMBER · timing GREEN
-TAGS        FATAL: 0  BLOCKER: 3  RISK: 6  ADVANTAGE: 0
+DIMENSIONS  demand RED · reach AMBER · money AMBER · build AMBER · durability RED · rules AMBER · founder AMBER · timing AMBER
+TAGS        FATAL: 0  BLOCKER: 4  RISK: 6  ADVANTAGE: 0
 MUST BE TRUE  12 customers at €5,000/yr = 0.4% of 3,332 reachable buyers · 0.5 new customers/month for 36 months to reach €60,000/yr
-MONEY MODEL   month-12 revenue €0–€5,212/month (median €899) · first revenue month 6–19 · peak cash out €9,221 (p90 €18,952) · P(reach target by year 3) 66%
+MONEY MODEL   month-12 revenue €0–€5,212/month (median €899) · first revenue month 6–19 · peak cash out €9,221 (p90 €18,952)
               informs only: 5 of 5 inputs are estimates; test adds_per_month first (it can flip the answer)
 ════════════════════════════════════════════════════════════════════════════════════════════════════════
 ```
@@ -48,15 +52,17 @@ MONEY MODEL   month-12 revenue €0–€5,212/month (median €899) · first re
 
 ![the report](docs/report.png)
 
-**What it found.** The idea is not dead, it is mispriced. Buyers already have priced substitutes: €159 a month billed yearly for the
-cheapest German tool, €279 for the one that includes Annex IV documentation, and a free (blank) Annex IV template. At the planned
-€5,000 a year, buyers pay about 0.38× the planned price today. Only one buyer voice survived review. The money model says the
-input worth testing first is how many customers a month a paid pilot can win, and the red team pre-registered that test with
-its pass threshold fixed before any result: at least 2 of 30 contacts sign a paid pilot or deposit.
+**What it found.** The idea is not dead, but it has three problems, none fatal on its own. Buyers already have priced substitutes: €159 a
+month billed yearly for the cheapest German tool and €279 for the one that includes Annex IV documentation, so buyers pay about 0.38×
+the planned €5,000 a year today. The buyer pool may be small: applying the only sourced provider rate (1% of German firms) to the
+11,513-firm pool gives about 115 providers, close to the pre-registered kill line of 100 (an extrapolation, so not counted as proof).
+And nothing forces a purchase, since providers self-assess with no outside auditor. Only one buyer voice survived review. The red team
+pre-registered the test that would flip the answer, with its pass threshold fixed before any result: of 40 contacts, at least 2
+sign a paid pilot or deposit. Scored at L3 instead, the same evidence gives PIVOT with 6 BLOCKERs rather than 4 (`gl score --scale L3`).
 Read the full [verdict](examples/showcase/ideas/aiact-saas-de/verdict.md) and the
 [report](examples/showcase/ideas/aiact-saas-de/report.html) (open locally; it links every number to its receipt).
 
-**What it is not.** One run on one idea. The verdict is PIVOT with *low* confidence, because 30 rows rest on estimates and 15 of
+**What it is not.** One run on one idea. The verdict is PIVOT with *low* confidence, because 31 rows rest on estimates and 14 of
 19 gates sit at WATCH. That is the tool working as designed: estimates can raise a doubt, never approve or kill an idea. A GO
 needs verified evidence that money already changes hands, from at least three independent source domains.
 
@@ -74,8 +80,8 @@ Four layers, all computed by code from [`factors.yaml`](factors.yaml):
 **Receipts.** Every sourced number carries a URL and a verbatim quote. Code fetches the page (falling back to the Wayback Machine),
 checks the quote is there, contains the number, and sits next to the named entity. A second model, which never sees the
 conclusion, then re-reads the quote in context, including the claimed evidence strength (`money` must mean money has changed hands),
-and can only downgrade it. In the run above: 84 of 86 claims verified by code
-(2 unfetchable), then 60 confirmed, 23 partial and 3 unsupported by the blind reviewers.
+and can only downgrade it. In the run above: 80 of 82 claims verified by code
+(2 unfetchable), then 57 confirmed, 23 partial and 2 unsupported by the blind reviewers.
 
 **Evidence grades on every row**: `verified`, `agent-read`, `estimate`, `founder-stated`, `computed`, `unknown`.
 Unknown is not NO-GO: missing evidence pushes toward DEFER. A knock-out needs a computed value or a verified quote; an empty

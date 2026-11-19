@@ -1,31 +1,31 @@
 ## Base rate
-Reference class: compliance-documentation subscriptions sold to small firms after a new EU rule. The only priced anchors in the workspace are list prices below the planned price: SimpleAct bills Professional at 279 EUR per month on annual billing [c:c1]. No sourced survival rate for this class exists, so none is asserted [E: not established].
+Reference class: compliance-documentation tools sold to small providers after a new EU product rule. No sourced survival rate exists for this class [E: none established]. The one sourced anchor is that 1 percent of German companies with 20+ staff expected to be affected by the AI Act as providers in 2025 [c:c1]. That is an all-sector figure, so it is a floor for software firms, not an estimate of them.
 
 ## Findings
-**Steel-man.** Annex III high-risk duties for stand-alone systems apply from 2 December 2027 [c:c8]. Germany has named the Bundesnetzagentur as general market surveillance authority, so enforcement machinery exists [c:c9]. Providers of high-risk systems must keep an Annex IV file [c:c6], and a German-language tool could save them consultant hours.
+**Steel-man.** Providers of high-risk systems must complete a conformity assessment themselves [c:c5], and 37 percent of affected German firms expected to operate a high-risk system [c:c2]. A German-language tool could cut consultant hours for those providers. Software firms ship more AI than the average firm, so the all-sector provider share is probably conservative [E: judgement].
 
-**Criticism 1, undercut by a feature-matched German tool (BLOCKER, not counted).** SimpleAct, hosted in Germany, adds Annex IV documentation in Professional [c:c2] at 279 EUR per month billed annually [c:c1]. That is 3348 EUR per year [E: 279 * 12] and about 0.67 of the planned price [E: 3348 / 5000, planned price from the brief].
-MATH: 279 * 12 = 3348
-MATH: 3348 / 5000 = 0.6696
-This is price pressure scored by `paying_today` and `direct_competitors`. It leaves demand at lower prices, so it is not fatal here.
+**1. Free substitutes (BLOCKER, not counted).** The Commission offers an official AI Act Compliance Checker, in beta [c:c3]. The open-source EuConform repository has 129 GitHub stars [E: read on the repository page, same page as c4] and lists Annex III classification for 8 use cases and an Annex IV report structure [c:c4]. Neither is shown to hold a maintained evidence file, so the free-checklist kill condition stays open rather than proven.
 
-**Criticism 2, free template (BLOCKER, not counted).** Witness offers a free Annex IV template with all nine sections, no sign-up, in PDF, Word and Excel [c:c3]. That speaks to the pre-registered kill condition on free checklists. It is not shown to cover the whole use case: the same vendor sells a generator for the remaining work [c:c4], and a blank template does not hold an inventory, classification, evidence tracking or ten-year version history. The condition is therefore open evidence for other rows, not a proven fatal.
+**2. Narrow buyer pool (not counted).** Applying the all-sector provider rate and the high-risk share to the market role's pool of 11513 firms:
+MATH: 11513 * 0.01 = 115.13
+MATH: 115.13 * 0.37 = 42.6
+That would be about 115 providers and about 43 with a high-risk system [E: all-sector rates [c:c1] [c:c2] applied to the market pool, an extrapolation, not a measurement]. It sits against the first kill condition but is not positive proof for software firms, so it is not fatal.
 
-**Criticism 3, fewer firms are in scope (not counted).** Annex IV falls on providers only; deployers do not draw it up [c:c6]. The Commission expected 5-15% of applications to face the stricter rules [c:c7], an appliedAI sample of enterprise systems found 18% high-risk and 40% unclear [c:c11]. A smaller buyer pool is not zero buyers, and the market role's count stays above 100 [E: 1 percent of 11513 is 115, market role arithmetic].
+**3. No forcing event (not counted).** For Annex III points 2 to 8 the provider uses internal control with no notified body [c:c5]. No outside auditor therefore asks for the file on a date, and purchase depends on the firm's own risk view.
 
-**Criticism 4, regulation shrinks the job (not counted).** SMEs may supply Annex IV elements in simplified form, but the Commission form was unpublished as of Q1 2026 [c:c5]. The relief cannot be used yet and still requires every area to be covered, so the work remains.
-
-**Criticism 5, legal-services law (not counted).** A questionnaire that outputs a verdict risks the German legal-services line, but the BGH treated a template-based generator as closer to a form collection than to a lawyer [c:c10]. No ruling on compliance questionnaires was found, so no prohibition is proven.
+**4. Shrinking job and distant date (not counted).** The Commission proposal extends simplified technical documentation to small mid-caps and moves high-risk rules by up to 16 months [c:c6]. Registration of providers who self-assess as exempt would be removed [c:c7]. The 2 December 2027 date is about 13 months away.
+MATH: (2027 - 2026) * 12 + (12 - 11) = 13
+[E: calendar difference from November 2026, rounded]. Demand exists, but a buyer can defer.
 
 **Pre-mortem, 12 months out, nothing sold.**
-1. Buyers pick the cheaper tool or the free template. Earliest sign: the first three discovery calls name SimpleAct or a template. Hangs on c1, c3 and c4.
-2. Too few firms ship an Annex III feature. Earliest sign: fewer than one in five qualified contacts confirm a high-risk use. Hangs on c6, c7, c11 and the market role's 3721 proxy [E: estimate in the market analysis].
-3. No signature after the first discovery calls. Earliest sign: no signed pilot by week 14. Hangs on the 14-week assumption in the channels analysis [E: channels role estimate].
+1. Too few firms ship a high-risk feature. First sign: under 1 in 5 screened firms confirm one. Hangs on [c:c1], [c:c2] and the market role's pool.
+2. Buyers pick the free checker or open-source scanner plus a lawyer. First sign: discovery calls name them. Hangs on [c:c3], [c:c4].
+3. Buyers defer to late 2027. First sign: no pilot signed by week 4 because the duty is later. Hangs on [c:c5], [c:c6].
 
-Counted open fatals: 0. Every criticism above is either price pressure, a partial free substitute or a narrowing of scope, and none is shown to remove demand at all prices.
+Counted open fatals: 0. Each criticism is price pressure, a partial free substitute or a narrower pool, and none is shown to remove demand at every price.
 
 ## Could not find
-Customer counts for SimpleAct or Witness. A Commission-published simplified SME documentation form. A source showing that a free template or the Bundesnetzagentur desk produces a maintained, versioned technical file. Any buyer stating a budget. A court ruling on RDG and compliance questionnaires. Pricing pages for Secureframe and Drata (404 or blocked in earlier runs).
+A software-sector provider share (the 2026 Bitkom slide text is scrambled, so no 2026 provider figure is readable). The Commission's simplified SME form (searches found no confirmation it is published). Any inventory or evidence-versioning feature in the free tools. Customer counts for any priced rival. Whether the Compliance Checker outputs a document.
 
 ## What would change this
-The assumption that flips the answer: firms with a real Annex III feature will pay the planned price rather than 1908 to 3348 EUR for a listed tool [E: 159 * 12 and 279 * 12 from c1] or take a free template [c:c3]. Cheapest test, within the 500 EUR and 4 week limits: a German landing page and 30 contacts from the BITMi member list [E: contact count chosen by me, cost under 300 EUR for page and outreach tooling, assumption], offering a paid pilot at the planned annual price. Pass threshold written now: at least 6 of 30 confirm an Annex III use, and at least 2 sign a paid pilot or refundable deposit. Fail: none signed. Evidence that SimpleAct Annex IV output is a stub, or that the Witness template cannot hold versions and evidence, would weaken criticisms 1 and 2. A court or regulator finding that an AI Act questionnaire is a legal service would become fatal.
+The assumption that flips the answer: at least a few firms with a real Annex III or Article 50 provider feature will pay the planned price [E: 5000 EUR per year from the brief] instead of using free tools. Cheapest test, under 500 EUR and 4 weeks: a German landing page and a 5-question screener sent to 40 firms of 10-250 staff from the KI Bundesverband or BITMi member lists, offering a paid pilot at the planned price [E: 40 contacts and under 300 EUR cost are my assumptions]. Pass threshold, written now: at least 8 of 40 confirm a high-risk or Article 50 provider system, and at least 2 sign a paid pilot or refundable deposit. Fail: none signs. A Bitkom software-sector provider share below 3 percent would weaken the pool [E: threshold judgement]. A court or regulator finding that an AI Act questionnaire is a legal service would become fatal.

@@ -2,7 +2,7 @@
 GREENLIGHT  aiact-saas-de  ·  L1 replace-salary  ·  EU27  ·  2026-11-19
 ════════════════════════════════════════════════════════════════════════════════════════════════════════
 VERDICT   PIVOT   confidence low   gates 3 GO · 14 WATCH · 2 NO-GO · 0 unknown
-RECEIPTS  60 verified · 0 agent-read · 31 estimated rows · 0 rejected · 2 unfetchable · 86 of 86 reviewed by a second model   factors 37 of 50 assessed
+RECEIPTS  56 verified · 0 agent-read · 31 estimated rows · 0 rejected · 2 unfetchable · 82 of 82 reviewed by a second model   factors 37 of 50 assessed
 WHY       4 BLOCKERs
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
 DO PEOPLE WANT IT?                        value       bar (L1)                result  grade         strength

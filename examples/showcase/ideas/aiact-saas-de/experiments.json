@@ -1,12 +1,12 @@
 [
  {
   "id": "e1",
-  "text": "Landing page + 30 software-industry contacts offered a paid pilot at the planned price; pass if at least 2 sign a pilot or refundable deposit and at least 6 confirm an Annex III use",
-  "factor": "paying_today",
-  "pass": ">=1",
+  "text": "German landing page and a 5-question screener sent to 40 firms of 10-250 staff from software-industry member lists, offering a paid pilot at the planned price",
+  "metric": "firms that sign a paid pilot or refundable deposit, out of 40 contacts (separately: at least 8 of 40 confirming a high-risk or Article 50 provider system)",
+  "pass": ">=2",
   "cost_eur": 300.0,
   "weeks": 4.0,
   "status": "open",
-  "registered_at": "2026-11-19T12:02:14Z"
+  "registered_at": "2026-11-19T12:29:03Z"
  }
 ]

@@ -20,22 +20,21 @@
   "UNKNOWN": 0
  },
  "receipts": {
-  "verified": 60,
+  "verified": 56,
   "agent_read": 0,
   "rejected": 0,
   "unfetchable": 2,
   "estimates": 31,
-  "checkable": 86,
-  "reviewed": 86
+  "checkable": 82,
+  "reviewed": 82
  },
  "source_domains": [
-  "aiactgap.com",
   "aiacto.eu",
   "algolia.com",
   "artificialintelligenceact.eu",
+  "bitkom.org",
   "bundestag.de",
   "cencenelec.eu",
-  "digitalisierungsrecht.eu",
   "dlapiper.com",
   "europa.eu",
   "europeanpurpose.com",
@@ -44,18 +43,15 @@
   "gesetze-im-internet.de",
   "getaleph.com",
   "gibsondunn.com",
+  "github.com",
   "hetzner.com",
-  "itrechtler.de",
   "omr.com",
   "onetrust.com",
   "proliance.ai",
   "retail-news.de",
   "simpleact.de",
-  "simpleact.eu",
   "stripe.com",
-  "toolradar.com",
-  "whitecase.com",
-  "witness-compliance.eu"
+  "toolradar.com"
  ],
  "dimensions": {
   "demand": "red",
@@ -416,7 +412,7 @@
    "strength": null,
    "claims": [],
    "capped": false,
-   "note": "Searched: Commission simplified SME form (unpublished), free Annex IV templates (Witness, covers skeleton only), RDG case law (BGH Smartlaw favourable, no AI ruling), German enforcement (KI-MIG in force). Price pressure, free partial substitute, scope narrowing and bundling are BLOCKER-level and scored on other rows. Nothing found that leaves no demand at any price."
+   "note": "Searched for a legal prohibition, a free substitute covering the whole use case, no fitting buyers and impossibility to build. Found only price pressure, partial free tools, a narrow pool estimated from all-sector rates, and timing relief. None is positive proof of no demand at any price, so zero claims are tagged fatal."
   },
   {
    "id": "customers_vs_buyers",
@@ -1084,7 +1080,7 @@
    "grade": "estimate",
    "result": "WATCH",
    "tag": null,
-   "strength": "talk",
+   "strength": null,
    "claims": [
     "demand.c6"
    ],
@@ -1218,7 +1214,7 @@
    }
   }
  },
- "scored_at": "2026-11-19T12:23:02Z",
+ "scored_at": "2026-11-19T12:29:17Z",
  "prereg": {
   "hash": "c7cc297915bab451",
   "unchanged": true

@@ -581,20 +581,9 @@
   "role": "channels"
  },
  "redteam_open_fatals": {
-  "value": 0,
-  "claims": [
-   "redteam.c4",
-   "redteam.c8",
-   "redteam.c9",
-   "redteam.c10"
-  ],
-  "math": [
-   {
-    "expr": "279*12",
-    "result": 3348
-   }
-  ],
-  "note": "Searched: Commission simplified SME form (unpublished), free Annex IV templates (Witness, covers skeleton only), RDG case law (BGH Smartlaw favourable, no AI ruling), German enforcement (KI-MIG in force). Price pressure, free partial substitute, scope narrowing and bundling are BLOCKER-level and scored on other rows. Nothing found that leaves no demand at any price.",
+  "value": null,
+  "claims": [],
+  "note": "Searched for a legal prohibition, a free substitute covering the whole use case, no fitting buyers and impossibility to build. Found only price pressure, partial free tools, a narrow pool estimated from all-sector rates, and timing relief. None is positive proof of no demand at any price, so zero claims are tagged fatal.",
   "role": "redteam"
  },
  "new_customers_per_month": {
