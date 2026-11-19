@@ -268,113 +268,128 @@
   "role": "rules"
  },
  "mvp_cash_eur": {
-  "value": 4971.64,
+  "value": 5571.5,
   "claims": [
-   "build.c1",
-   "build.c2",
-   "build.c3",
-   "build.c5"
+   "build.c7",
+   "build.c8"
+  ],
+  "range": [
+   3000,
+   12000
   ],
   "math": [
    {
-    "expr": "(5.99*2+6.49)*12",
-    "result": 221.64
-   },
-   {
-    "expr": "50*2+5*10",
-    "result": 150
-   },
-   {
-    "expr": "221.64+150+3000+1500+100",
-    "result": 4971.64
+    "expr": "2500+600+250+225*2*1.07+1500+240",
+    "result": 5571.5
    }
   ],
   "assumptions": [
-   "3000 EUR lawyer review of content and contract templates",
-   "1500 EUR test ads",
-   "100 EUR domain and misc",
-   "50M input and 5M output LLM tokens, USD treated as EUR"
+   "lawyer review 2500",
+   "UG formation 600",
+   "ads 1500",
+   "CHF to EUR 1.07",
+   "hosting/API during build 250",
+   "insurance 4 months at 60"
   ],
-  "note": "Public prices for hosting, storage, LLM, email; legal review and ads are assumptions.",
+  "note": "Most lines are assumptions; no German lawyer or notary prices could be quoted.",
   "role": "build"
  },
  "cash_to_breakeven_eur": {
-  "value": 7971.64,
+  "value": 11303.26,
   "claims": [
-   "build.c4"
+   "build.c5"
+  ],
+  "range": [
+   6000,
+   35000
   ],
   "math": [
    {
-    "expr": "4971.64+5*1100-6*(5000/12)",
-    "result": 7971.64
+    "expr": "5571.5+2*1341.47+2*(1341.47-416.67)+2*(1341.47-833.33)+2*(1341.47-1250)",
+    "result": 11303.26
    }
   ],
   "assumptions": [
-   "launch at month 5",
-   "running cost 300 EUR per month",
-   "sales and content 800 EUR per month",
-   "customers won at months 6, 8, 10, 12",
-   "monthly-equivalent billing of 5000 EUR per year"
+   "marketing 1000 EUR per month",
+   "launch month 5",
+   "one new customer every 2 months from month 7",
+   "5000 EUR per year price from brief"
   ],
-  "note": "Peak cumulative need at month 9 under the stated plan; customer-win pace is unsourced.",
+  "note": "Sales pace and marketing spend are unsourced assumptions; slower sales raise the figure sharply.",
   "role": "build"
  },
  "mvp_weeks": {
-  "value": 16,
+  "value": 15.5,
   "claims": [],
+  "range": [
+   10,
+   26
+  ],
   "math": [
    {
-    "expr": "4+3+3+2+2+2",
-    "result": 16
+    "expr": "3+1.5+2.5+3+1.5+1+1+2",
+    "result": 15.5
    }
   ],
   "assumptions": [
-   "block weeks are builder estimates for one developer with AI coding tools"
+   "week estimates per block are own judgement for one developer using AI coding tools"
   ],
-  "note": "Blocks: legal content 4, core app 3, doc generator 3, LLM drafting 2, billing and security 2, pilot fixes and review 2.",
+  "note": "Blocks: legal content 3, auth/billing 1.5, inventory/classification 2.5, doc generator 3, tracking 1.5, LLM assist 1, site/legal pages 1, testing/pilot 2.",
   "role": "build"
  },
  "support_load": {
-  "value": 3,
-  "claims": [
-   "build.c10"
-  ],
+  "value": 2,
+  "claims": [],
   "assumptions": [
-   "moderate: self-serve wizard, but customers will ask case-specific classification questions that the product cannot answer as legal advice"
+   "customers are non-lawyers who will ask interpretation questions; no support data found"
   ],
-  "note": "Estimate from product shape; no support-volume data found.",
+  "note": "Scale 1 heavy to 5 set-and-forget. Expect onboarding and interpretation questions; no source.",
   "role": "build"
  },
  "platform_dependency": {
   "value": 4,
   "claims": [
-   "build.c3"
+   "build.c2",
+   "build.c3",
+   "build.c4",
+   "build.c6",
+   "build.c5"
   ],
   "assumptions": [
-   "LLM, hosting and payments are each replaceable; drafting can fall back to templates"
+   "each vendor can be swapped within days to weeks"
   ],
-  "note": "Vendors: LLM API, Hetzner, Stripe, email provider. Anthropic usage policy read but no passage on this use found; terms unverified.",
+  "note": "Vendors: Hetzner hosting, Stripe billing, Postmark email, one LLM API (Mistral is an alternative). No single sole-vendor lock; terms checked only at price-page level.",
   "role": "build"
  },
  "data_access": {
   "value": "open",
   "claims": [
-   "build.c7"
+   "build.c1",
+   "build.c9"
   ],
   "assumptions": [],
-  "note": "AI Act text and Annex IV are published openly; customer-specific inputs come from the customer.",
+  "note": "AI Act text is public. Harmonised standards (paid, e.g. ISO/IEC 42001 CHF 225) are optional for an MVP; EUR-Lex fetch needed JavaScript so the law text was read via artificialintelligenceact.eu.",
   "role": "build"
  },
  "ops_hours_per_week": {
   "value": 8,
   "claims": [
-   "build.c6",
-   "build.c12"
+   "build.c1"
+  ],
+  "range": [
+   4,
+   15
+  ],
+  "math": [
+   {
+    "expr": "3+4+1",
+    "result": 8
+   }
   ],
   "assumptions": [
-   "8 hours per week at about 5 to 20 customers: content upkeep, support, infra"
+   "3h rule updates, 4h support, 1h billing/admin"
   ],
-  "note": "Rules and dates change, so upkeep is recurring; hours are an estimate.",
+  "note": "Regulatory changes (the Annex III date has already moved) drive the content upkeep.",
   "role": "build"
  },
  "qualified_buyers": {
@@ -524,51 +539,45 @@
   "role": "competition"
  },
  "first_customers_named": {
-  "value": 5,
+  "value": null,
   "claims": [
-   "channels.c1",
-   "channels.c3",
-   "channels.c5",
-   "channels.c6",
-   "channels.c10"
+   "channels.c8"
   ],
-  "note": "Three associations with a public member route (BITMi, Bitkom on its own about page, OSBA) plus two software firms with AI features (agorum, ContractHero). Headcount fit unverified; associations are channels, not buyers. Searched Wikipedia, company about pages, KI Bundesverband; heyData excluded as competitor.",
+  "note": "Searched KI Bundesverband member directory, company sites and startup databases. Directory entries are names only (no headcount, no product type), Ailentis is listed with 1-10 staff in a startup database, Zuhlke is far above 250 staff, heiner.io is a solo consultant. No entity could be verified as a 10-250 staff software company with an AI feature and a public way in, so no count is claimed.",
   "role": "channels"
  },
  "weeks_to_first_customer": {
-  "value": 14,
-  "claims": [],
+  "value": 10,
+  "claims": [
+   "channels.c9"
+  ],
+  "range": [
+   5,
+   30
+  ],
   "math": [
    {
-    "expr": "2+6+4+2",
-    "result": 14
+    "expr": "4+28/7+2",
+    "result": 10
    }
   ],
   "assumptions": [
-   "2 weeks outreach through association contacts",
-   "6 weeks pilot",
-   "4 weeks contract and security review",
-   "2 weeks signature by managing director",
-   "no comparable cycle found"
+   "4 weeks to find and qualify first leads (no source)",
+   "2 weeks buyer security or legal review (no source)",
+   "28-day SMB median is a vendor-blog benchmark for deals under 10k USD, not a named comparable"
   ],
-  "note": "Searched HubSpot, Salesforce, Pipedrive, SaaStr, HN comments; no usable sales-cycle figure. Private buyers, so no TED timeline applies.",
+  "note": "Projection from a lead-to-close benchmark; no named AI Act compliance vendor reported a cycle.",
   "role": "channels"
  },
  "channel_250": {
   "value": 3,
   "claims": [
-   "channels.c1",
    "channels.c3",
-   "channels.c7",
-   "channels.c8"
+   "channels.c5",
+   "channels.c6",
+   "channels.c7"
   ],
-  "math": [
-   {
-    "expr": "250/2500*100",
-    "result": 10
-   }
-  ],
-  "note": "One plausible channel family (IT-Mittelstand associations: BITMi 2,500 members, Bitkom 1,000+ SMEs) and a comparable (heyData, 2,500+ customers) showing the buyer type buys compliance SaaS. Not proven for AI Act tooling and the comparable's entry price is 59 EUR per month versus 5000 EUR per year planned; heyData already sells an AI Act module.",
+  "note": "One plausible channel: KI Bundesverband (569 legal-entity members, directory) with OMR category listing as a second, unproven entry path for this price point. Competing listings start near 59 EUR per month and a free official scope tool exists, so no proven channel at 5000 EUR per year.",
   "role": "channels"
  },
  "redteam_open_fatals": {
@@ -599,5 +608,34 @@
   ],
   "note": "Searched for outreach reply and conversion benchmarks and for customers-per-month of small compliance SaaS; nothing matching a 5000 EUR per year price band was usable. Channel reach (BITMi, Bitkom member lists) is documented by the channels role but gives no conversion rate.",
   "role": "economics"
+ },
+ "fixed_monthly_eur": {
+  "value": 341.47,
+  "claims": [
+   "build.c2",
+   "build.c3",
+   "build.c4",
+   "build.c6",
+   "build.c8"
+  ],
+  "range": [
+   200,
+   600
+  ],
+  "math": [
+   {
+    "expr": "2*9.99+6.49+15+60+50+150+40",
+    "result": 341.47
+   }
+  ],
+  "assumptions": [
+   "model API 60",
+   "insurance 50",
+   "accountant 150",
+   "tools 40",
+   "USD treated as EUR for email"
+  ],
+  "note": "Accountant and insurance for a SaaS provider are assumptions; only the entry premium and infra prices are sourced.",
+  "role": "build"
  }
 }

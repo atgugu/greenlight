@@ -1,22 +1,24 @@
 ## Base rate
-Reference class: subscription compliance tools sold to German small and mid-sized firms. The closest comparable, heyData, states that 2,500+ companies use it [c:c7], and sells a priced entry plan of 59 EUR per month for data protection, with its EU AI Act module sold on request only [c:c8]. So the class reaches thousands of customers, but at entry prices near 708 EUR per year, not 5000 EUR [E: 59 EUR per month times 12, versus the planned price in the brief].
-MATH: 59 * 12 = 708
+Reference class: self-serve and sales-assisted B2B software priced under about 10k USD a year, sold to small firms [E: class boundary chosen by me, anchored to the brief price]. A vendor benchmark table puts the median sales cycle for that class at 28 days, with a range of 14 to 45 days [c:c9]. This is a vendor-blog benchmark, not audited data, and it measures lead-to-close, not product-ready-to-close.
 
 ## Findings
-Demand timing: the Commission states that Annex III high-risk rules now apply from 2 December 2027 [c:c9], which is before 2028, so a dated obligation exists for in-scope software firms.
+The obligation timing matters for urgency. High-risk (Annex III) obligations were deferred to 2 December 2027 in the provisional Omnibus deal [c:c1], while Article 50 transparency duties largely stay on the original schedule [c:c2]. The deal is described as provisional in a May 2026 law-firm alert; I did not confirm Official Journal publication.
 
-Named channels with a public way in. BITMi says it represents more than 2.500 mid-sized IT companies in Germany [c:c1], has a KI working group open to all small and mid-sized IT firms, and publishes a member list with company links. Bitkom reports 2.200+ member companies including more than 1.000 SMEs [c:c3]. The Open Source Business Alliance reports 300 members [c:c5]. Each has a contact route and event programme.
+The buyer can already get a free official starting point. The Bundesnetzagentur KI-Service Desk is aimed especially at small and medium companies [c:c3], and its interactive Compliance-Kompass is part of the offer [c:c3]. This is a direct partial substitute for the check-your-scope part of the product.
 
-Individual software firms with AI features and a public contact route: agorum software (AI platform with an LLM integration released in 2025) [c:c6] and ContractHero (AI assistant, 400+ customers) [c:c10]. Both are BITMi members, so they are reachable through the list. Headcount was not verified for either, so fit to the 10 to 250 band is unconfirmed. Five named entities in total, three of them associations rather than buyers. The Startup-Verband (stated 1.200 members) was dropped because its member count could not be tied to the entity name by the checker.
+The nearest visible channel is a German compliance-software review marketplace. OMR lists 42 products in its AI Compliance category [c:c6], and heyData shows 167 reviews with a price from 59 EUR per month [c:c5]. That price is far below the 5000 EUR per year planned for this idea [E: price taken from the brief], so a buyer browsing that listing will compare a 5000 EUR offer against entry tiers that cost a fraction of it.
 
-Time to first customer is a projection from assumptions: 2 weeks outreach, 6 weeks pilot, 4 weeks contract and security review, 2 weeks signature, totalling 14 weeks [E: assumed stage durations, no comparable cycle found].
-MATH: 2 + 6 + 4 + 2 = 14
+The second channel is a trade association. The KI Bundesverband reports 635 members on 31 May 2026, of which 569 are legal entities [c:c7], and publishes a member directory that runs to 73 archive pages [c:c8]. The directory entries show names only; they do not show headcount or whether the firm ships software, so I could not verify any single entry as a 10-to-250-staff software company with an AI feature.
 
-Reaching 250 customers would need about one in ten of BITMi's member base, if every member were in scope, which is not established.
-MATH: 250 / 2500 * 100 = 10
+Timing projection for weeks to first customer, from a working product:
+MATH: 4 + 28 / 7 + 2 = 10
+The inputs are 4 weeks to find and qualify first leads [E: assumption, no source], 28 days of sales cycle converted to weeks [c:c9], and 2 weeks for a security or legal check at the buyer [E: assumption, no source]. The 80 percent interval of 5 to 30 weeks is my own judgement [E: wide because the 28-day benchmark is for cheaper tools and a 5000 EUR annual contract may need a budget owner].
 
 ## Could not find
-No sourced sales-cycle length for German SME compliance software (HubSpot, Salesforce, Pipedrive, SaaStr pages returned nothing usable). No Eurostat count of German software firms with 10 to 250 staff (API returned HTTP 400). No headcounts for named companies (Wikipedia and company pages lack them). The Bundesnetzagentur AI service page returned nothing. The free EU AI Act Compliance Checker and AI Service Desk exist, which supports the free-checklist kill condition, but no number could be quoted. Competitor AI Act pricing is quote-based.
+- A list of named German software companies of 10 to 250 staff with a stated AI feature and a public contact path; the association directory pages carry no size data, and ahron.ai could not be read (JavaScript required).
+- Reported sales cycles for a named AI Act compliance vendor.
+- Official Journal confirmation that the Omnibus was adopted.
+- A Bitkom figure for software firms specifically; the Bitkom PDF text I fetched held no AI Act figures.
 
 ## What would change this
-A sourced cycle from a comparable vendor (heyData, DataGuard) would replace the weeks assumption. Verified headcounts for at least 10 BITMi or Bitkom member software firms with AI features would raise the named-customer count. A conversion or lead figure from an association channel would justify a 4 or 5 on channel_250. Evidence that buyers accept the free EU checker instead of paying would lower it.
+A directory or exhibitor list with headcount and product type would raise first_customers_named from unknown. A named vendor reporting weeks to first paid logo, or a signed pilot, would narrow the timing interval. Evidence that the free Compliance-Kompass produces documentation output, not only a classification, would lower channel_250; evidence that association members buy through a partner program would raise it.

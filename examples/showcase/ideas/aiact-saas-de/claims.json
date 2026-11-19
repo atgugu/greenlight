@@ -219,286 +219,6 @@
   "support_note": "Undated single-firm table; page cites 2018 BRAK data, so 2026 currency unverified."
  },
  {
-  "id": "build.c1",
-  "url": "https://www.hetzner.com/cloud/",
-  "quote": "Cost-Optimized Extremely cost-effective Low CPU usage Medium traffic applications starting from max/mo. € 5.99 per month, excl. VAT",
-  "value": "5.99 EUR per month",
-  "factor": "mvp_cash_eur",
-  "strength": "money",
-  "about": {
-   "entity": "Cost-Optimized",
-   "period": "2026",
-   "unit": "per month",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c1",
-   "url": "https://www.hetzner.com/cloud/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:24Z",
-   "domain": "hetzner.com"
-  },
-  "support": "partial",
-  "support_note": "'Starting from' price for Cost-Optimized; page does not tie it to DE location specifically."
- },
- {
-  "id": "build.c2",
-  "url": "https://www.hetzner.com/storage/object-storage/",
-  "quote": "We charge a base price of € 6.49 per month, excl. VAT per month for using Object Storage.",
-  "value": "6.49 EUR per month",
-  "factor": "mvp_cash_eur",
-  "strength": "money",
-  "about": {
-   "entity": "Object Storage",
-   "period": "2026",
-   "unit": "per month",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c2",
-   "url": "https://www.hetzner.com/storage/object-storage/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:11Z",
-   "domain": "hetzner.com"
-  },
-  "support": "confirmed",
-  "support_note": "Base fee EUR 6.49/month excl. VAT, includes 1 TB storage and 1 TB egress."
- },
- {
-  "id": "build.c3",
-  "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-  "quote": "Claude Sonnet 5.5 The best combination of speed and intelligence $2 / MTok $10 / MTok",
-  "value": "2 USD input and 10 USD output per MTok",
-  "factor": "mvp_cash_eur",
-  "strength": "money",
-  "about": {
-   "entity": "Claude Sonnet 5.5",
-   "period": "2026",
-   "unit": "USD per million tokens",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c3",
-   "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:29Z",
-   "domain": "anthropic.com"
-  },
-  "support": "confirmed",
-  "support_note": "Pricing table lists Sonnet 5.5 at $2 input, $10 output per MTok."
- },
- {
-  "id": "build.c4",
-  "url": "https://stripe.com/en-de/pricing",
-  "quote": "1.5% + €0.25 for standard European Economic Area cards",
-  "value": "1.5 percent + 0.25 EUR",
-  "factor": "cash_to_breakeven_eur",
-  "strength": "money",
-  "about": {
-   "entity": "standard European Economic Area cards",
-   "period": "2026",
-   "unit": "per transaction",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c4",
-   "url": "https://stripe.com/en-de/pricing",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:46Z",
-   "domain": "stripe.com"
-  },
-  "support": "confirmed",
-  "support_note": "Stripe DE page: 1.5% + EUR 0.25 for standard EEA cards."
- },
- {
-  "id": "build.c5",
-  "url": "https://resend.com/pricing",
-  "quote": "Free Recommended $0 / mo 3,000 emails / mo 100 emails a day 3 domains",
-  "value": "3,000 emails per month at 0 USD",
-  "factor": "mvp_cash_eur",
-  "strength": "money",
-  "about": {
-   "entity": "Free",
-   "period": "2026",
-   "unit": "emails per month",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c5",
-   "url": "https://resend.com/pricing",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:09Z",
-   "domain": "resend.com"
-  },
-  "support": "confirmed",
-  "support_note": "Resend Free plan: $0, 3,000 emails/month, 100/day cap."
- },
- {
-  "id": "build.c6",
-  "url": "https://artificialintelligenceact.eu/implementation-timeline/",
-  "quote": "Date 2 December 2027 Application : Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), start applying as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III",
-  "value": "2 December 2027",
-  "factor": "ops_hours_per_week",
-  "strength": "talk",
-  "about": {
-   "entity": "Annex III",
-   "period": "2027",
-   "unit": "date",
-   "geo": "EU27"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c6",
-   "url": "https://artificialintelligenceact.eu/implementation-timeline/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:33Z",
-   "domain": "artificialintelligenceact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Timeline lists 2 Dec 2027 for Annex III high-risk obligations."
- },
- {
-  "id": "build.c7",
-  "url": "https://artificialintelligenceact.eu/annex/4/",
-  "quote": "Annex IV: Technical Documentation Referred to in Article 11(1)",
-  "value": "11(1)",
-  "factor": "data_access",
-  "strength": "talk",
-  "about": {
-   "entity": "Annex IV",
-   "period": "2026",
-   "unit": "legal text",
-   "geo": "EU27"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c7",
-   "url": "https://artificialintelligenceact.eu/annex/4/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:24Z",
-   "domain": "artificialintelligenceact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Annex IV title references Article 11(1) technical documentation."
- },
- {
-  "id": "build.c10",
-  "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
-  "quote": "(1) Rechtsdienstleistung ist jede Tätigkeit in konkreten fremden Angelegenheiten, sobald sie eine rechtliche Prüfung des Einzelfalls erfordert.",
-  "value": "(1)",
-  "factor": "support_load",
-  "strength": "talk",
-  "about": {
-   "entity": "Rechtsdienstleistung",
-   "period": "2026",
-   "unit": "legal text",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c10",
-   "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:09Z",
-   "domain": "gesetze-im-internet.de"
-  },
-  "support": "confirmed",
-  "support_note": "Verbatim RDG §2(1) definition of Rechtsdienstleistung."
- },
- {
-  "id": "build.c11",
-  "url": "https://www.it-recht-kanzlei.de/",
-  "quote": "Rechtstexte für eine Verkaufspräsenz 9,90€ mtl. BESTSELLER Premium Rechtstexte für bis zu 5 Präsenzen 24,90€ mtl.",
-  "value": "24.90 EUR per month",
-  "factor": "mvp_cash_eur",
-  "strength": "money",
-  "about": {
-   "entity": "Premium Rechtstexte",
-   "period": "2026",
-   "unit": "per month",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c11",
-   "url": "https://www.it-recht-kanzlei.de/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:11Z",
-   "domain": "it-recht-kanzlei.de"
-  },
-  "support": "confirmed",
-  "support_note": "Page lists Premium Rechtstexte (up to 5 presences) at 24,90 EUR monthly."
- },
- {
-  "id": "build.c12",
-  "url": "https://artificialintelligenceact.eu/implementation-timeline/",
-  "quote": "Timeline of key dates Last updated: 31 August 2026",
-  "value": "31 August 2026",
-  "factor": "ops_hours_per_week",
-  "strength": "talk",
-  "about": {
-   "entity": "Timeline of key dates",
-   "period": "2026",
-   "unit": "date",
-   "geo": "EU27"
-  },
-  "agent_read": false,
-  "role": "build",
-  "check": {
-   "id": "build.c12",
-   "url": "https://artificialintelligenceact.eu/implementation-timeline/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:33Z",
-   "domain": "artificialintelligenceact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Timeline page states 'Last updated: 31 August 2026'."
- },
- {
   "id": "competition.c1",
   "url": "https://simpleact.de/preise",
   "quote": "SimpleAct kostet im Paket Starter 199 € pro Monat und im Paket Professional 349 € pro Monat.",
@@ -773,221 +493,6 @@
   },
   "support": "confirmed",
   "support_note": "EUR125/month is Proliance's entry AI Foundation tier price; higher tiers exist."
- },
- {
-  "id": "channels.c1",
-  "url": "https://www.bitmi.de/mitglieder",
-  "quote": "Der Verband repräsentiert damit die Interessen von mehr als 2.500 mittelständischen IT-Unternehmen in Deutschland",
-  "value": "2,500",
-  "factor": "first_customers_named",
-  "strength": "talk",
-  "about": {
-   "entity": "BITMi",
-   "period": "2026",
-   "unit": "member companies",
-   "geo": "DE"
-  },
-  "role": "channels",
-  "check": {
-   "id": "channels.c1",
-   "url": "https://www.bitmi.de/mitglieder",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:27Z",
-   "domain": "bitmi.de"
-  },
-  "support": "partial",
-  "support_note": "2,500 includes firms represented via affiliated associations, not only direct member companies."
- },
- {
-  "id": "channels.c3",
-  "url": "https://www.bitkom.org/Bitkom/Ueber-uns",
-  "quote": "2.200+ Unternehmen gehören zu unserer Mitgliedschaft, darunter mehr als 1.000 leistungsstarke KMUs",
-  "value": "1,000",
-  "factor": "first_customers_named",
-  "strength": "talk",
-  "about": {
-   "entity": "Digitalverband",
-   "period": "2026",
-   "unit": "SME member companies",
-   "geo": "DE"
-  },
-  "role": "channels",
-  "check": {
-   "id": "channels.c3",
-   "url": "https://www.bitkom.org/Bitkom/Ueber-uns",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:38:46Z",
-   "domain": "bitkom.org"
-  },
-  "support": "confirmed",
-  "support_note": "Bitkom (Digitalverband) states 1,000+ SMEs among its 2,200+ members."
- },
- {
-  "id": "channels.c5",
-  "url": "https://osb-alliance.de/",
-  "quote": "300 Mitglieder: Die OSBA wächst so schnell wie nie",
-  "value": "300",
-  "factor": "first_customers_named",
-  "strength": "talk",
-  "about": {
-   "entity": "OSBA",
-   "period": "2026",
-   "unit": "members",
-   "geo": "DE"
-  },
-  "role": "channels",
-  "check": {
-   "id": "channels.c5",
-   "url": "https://osb-alliance.de/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:38:58Z",
-   "domain": "osb-alliance.de"
-  },
-  "support": "confirmed",
-  "support_note": "OSBA reached 300 members, news dated November 2026."
- },
- {
-  "id": "channels.c6",
-  "url": "https://www.agorum.com/ueber-uns",
-  "quote": "2025 DSGVO-konforme LLM-Integration agorum core öffnet die nächste Tür",
-  "value": "2025",
-  "factor": "first_customers_named",
-  "strength": "talk",
-  "about": {
-   "entity": "agorum",
-   "period": "2025",
-   "unit": "year AI feature released",
-   "geo": "DE"
-  },
-  "role": "channels",
-  "check": {
-   "id": "channels.c6",
-   "url": "https://www.agorum.com/ueber-uns",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:36:24Z",
-   "domain": "agorum.com"
-  },
-  "support": "partial",
-  "support_note": "Page dates DSGVO LLM integration 2024; 2025 entry is ALBERT AI. Quote stitches entries."
- },
- {
-  "id": "channels.c10",
-  "url": "https://www.contracthero.com",
-  "quote": "Über 400 Unternehmen verwalten ihre Verträge mit ContractHero",
-  "value": "400",
-  "factor": "first_customers_named",
-  "strength": "talk",
-  "about": {
-   "entity": "ContractHero",
-   "period": "2026",
-   "unit": "customer companies",
-   "geo": "DE"
-  },
-  "role": "channels",
-  "check": {
-   "id": "channels.c10",
-   "url": "https://www.contracthero.com",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:40:25Z",
-   "domain": "contracthero.com"
-  },
-  "support": "confirmed",
-  "support_note": "Homepage states over 400 companies manage contracts with ContractHero."
- },
- {
-  "id": "channels.c7",
-  "url": "https://www.heydata.eu/",
-  "quote": "EINGESETZT VON 2.500+ UNTERNEHMEN",
-  "value": "2,500",
-  "factor": "channel_250",
-  "strength": "money",
-  "about": {
-   "entity": "heyData",
-   "period": "2026",
-   "unit": "customer companies",
-   "geo": "DE"
-  },
-  "role": "channels",
-  "check": {
-   "id": "channels.c7",
-   "url": "https://www.heydata.eu/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:39:55Z",
-   "domain": "heydata.eu"
-  },
-  "support": "partial",
-  "support_note": "Page says 2,500+ companies in Europe, not Germany specifically; vendor self-claim."
- },
- {
-  "id": "channels.c8",
-  "url": "https://www.heydata.eu/preise",
-  "quote": "Starter Datenschutz Zum Start für Unternehmen, um einen Basisschutz zu erreichen. ab 65€ 59€ /Monat",
-  "value": "59 EUR",
-  "factor": "channel_250",
-  "strength": "money",
-  "about": {
-   "entity": "Starter Datenschutz",
-   "period": "2026",
-   "unit": "EUR per month",
-   "geo": "DE"
-  },
-  "role": "channels",
-  "check": {
-   "id": "channels.c8",
-   "url": "https://www.heydata.eu/preise",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:39:18Z",
-   "domain": "heydata.eu"
-  },
-  "support": "partial",
-  "support_note": "59 EUR is a 'from' price with annual-billing discount (65 EUR monthly); varies by company size."
- },
- {
-  "id": "channels.c9",
-  "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-  "quote": "( Annex III ) have been extended to 2 December 2027",
-  "value": "2027",
-  "strength": "intent",
-  "about": {
-   "entity": "Annex III",
-   "period": "2027",
-   "unit": "year",
-   "geo": "EU27"
-  },
-  "role": "channels",
-  "check": {
-   "id": "channels.c9",
-   "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:39:35Z",
-   "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "EC page: Annex III high-risk rules extended to 2 December 2027."
  },
  {
   "id": "demand.c1",
@@ -2154,6 +1659,452 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "artificialintelligenceact.eu"
+  }
+ },
+ {
+  "id": "channels.c1",
+  "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+  "quote": "High-risk obligations for stand-alone Annex III systems are deferred to 2 December 2027 ; for AI embedded in regulated products under Annex I, to 2 August 2028 .",
+  "value": "2 December 2027",
+  "strength": "talk",
+  "about": {
+   "entity": "EU AI Act Annex III stand-alone high-risk obligations (provisional Omnibus agreement)",
+   "period": "deal of May 2026",
+   "unit": "application date",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c1",
+   "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "ENTITY_NOT_NEAR",
+   "domain": "gibsondunn.com"
+  }
+ },
+ {
+  "id": "channels.c2",
+  "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+  "quote": "The Article 50 transparency obligations for AI systems largely remain on the original schedule.",
+  "value": "2 August 2026",
+  "strength": "talk",
+  "about": {
+   "entity": "EU AI Act Article 50 transparency obligations",
+   "period": "2026",
+   "unit": "application date",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c2",
+   "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "NUMBER_NOT_IN_QUOTE",
+   "domain": "gibsondunn.com"
+  }
+ },
+ {
+  "id": "channels.c3",
+  "url": "https://www.ihk.de/hannover/hauptnavigation/digitalisierung/aktuell-digitalisierung/ki-service-desk-der-bundesnetzagentur-gestartet-6630264",
+  "quote": "Das Informationsangebot unterstützt insbesondere kleine und mittlere Unternehmen, Behörden und Organisationen bei Fragen zur europäischen KI-Verordnung",
+  "value": "free official SME service desk",
+  "factor": "channel_250",
+  "strength": "talk",
+  "about": {
+   "entity": "Bundesnetzagentur KI-Service Desk",
+   "period": "launched July 2025",
+   "unit": "free information service",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c3",
+   "url": "https://www.ihk.de/hannover/hauptnavigation/digitalisierung/aktuell-digitalisierung/ki-service-desk-der-bundesnetzagentur-gestartet-6630264",
+   "via": "direct",
+   "fetch": "OK",
+   "status": "NO_NUMBER",
+   "domain": "ihk.de"
+  }
+ },
+ {
+  "id": "channels.c4",
+  "url": "https://www.ihk.de/hannover/hauptnavigation/digitalisierung/aktuell-digitalisierung/ki-service-desk-der-bundesnetzagentur-gestartet-6630264",
+  "quote": "Ein zentrales Element des KI-Service Desks ist der interaktive Compliance-Kompass.",
+  "value": "Compliance-Kompass",
+  "factor": "channel_250",
+  "strength": "talk",
+  "about": {
+   "entity": "Bundesnetzagentur KI-Service Desk interactive Compliance-Kompass",
+   "period": "2025-2026",
+   "unit": "free scope-check tool",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c4",
+   "url": "https://www.ihk.de/hannover/hauptnavigation/digitalisierung/aktuell-digitalisierung/ki-service-desk-der-bundesnetzagentur-gestartet-6630264",
+   "via": "direct",
+   "fetch": "OK",
+   "status": "NO_NUMBER",
+   "domain": "ihk.de"
+  }
+ },
+ {
+  "id": "channels.c5",
+  "url": "https://omr.com/de/reviews/category/ai-compliance",
+  "quote": "heyData Verifiziertes Profil 4,7 (167) • Preis: Ab 59,00 € / Monat (167 Bewertungen)",
+  "value": "167 reviews; from 59 EUR per month",
+  "factor": "channel_250",
+  "strength": "money",
+  "about": {
+   "entity": "heyData, compliance platform covering GDPR, NIS2, ISO 27001 and EU AI Act",
+   "period": "2026",
+   "unit": "review count; from-price per month (entry tier, not list price of full plans)",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c5",
+   "url": "https://omr.com/de/reviews/category/ai-compliance",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "ENTITY_NOT_NEAR",
+   "domain": "omr.com"
+  }
+ },
+ {
+  "id": "channels.c6",
+  "url": "https://omr.com/de/reviews/category/ai-compliance",
+  "quote": "Filtern (42 Produkte)",
+  "value": "42",
+  "factor": "channel_250",
+  "strength": "talk",
+  "about": {
+   "entity": "OMR Reviews AI Compliance software category",
+   "period": "2026",
+   "unit": "listed products",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c6",
+   "url": "https://omr.com/de/reviews/category/ai-compliance",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "ENTITY_NOT_NEAR",
+   "domain": "omr.com"
+  }
+ },
+ {
+  "id": "channels.c7",
+  "url": "https://www.lobbyregister.bundestag.de/suche/R006319",
+  "quote": "Gesamtzahl der Mitglieder: 635 Mitglieder am 31.05.2026, davon: 66 natürliche Personen 569 juristische Personen",
+  "value": "569 legal-entity members",
+  "factor": "channel_250",
+  "strength": "talk",
+  "about": {
+   "entity": "KI Bundesverband e.V. membership",
+   "period": "as of 31 May 2026",
+   "unit": "members (legal entities only: 569 of 635)",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c7",
+   "url": "https://www.lobbyregister.bundestag.de/suche/R006319",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "ENTITY_NOT_NEAR",
+   "domain": "bundestag.de"
+  }
+ },
+ {
+  "id": "channels.c8",
+  "url": "https://ki-verband.de/ki-unternehmen/",
+  "quote": "Seitennummerierung der Beiträge 01 02 … 073",
+  "value": "73 pages",
+  "factor": "first_customers_named",
+  "strength": "talk",
+  "about": {
+   "entity": "KI Bundesverband public company directory (KI-Unternehmen archive)",
+   "period": "November 2026",
+   "unit": "archive pages of company entries, names only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c8",
+   "url": "https://ki-verband.de/ki-unternehmen/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "ENTITY_NOT_NEAR",
+   "domain": "ki-verband.de"
+  }
+ },
+ {
+  "id": "channels.c9",
+  "url": "https://gtmstack-production.pages.dev/benchmarks/average-sales-cycle-length",
+  "quote": "Segment Low (days) Median (days) High (days) SMB (ACV < $10K) 14 28 45",
+  "value": "28 days median",
+  "factor": "weeks_to_first_customer",
+  "strength": "talk",
+  "about": {
+   "entity": "B2B SaaS, SMB segment with annual contract value under 10k USD",
+   "period": "2026 benchmark table",
+   "unit": "days from lead to close",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "channels",
+  "check": {
+   "id": "channels.c9",
+   "url": "https://gtmstack-production.pages.dev/benchmarks/average-sales-cycle-length",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "ENTITY_NOT_NEAR",
+   "domain": "pages.dev"
+  }
+ },
+ {
+  "id": "build.c1",
+  "url": "https://artificialintelligenceact.eu/article/113/",
+  "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6 (2) and Annex III",
+  "value": "2 December 2027",
+  "factor": "ops_hours_per_week",
+  "strength": "talk",
+  "about": {
+   "entity": "Annex III",
+   "period": "2027",
+   "unit": "date, Annex III high-risk duties of the EU AI Act as amended",
+   "geo": "EU27"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c1",
+   "url": "https://artificialintelligenceact.eu/article/113/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:28Z",
+   "domain": "artificialintelligenceact.eu"
+  }
+ },
+ {
+  "id": "build.c2",
+  "url": "https://www.hetzner.com/cloud/regular-performance",
+  "quote": "CPX12 1 AMD 2 GB 40 GB NVMe from /month € 9.99 per month, excl. VAT",
+  "value": "9.99 EUR per month",
+  "factor": "fixed_monthly_eur",
+  "strength": "money",
+  "about": {
+   "entity": "CPX12",
+   "period": "2026",
+   "unit": "EUR per month excl. VAT, from price, Hetzner Cloud 2 GB server",
+   "geo": "EU"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c2",
+   "url": "https://www.hetzner.com/cloud/regular-performance",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:34Z",
+   "domain": "hetzner.com"
+  }
+ },
+ {
+  "id": "build.c3",
+  "url": "https://www.hetzner.com/storage/object-storage/",
+  "quote": "We charge a base price of € 6.49 per month, excl. VAT per month for using Object Storage.",
+  "value": "6.49 EUR per month",
+  "factor": "fixed_monthly_eur",
+  "strength": "money",
+  "about": {
+   "entity": "Object Storage",
+   "period": "2026",
+   "unit": "EUR per month excl. VAT, Hetzner Object Storage base price incl. 1 TB",
+   "geo": "EU"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c3",
+   "url": "https://www.hetzner.com/storage/object-storage/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:11Z",
+   "domain": "hetzner.com"
+  }
+ },
+ {
+  "id": "build.c4",
+  "url": "https://postmarkapp.com/pricing",
+  "quote": "Basic $15.00 /mo",
+  "value": "15 USD per month",
+  "factor": "fixed_monthly_eur",
+  "strength": "money",
+  "about": {
+   "entity": "Basic",
+   "period": "2026",
+   "unit": "USD per month, Postmark Basic entry tier, 10,000 emails",
+   "geo": "global"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c4",
+   "url": "https://postmarkapp.com/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:14Z",
+   "domain": "postmarkapp.com"
+  }
+ },
+ {
+  "id": "build.c5",
+  "url": "https://stripe.com/en-de/pricing",
+  "quote": "1.5% + €0.25 for standard European Economic Area cards",
+  "value": "1.5% + 0.25 EUR",
+  "factor": "cash_to_breakeven_eur",
+  "strength": "money",
+  "about": {
+   "entity": "standard European Economic Area cards",
+   "period": "2026",
+   "unit": "percent plus EUR per transaction, Stripe fee",
+   "geo": "DE"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c5",
+   "url": "https://stripe.com/en-de/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:46Z",
+   "domain": "stripe.com"
+  }
+ },
+ {
+  "id": "build.c6",
+  "url": "https://docs.claude.com/en/docs/about-claude/pricing",
+  "quote": "Claude Sonnet 5.5 The best combination of speed and intelligence $1 / MTok $5 / MTok",
+  "value": "1 USD input and 5 USD output per MTok",
+  "factor": "fixed_monthly_eur",
+  "strength": "money",
+  "about": {
+   "entity": "Claude Sonnet 5.5",
+   "period": "2026",
+   "unit": "USD per million tokens, Anthropic API list price; page order input then output, table order ambiguous",
+   "geo": "global"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c6",
+   "url": "https://docs.claude.com/en/docs/about-claude/pricing",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:12Z",
+   "domain": "claude.com"
+  }
+ },
+ {
+  "id": "build.c7",
+  "url": "https://www.iso.org/standard/81230.html",
+  "quote": "Format PDF + ePub Paper PDF Paper CHF 225 Add to cart",
+  "value": "CHF 225",
+  "factor": "mvp_cash_eur",
+  "strength": "money",
+  "about": {
+   "entity": "CHF 225",
+   "period": "2026",
+   "unit": "CHF per copy, ISO/IEC 42001:2023 PDF",
+   "geo": "global"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c7",
+   "url": "https://www.iso.org/standard/81230.html",
+   "via": "wayback",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:53:04Z",
+   "domain": "iso.org"
+  }
+ },
+ {
+  "id": "build.c8",
+  "url": "https://www.hiscox.de/it-haftpflichtversicherung/",
+  "quote": "Was kostet die IT-Haftpflichtversicherung? Die Beiträge starten ab 10,10 Euro/Monat und variieren je nach Beruf, Risikofaktoren und Deckungsumfang.",
+  "value": "10.10 EUR per month",
+  "factor": "fixed_monthly_eur",
+  "strength": "money",
+  "about": {
+   "entity": "IT-Haftpflichtversicherung",
+   "period": "2026",
+   "unit": "EUR per month, entry premium Hiscox IT liability, not a SaaS provider quote",
+   "geo": "DE"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c8",
+   "url": "https://www.hiscox.de/it-haftpflichtversicherung/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:44Z",
+   "domain": "hiscox.de"
+  }
+ },
+ {
+  "id": "build.c9",
+  "url": "https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/artificial-intelligence/",
+  "quote": "JTC 21 unites over 300 experts from more than 20 countries",
+  "value": "300 experts",
+  "factor": "data_access",
+  "strength": "talk",
+  "about": {
+   "entity": "JTC 21",
+   "period": "2026",
+   "unit": "experts",
+   "geo": "EU"
+  },
+  "role": "build",
+  "check": {
+   "id": "build.c9",
+   "url": "https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/artificial-intelligence/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:45Z",
+   "domain": "cencenelec.eu"
   }
  }
 ]

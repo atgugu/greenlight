@@ -1,29 +1,33 @@
 ## Base rate
-Reference class: subscription legal-compliance products sold to German small businesses. The IT-Recht Kanzlei legal-text service lists its top tier at 24.90 EUR per month [c:c11]. The planned price of 5000 EUR per year is 416.67 EUR per month [E: 5000/12], about 17 times that tier [E: 416.67/24.90]. A sourced base rate for how long a solo founder needs to reach first revenue with a B2B compliance SaaS was not found (see below), so the schedule and breakeven rows below are builder estimates, not reference-class figures.
+Reference class: vertical B2B compliance or documentation SaaS built by one developer with AI coding tools and sold to small firms. No sourced base rate for MVP time or cash in this class was found. I treat 3 to 6 months of founder time and under 10k EUR of cash as the usual shape [E: reference-class judgement, no source]. The build is ordinary web work (forms, rules engine, document export, billing); the unusual cost is legal content that must be correct.
 
 ## Findings
-Scope assumed for the MVP: an AI-feature inventory, a classification wizard (prohibited / high-risk / transparency / minimal), an Annex IV-style documentation generator with versioning and PDF/DOCX export, a gap checklist per article, German UI, Stripe billing. The legal inputs are public: the Act text and Annex IV are readable on a free site [c:c7], so data access is open.
+Capability blocks (founder weeks): legal content model and German rule set 3, auth plus multi-tenant plus billing 1.5, AI-system inventory plus classification wizard 2.5, documentation generator with versioned export 3, task and evidence tracking 1.5, LLM drafting assist 1, site plus German legal pages 1, testing and pilot fixes 2 [E: own estimates, no source].
+MATH: 3 + 1.5 + 2.5 + 3 + 1.5 + 1 + 1 + 2 = 15.5
 
-Schedule, founder weeks per block: legal-content structuring 4, core app (auth, tenants, inventory, versions) 3, document generator and export 3, LLM drafting and gap check 2, billing and security paperwork 2, pilot fixes and lawyer review 2.
-MATH: 4 + 3 + 3 + 2 + 2 + 2 = 16
+The binding date for the content scope is not 2026: the consolidated Article 113 text now applies Annex III high-risk duties from 2 December 2027 [c:c1]. The rule set therefore changes while being built and needs upkeep.
 
-MVP cash: two small cloud servers at a listed floor of 5.99 EUR per month each [c:c1], object storage at 6.49 EUR per month [c:c2], and LLM calls at 2 USD per million input tokens and 10 USD per million output tokens [c:c3]. Assumed test volume is 50M input and 5M output tokens, treated 1:1 as EUR [E: assumed token volume, USD taken as EUR]. Transactional email fits a free tier with 3,000 mails per month [c:c5]. Lawyer review of classification logic plus contract templates (3000 EUR) and test ads (1500 EUR) have no source [E: builder assumption].
-MATH: (5.99 * 2 + 6.49) * 12 = 221.64
-MATH: 50 * 2 + 5 * 10 = 150
-MATH: 221.64 + 150 + 3000 + 1500 + 100 = 4971.64
+Infrastructure is cheap. A 2 GB Hetzner cloud server is 9.99 EUR per month [c:c2]; object storage is 6.49 EUR per month for 1 TB [c:c3]; transactional email is 15 USD per month [c:c4]; the model API lists Sonnet 5.5 at 1 USD input and 5 USD output per million tokens, so drafting costs stay in the tens of euros at pilot volume [c:c6]. Card fees of 1.5% + 0.25 EUR per standard EEA card [c:c5] are variable, about 75 EUR on a 5000 EUR annual invoice [E: 5000*0.015+0.25], and SEPA debit avoids most of it.
+IT liability cover starts at 10.10 EUR per month [c:c8]; a SaaS provider will pay more, assumed 50 EUR per month [E: assumption].
 
-Breakeven plan [E: assumed]: launch at month 5, running cost 300 EUR per month, outbound sales and content 800 EUR per month, customers won at months 6, 8, 10, 12, billed monthly-equivalent at 416.67 EUR each. Card fees are 1.5% + 0.25 EUR per standard EEA card payment [c:c4], small against that revenue. Peak cumulative cash need falls at month 9: MVP cash plus five months of 1100 EUR, less six customer-months of revenue [E: derived from the stated plan].
-MATH: 4971.64 + 5 * 1100 - 6 * (5000 / 12) = 7971.64
+MVP cash (EUR): lawyer review of templates and wording 2,500 [E: assumed 8 to 10 hours at a German lawyer rate, no quote obtained], UG formation 600 [E: assumed notary plus register, no price found], hosting plus API plus domain during build 250 [E: derived from c2 and c6 prices], two ISO/IEC standards at CHF 225 each [c:c7] converted at an assumed 1.07 [E: FX], 1,500 for ad tests [E: assumed], insurance for the build period 240 [E: 4 months at 60].
+MATH: 2500 + 600 + 250 + 225*2*1.07 + 1500 + 240 = 5571.5
 
-Platform dependency: LLM API (Anthropic or an equivalent, swappable; drafting can fall back to templates), hosting (Hetzner, swappable), Stripe (swappable). The legal source is open. Rated 4.
+Fixed monthly (EUR): two servers, object storage, email, model API 60 [E: assumed], insurance 50 [E: assumed], accountant 150 [E: assumed, no price found], tools and monitoring 40 [E: assumed].
+MATH: 2*9.99 + 6.49 + 15 + 60 + 50 + 150 + 40 = 341.47
 
-Support and ops: the rules keep moving; the Annex III high-risk date now reads 2 December 2027 [c:c6] and the timeline page was last updated 31 August 2026 [c:c12], so content upkeep is recurring. Individual-case legal assessment is a regulated activity in Germany once it requires a legal check of the single case [c:c10], so support must stay with product guidance and not case advice. Estimated 8 hours per week at roughly 5 to 20 customers [E: builder estimate].
+Break-even plan: launch in month 5; marketing 1,000 EUR per month [E: assumed cold outreach plus ads]; one new customer every second month from month 7 at the planned 5000 EUR per year (416.67 EUR per month) [E: pace assumed, no conversion data]. Monthly costs 1,341.47 are covered once 4 customers pay (month 13). Cash needed is the MVP spend plus the monthly shortfall in months 5 to 12.
+MATH: 5571.5 + 2*1341.47 + 2*(1341.47-416.67) + 2*(1341.47-833.33) + 2*(1341.47-1250) = 11303.26
+
+Data: the law text is public on the Article 113 page [c:c1]. Harmonised standards that would give a presumption of conformity are being written by CEN-CENELEC JTC 21, which has over 300 experts [c:c9],; they give a presumption of conformity only once cited in the Official Journal [E: from the page wording, not a number]. They are paid documents but optional for an MVP.
+
+Platform exposure: Hetzner, Stripe, Postmark and the model API are each replaceable (Mistral is an EU alternative). No vendor holds data the product cannot do without. The real dependence is on the regulator's text and guidance, not a platform.
+
+Operations after launch: about 3 h per week for rule updates, 4 h support, 1 h billing and admin [E: assumed split].
+MATH: 3 + 4 + 1 = 8
 
 ## Could not find
-- A sourced base rate for solo-founder B2B compliance SaaS time-to-first-revenue.
-- A public price for German lawyer review of AI Act classification logic; the 3000 EUR is an assumption [E: builder assumption].
-- Anthropic's usage policy page was read but no passage on legal-content products was located; terms for this use are unverified.
-- EUR-Lex and the artificialintelligenceact.eu Digital Omnibus page did not return readable text.
+No sourced reference-class base rate for MVP time or cash. No German lawyer, notary or accountant price pages that could be quoted (a fee page returned 404, another garbled characters). A search on Hacker News for AI Act compliance SaaS returned no hits. The CEN-CENELEC page gave no list of published harmonised standards. No EUR-Lex fetch (needs JavaScript). Support effort per customer has no source.
 
 ## What would change this
-A quote from a German law firm above 8000 EUR for content review would push MVP cash toward the 10k bar [E: 4971.64 - 3000 + 8000 = 9971.64]. A published Commission simplified SME documentation form [c:c7] that customers accept as sufficient would cut what the product adds. Two paying pilots before month 6 would shorten the breakeven path; none by month 9 would lengthen it.
+A lawyer quote above 6,000 EUR for template review [E: threshold judgement] would push MVP cash toward the 10k bar [E: bar from brief]. A rule that makes classification advice a regulated legal service would add cost and limit product scope. Slower sales (one customer per quarter) would raise break-even cash above 20k [E: scenario judgement, not computed]. Published harmonised standards that must be licensed per customer would move data_access to licensed. A fast, free official checker would reduce the value of the build work itself.
