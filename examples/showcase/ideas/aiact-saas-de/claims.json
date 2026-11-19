@@ -1,229 +1,5 @@
 [
  {
-  "id": "economics.c1",
-  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
-  "quote": "Median annual customer churn = 8% ~ 0.69 monthly",
-  "value": "0.69",
-  "factor": "churn_monthly_pct",
-  "strength": "talk",
-  "about": {
-   "entity": "customer churn",
-   "period": "2015",
-   "unit": "percent per month customer churn",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c1",
-   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "pointnine.com"
-  },
-  "support": "partial",
-  "support_note": "Annual 8% ~0.69%/mo correct, but Pacific Crest 2014 survey, mostly US, mid/enterprise firms >$2.5M revenue, not global."
- },
- {
-  "id": "economics.c2",
-  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
-  "quote": "median monthly user churn = 5.4% ~ 46.% annual",
-  "value": "5.4%",
-  "factor": "churn_monthly_pct",
-  "strength": "talk",
-  "about": {
-   "entity": "user churn",
-   "period": "2015",
-   "unit": "percent per month user churn",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c2",
-   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "pointnine.com"
-  },
-  "support": "partial",
-  "support_note": "5.4% monthly user churn correct, but small Baremetrics open-startup SMB sample (ACV $552), not global benchmark."
- },
- {
-  "id": "economics.c3",
-  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-  "quote": "Sub-$5K ACV: 11-month median.",
-  "value": "11",
-  "factor": "cac_payback_months",
-  "strength": "talk",
-  "about": {
-   "entity": "Sub-$5K ACV",
-   "period": "2025",
-   "unit": "months CAC payback",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c3",
-   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "getaleph.com"
-  },
-  "support": "confirmed",
-  "support_note": "Aleph x Benchmarkit CY2025 data: Sub-$5K ACV 11-month median CAC payback; geography unstated."
- },
- {
-  "id": "economics.c4",
-  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-  "quote": "The median B2B SaaS company recovers its customer acquisition cost in 16 months",
-  "value": "16",
-  "factor": "cac_payback_months",
-  "strength": "talk",
-  "about": {
-   "entity": "median B2B SaaS company",
-   "period": "2025",
-   "unit": "months CAC payback",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c4",
-   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "getaleph.com"
-  },
-  "support": "confirmed",
-  "support_note": "CY2025 benchmark of B2B SaaS companies: median CAC payback 16 months."
- },
- {
-  "id": "economics.c5",
-  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-  "quote": "New Name CAC Ratio: $1.63",
-  "value": "1.63",
-  "factor": "ltv_cac",
-  "strength": "talk",
-  "about": {
-   "entity": "New Name CAC Ratio",
-   "period": "2025",
-   "unit": "USD S&M per USD new ARR",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c5",
-   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "getaleph.com"
-  },
-  "support": "confirmed",
-  "support_note": "New Name CAC Ratio $1.63, described as S&M dollars per dollar new ARR, CY2025."
- },
- {
-  "id": "economics.c6",
-  "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
-  "quote": "The 2025 median software gross margin is 80%",
-  "value": "80%",
-  "factor": "gross_margin_pct",
-  "strength": "talk",
-  "about": {
-   "entity": "software gross margin",
-   "period": "2025",
-   "unit": "percent",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c6",
-   "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:53Z",
-   "domain": "getaleph.com"
-  },
-  "support": "confirmed",
-  "support_note": "2025 median software gross margin 80% (blended total 76%), B2B SaaS sample."
- },
- {
-  "id": "economics.c7",
-  "url": "https://toolradar.com/tools/complipath",
-  "quote": "Starter €499 / month For one team with up to 20 AI systems. €4,990 a year if paid yearly.",
-  "value": "4,990",
-  "factor": "pricing_model_fit",
-  "strength": "talk",
-  "about": {
-   "entity": "Starter",
-   "period": "2026",
-   "unit": "EUR per year",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c7",
-   "url": "https://toolradar.com/tools/complipath",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:40Z",
-   "domain": "toolradar.com"
-  },
-  "support": "confirmed",
-  "support_note": "Complipath EU AI Act tool Starter: EUR 4,990/year if paid yearly, excl. VAT."
- },
- {
-  "id": "economics.c8",
-  "url": "https://europeanpurpose.com/tool/simpleact",
-  "quote": "Starter €199 per month (€159 billed yearly), Professional €349 (€279 yearly), Enterprise on request; net of VAT",
-  "value": "349",
-  "factor": "pricing_model_fit",
-  "strength": "talk",
-  "about": {
-   "entity": "Professional",
-   "period": "2026",
-   "unit": "EUR per month",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c8",
-   "url": "https://europeanpurpose.com/tool/simpleact",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:29:52Z",
-   "domain": "europeanpurpose.com"
-  },
-  "support": "confirmed",
-  "support_note": "SimpleAct (German AI Act tool) Professional EUR 349/month monthly billing, net of VAT."
- },
- {
   "id": "rules.c1",
   "url": "https://artificialintelligenceact.eu/article/113/",
   "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6 (2) and Annex III",
@@ -721,648 +497,6 @@
   },
   "support": "confirmed",
   "support_note": "Timeline page states 'Last updated: 31 August 2026'."
- },
- {
-  "id": "market.c1",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "5188",
-  "factor": "qualified_buyers",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2024",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c1",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:05Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "5188 is J62 DE 2024 but only size class 10-19 employees, not whole sector."
- },
- {
-  "id": "market.c2",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "3925",
-  "factor": "qualified_buyers",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2024",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c2",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:05Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "3925 is J62 DE 2024 but only size class 20-49 employees, not whole sector."
- },
- {
-  "id": "market.c3",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "2064",
-  "factor": "qualified_buyers",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2024",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c3",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:05Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "2064 is J62 DE 2024 but only size class 50-249 employees, not whole sector."
- },
- {
-  "id": "market.c4",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "5796",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2021",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c4",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:05Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "5796 is J62 DE 2021 but only size class 10-19 employees, not whole sector."
- },
- {
-  "id": "market.c5",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "4003",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2021",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c5",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:05Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "4003 is J62 DE 2021 but only size class 20-49 employees, not whole sector."
- },
- {
-  "id": "market.c6",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":5796,\"1\":6830,\"2\":5762,\"3\":5188,\"4\":4003,\"5\":3698,\"6\":4073,\"7\":3925,\"8\":1998,\"9\":2191,\"10\":2262,\"11\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "1998",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2021",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c6",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:05Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "1998 is J62 DE 2021 but only size class 50-249 employees, not whole sector."
- },
- {
-  "id": "market.c7",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
-  "value": "159",
-  "factor": "qualified_buyers",
-  "strength": "talk",
-  "about": {
-   "entity": "Software publishing",
-   "period": "2024",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c7",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:06Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "159 is DE software publishing 2024, but only 10-19 employee size band, not all enterprises."
- },
- {
-  "id": "market.c8",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
-  "value": "107",
-  "factor": "qualified_buyers",
-  "strength": "talk",
-  "about": {
-   "entity": "Software publishing",
-   "period": "2024",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c8",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:06Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "107 is DE software publishing 2024, but only 20-49 employee size band, not all enterprises."
- },
- {
-  "id": "market.c9",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
-  "value": "70",
-  "factor": "qualified_buyers",
-  "strength": "talk",
-  "about": {
-   "entity": "Software publishing",
-   "period": "2024",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c9",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:06Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "70 is DE software publishing 2024, but only 50-249 employee size band, not all enterprises."
- },
- {
-  "id": "market.c10",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
-  "value": "218",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Software publishing",
-   "period": "2021",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c10",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:06Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "218 is DE software publishing 2021, but only 10-19 employee size band, not all enterprises."
- },
- {
-  "id": "market.c11",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
-  "value": "110",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Software publishing",
-   "period": "2021",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c11",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:06Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "110 is DE software publishing 2021, but only 20-49 employee size band, not all enterprises."
- },
- {
-  "id": "market.c12",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-  "quote": "\"value\":{\"0\":218,\"1\":172,\"2\":168,\"3\":159,\"4\":110,\"5\":115,\"6\":118,\"7\":107,\"8\":62,\"9\":75,\"10\":71,\"11\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}}",
-  "value": "62",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Software publishing",
-   "period": "2021",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c12",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&size_emp=20-49&size_emp=50-249",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:06Z",
-   "domain": "europa.eu"
-  },
-  "support": "partial",
-  "support_note": "62 is DE software publishing 2021, but only 50-249 employee size band, not all enterprises."
- },
- {
-  "id": "market.c13",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=TOTAL",
-  "quote": "\"value\":{\"0\":95922,\"1\":97718,\"2\":99438,\"3\":100697},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "95922",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2021",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c13",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=TOTAL",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:06Z",
-   "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "95922 = DE J62 enterprises, all sizes, 2021 per Eurostat time index."
- },
- {
-  "id": "market.c14",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=TOTAL",
-  "quote": "\"value\":{\"0\":95922,\"1\":97718,\"2\":99438,\"3\":100697},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "100697",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2024",
-   "unit": "enterprises",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c14",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=TOTAL",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:06Z",
-   "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "100697 = DE J62 enterprises, all sizes, 2024 per Eurostat time index."
- },
- {
-  "id": "market.c15",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
-  "quote": "\"value\":{\"4\":4.44,\"5\":12.19,\"6\":29.62,\"7\":32.32,\"0\":31.59,\"1\":35.85,\"2\":63.94,\"3\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,2,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}}",
-  "value": "32.32",
-  "factor": "qualified_buyers",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy, and information service activities",
-   "period": "2025",
-   "unit": "percent of enterprises with 10+ staff using AI for production processes",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c15",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:07Z",
-   "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Index 7 = E_AI_PPP, 2025, DE, J62_J63, GE10, percent of enterprises: 32.32."
- },
- {
-  "id": "market.c16",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
-  "quote": "\"value\":{\"4\":4.44,\"5\":12.19,\"6\":29.62,\"7\":32.32,\"0\":31.59,\"1\":35.85,\"2\":63.94,\"3\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,2,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}}",
-  "value": "78.22",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy, and information service activities",
-   "period": "2025",
-   "unit": "percent of enterprises with 10+ staff using any AI technology",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c16",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:07Z",
-   "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Index 3 = E_AI_TANY, 2025, DE, J62_J63, GE10: 78.22."
- },
- {
-  "id": "market.c17",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
-  "quote": "\"value\":{\"4\":4.44,\"5\":12.19,\"6\":29.62,\"7\":32.32,\"0\":31.59,\"1\":35.85,\"2\":63.94,\"3\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,2,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}}",
-  "value": "35.85",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy, and information service activities",
-   "period": "2023",
-   "unit": "percent of enterprises with 10+ staff using any AI technology",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c17",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:07Z",
-   "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Index 1 = E_AI_TANY, 2023, DE, J62_J63, GE10: 35.85."
- },
- {
-  "id": "market.c18",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
-  "quote": "\"value\":{\"4\":4.44,\"5\":12.19,\"6\":29.62,\"7\":32.32,\"0\":31.59,\"1\":35.85,\"2\":63.94,\"3\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,2,1,1,4],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}}",
-  "value": "31.59",
-  "factor": "market_direction",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy, and information service activities",
-   "period": "2021",
-   "unit": "percent of enterprises with 10+ staff using any AI technology",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c18",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&unit=PC_ENT&size_emp=GE10&nace_r2=J62_J63&indic_is=E_AI_TANY&indic_is=E_AI_PPP",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:07Z",
-   "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Index 0 = E_AI_TANY, 2021, DE, J62_J63, GE10: 31.59."
- },
- {
-  "id": "market.c19",
-  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=NETTUR_MEUR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249&time=2024",
-  "quote": "\"value\":{\"0\":9998.82,\"1\":20590.83,\"2\":37851.99},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,3,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"NETTUR_MEUR\":0},\"label\":{\"NETTUR_MEUR\":\"Net turnover - million euro\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}}",
-  "value": "9998.82",
-  "factor": "buyer_tier",
-  "strength": "talk",
-  "about": {
-   "entity": "Computer programming, consultancy and related activities",
-   "period": "2024",
-   "unit": "million euro net turnover, enterprises with 10-19 staff",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c19",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=NETTUR_MEUR&nace_r2=J62&size_emp=10-19&size_emp=20-49&size_emp=50-249&time=2024",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:38:00Z",
-   "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Index 0 = size 10-19, J62, DE, 2024, net turnover million euro: 9998.82."
- },
- {
-  "id": "market.c20",
-  "url": "https://techinsights.linklaters.com/post/102ms10/omnibus-agreement-how-the-eu-ai-act-changes",
-  "quote": "providers and deployers will now have until December 2027 and August 2028 to make their systems ready for the AI Act",
-  "value": "2027",
-  "factor": "qualified_buyers",
-  "strength": "intent",
-  "about": {
-   "entity": "providers and deployers",
-   "period": "deadline",
-   "unit": "year of application of high-risk AI rules",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c20",
-   "url": "https://techinsights.linklaters.com/post/102ms10/omnibus-agreement-how-the-eu-ai-act-changes",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:36Z",
-   "domain": "linklaters.com"
-  },
-  "support": "partial",
-  "support_note": "2027 applies only to standalone high-risk; embedded systems get August 2028; deal provisional."
- },
- {
-  "id": "market.c21",
-  "url": "https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal",
-  "quote": "the rules applicable to stand-alone high-risk AI systems would apply from 2 December 2027",
-  "value": "2027",
-  "factor": "qualified_buyers",
-  "strength": "intent",
-  "about": {
-   "entity": "stand-alone high-risk AI systems",
-   "period": "deadline",
-   "unit": "year of application",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c21",
-   "url": "https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:37Z",
-   "domain": "pinsentmasons.com"
-  },
-  "support": "confirmed",
-  "support_note": "Standalone high-risk rules from 2 December 2027 under provisional, not yet ratified, agreement."
- },
- {
-  "id": "market.c22",
-  "url": "https://techinsights.linklaters.com/post/102ms10/omnibus-agreement-how-the-eu-ai-act-changes",
-  "quote": "extending the deadline from August to December 2026",
-  "value": "2026",
-  "strength": "intent",
-  "about": {
-   "entity": "content watermarking obligations",
-   "period": "deadline",
-   "unit": "year of application",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c22",
-   "url": "https://techinsights.linklaters.com/post/102ms10/omnibus-agreement-how-the-eu-ai-act-changes",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:36Z",
-   "domain": "linklaters.com"
-  },
-  "support": "confirmed",
-  "support_note": "Linklaters: watermarking deadline extended from August to December 2026."
- },
- {
-  "id": "market.c23",
-  "url": "https://www.it-finanzmagazin.de/10-jahre-dsgvo-es-bleibt-kompliziert-244900/",
-  "quote": "Danach hätten 71 Prozent der Unternehmen die DSGVO weitgehend umgesetzt",
-  "value": "71",
-  "strength": "talk",
-  "about": {
-   "entity": "Unternehmen",
-   "period": "2026",
-   "unit": "percent of companies",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "market",
-  "check": {
-   "id": "market.c23",
-   "url": "https://www.it-finanzmagazin.de/10-jahre-dsgvo-es-bleibt-kompliziert-244900/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:36:46Z",
-   "domain": "it-finanzmagazin.de"
-  },
-  "support": "partial",
-  "support_note": "Bitkom figure refers to 2024 wave, not 2026; companies with 20+ employees only."
  },
  {
   "id": "competition.c1",
@@ -2285,6 +1419,734 @@
   "role": "redteam",
   "check": {
    "id": "redteam.c5",
+   "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:46Z",
+   "domain": "artificialintelligenceact.eu"
+  }
+ },
+ {
+  "id": "economics.c1",
+  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+  "quote": "Median annual customer churn = 8% ~ 0.69 monthly",
+  "value": "0.69",
+  "factor": "churn_monthly_pct",
+  "strength": "talk",
+  "about": {
+   "entity": "customer churn",
+   "period": "2015",
+   "unit": "percent per month customer churn",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c1",
+   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "pointnine.com"
+  }
+ },
+ {
+  "id": "economics.c2",
+  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+  "quote": "median monthly user churn = 5.4% ~ 46.% annual",
+  "value": "5.4%",
+  "factor": "churn_monthly_pct",
+  "strength": "talk",
+  "about": {
+   "entity": "user churn",
+   "period": "2015",
+   "unit": "percent per month user churn",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c2",
+   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "pointnine.com"
+  }
+ },
+ {
+  "id": "economics.c3",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "Sub-$5K ACV: 11-month median.",
+  "value": "11",
+  "factor": "cac_payback_months",
+  "strength": "talk",
+  "about": {
+   "entity": "Sub-$5K ACV",
+   "period": "2025",
+   "unit": "months CAC payback",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c3",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
+  }
+ },
+ {
+  "id": "economics.c4",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "The median B2B SaaS company recovers its customer acquisition cost in 16 months",
+  "value": "16",
+  "factor": "cac_payback_months",
+  "strength": "talk",
+  "about": {
+   "entity": "median B2B SaaS company",
+   "period": "2025",
+   "unit": "months CAC payback",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c4",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
+  }
+ },
+ {
+  "id": "economics.c5",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "New Name CAC Ratio: $1.63",
+  "value": "1.63",
+  "factor": "ltv_cac",
+  "strength": "talk",
+  "about": {
+   "entity": "New Name CAC Ratio",
+   "period": "2025",
+   "unit": "USD S&M per USD new ARR",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c5",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
+  }
+ },
+ {
+  "id": "economics.c6",
+  "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
+  "quote": "The 2025 median software gross margin is 80%",
+  "value": "80%",
+  "factor": "gross_margin_pct",
+  "strength": "talk",
+  "about": {
+   "entity": "software gross margin",
+   "period": "2025",
+   "unit": "percent",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c6",
+   "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:53Z",
+   "domain": "getaleph.com"
+  }
+ },
+ {
+  "id": "economics.c7",
+  "url": "https://toolradar.com/tools/complipath",
+  "quote": "Starter €499 / month For one team with up to 20 AI systems. €4,990 a year if paid yearly.",
+  "value": "4,990",
+  "factor": "pricing_model_fit",
+  "strength": "talk",
+  "about": {
+   "entity": "Starter",
+   "period": "2026",
+   "unit": "EUR per year",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c7",
+   "url": "https://toolradar.com/tools/complipath",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:40Z",
+   "domain": "toolradar.com"
+  }
+ },
+ {
+  "id": "economics.c8",
+  "url": "https://europeanpurpose.com/tool/simpleact",
+  "quote": "Starter €199 per month (€159 billed yearly), Professional €349 (€279 yearly), Enterprise on request; net of VAT",
+  "value": "349",
+  "factor": "pricing_model_fit",
+  "strength": "talk",
+  "about": {
+   "entity": "Professional",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c8",
+   "url": "https://europeanpurpose.com/tool/simpleact",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:29:52Z",
+   "domain": "europeanpurpose.com"
+  }
+ },
+ {
+  "id": "market.c1",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&time=2024",
+  "quote": "\"value\":{\"0\":5188},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"10-19\":0},\"label\":{\"10-19\":\"From 10 to 19 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2024\":0},\"label\":{\"2024\":\"2024\"}}}",
+  "value": "5188",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2024",
+   "unit": "enterprises, 10-19 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c1",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&time=2024",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:12Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c2",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=20-49&time=2024",
+  "quote": "\"value\":{\"0\":3925},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"20-49\":0},\"label\":{\"20-49\":\"From 20 to 49 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2024\":0},\"label\":{\"2024\":\"2024\"}}}",
+  "value": "3925",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2024",
+   "unit": "enterprises, 20-49 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c2",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=20-49&time=2024",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:48:48Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c3",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=50-249&time=2024",
+  "quote": "\"value\":{\"0\":2064},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"50-249\":0},\"label\":{\"50-249\":\"From 50 to 249 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2024\":0},\"label\":{\"2024\":\"2024\"}}}",
+  "value": "2064",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2024",
+   "unit": "enterprises, 50-249 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c3",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=50-249&time=2024",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:14Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c4",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&time=2024",
+  "quote": "\"value\":{\"0\":159},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"10-19\":0},\"label\":{\"10-19\":\"From 10 to 19 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2024\":0},\"label\":{\"2024\":\"2024\"}}}",
+  "value": "159",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2024",
+   "unit": "enterprises, 10-19 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c4",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&time=2024",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:15Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c5",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=20-49&time=2024",
+  "quote": "\"value\":{\"0\":107},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"20-49\":0},\"label\":{\"20-49\":\"From 20 to 49 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2024\":0},\"label\":{\"2024\":\"2024\"}}}",
+  "value": "107",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2024",
+   "unit": "enterprises, 20-49 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c5",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=20-49&time=2024",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:17Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c6",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=50-249&time=2024",
+  "quote": "\"value\":{\"0\":70},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"50-249\":0},\"label\":{\"50-249\":\"From 50 to 249 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2024\":0},\"label\":{\"2024\":\"2024\"}}}",
+  "value": "70",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2024",
+   "unit": "enterprises, 50-249 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c6",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=50-249&time=2024",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:18Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c7",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&time=2021",
+  "quote": "\"value\":{\"0\":5796},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"10-19\":0},\"label\":{\"10-19\":\"From 10 to 19 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2021\":0},\"label\":{\"2021\":\"2021\"}}}",
+  "value": "5796",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2021",
+   "unit": "enterprises, 10-19 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c7",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=10-19&time=2021",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:12Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c8",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=20-49&time=2021",
+  "quote": "\"value\":{\"0\":4003},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"20-49\":0},\"label\":{\"20-49\":\"From 20 to 49 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2021\":0},\"label\":{\"2021\":\"2021\"}}}",
+  "value": "4003",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2021",
+   "unit": "enterprises, 20-49 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c8",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=20-49&time=2021",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:13Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c9",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=50-249&time=2021",
+  "quote": "\"value\":{\"0\":1998},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62\":0},\"label\":{\"J62\":\"Computer programming, consultancy and related activities\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"50-249\":0},\"label\":{\"50-249\":\"From 50 to 249 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2021\":0},\"label\":{\"2021\":\"2021\"}}}",
+  "value": "1998",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy and related activities",
+   "period": "2021",
+   "unit": "enterprises, 50-249 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c9",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J62&size_emp=50-249&time=2021",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:14Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c10",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&time=2021",
+  "quote": "\"value\":{\"0\":218},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"10-19\":0},\"label\":{\"10-19\":\"From 10 to 19 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2021\":0},\"label\":{\"2021\":\"2021\"}}}",
+  "value": "218",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2021",
+   "unit": "enterprises, 10-19 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c10",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=10-19&time=2021",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:15Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c11",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=20-49&time=2021",
+  "quote": "\"value\":{\"0\":110},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"20-49\":0},\"label\":{\"20-49\":\"From 20 to 49 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2021\":0},\"label\":{\"2021\":\"2021\"}}}",
+  "value": "110",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2021",
+   "unit": "enterprises, 20-49 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c11",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=20-49&time=2021",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:17Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c12",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=50-249&time=2021",
+  "quote": "\"value\":{\"0\":62},\"id\":[\"freq\",\"indic_sbs\",\"nace_r2\",\"size_emp\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"indic_sbs\":{\"label\":\"Economic indicator for structural business statistics\",\"category\":{\"index\":{\"ENT_NR\":0},\"label\":{\"ENT_NR\":\"Enterprises - number\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J582\":0},\"label\":{\"J582\":\"Software publishing\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"50-249\":0},\"label\":{\"50-249\":\"From 50 to 249 persons employed\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2021\":0},\"label\":{\"2021\":\"2021\"}}}",
+  "value": "62",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Software publishing",
+   "period": "2021",
+   "unit": "enterprises, 50-249 persons employed only",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c12",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?format=JSON&lang=EN&geo=DE&indic_sbs=ENT_NR&nace_r2=J582&size_emp=50-249&time=2021",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:18Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c13",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&indic_is=E_AI_TANY&unit=PC_ENT&nace_r2=J62_J63&time=2025",
+  "quote": "\"value\":{\"0\":78.22},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}},\"indic_is\":{\"label\":\"Information society indicator\",\"category\":{\"index\":{\"E_AI_TANY\":0},\"label\":{\"E_AI_TANY\":\"Enterprises using at least one of the AI technologies: AI_TTM, AI_TSR, AI_TNLG, AI_TIR, AI_TML, AI_TPA, AI_TAR, E_AI_TPVSG\"}}},\"unit\":{\"label\":\"Unit of measure\",\"category\":{\"index\":{\"PC_ENT\":0},\"label\":{\"PC_ENT\":\"Percentage of enterprises\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2025\":0},\"label\":{\"2025\":\"2025\"}}}",
+  "value": "78.22",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy, and information service activities",
+   "period": "2025",
+   "unit": "percent of enterprises with 10+ persons employed using at least one AI technology (use, not provision)",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c13",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&indic_is=E_AI_TANY&unit=PC_ENT&nace_r2=J62_J63&time=2025",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:20Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c14",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&indic_is=E_AI_TANY&unit=PC_ENT&nace_r2=J62_J63&time=2021",
+  "quote": "\"value\":{\"0\":31.59},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}},\"indic_is\":{\"label\":\"Information society indicator\",\"category\":{\"index\":{\"E_AI_TANY\":0},\"label\":{\"E_AI_TANY\":\"Enterprises using at least one of the AI technologies: AI_TTM, AI_TSR, AI_TNLG, AI_TIR, AI_TML, AI_TPA, AI_TAR, E_AI_TPVSG\"}}},\"unit\":{\"label\":\"Unit of measure\",\"category\":{\"index\":{\"PC_ENT\":0},\"label\":{\"PC_ENT\":\"Percentage of enterprises\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2021\":0},\"label\":{\"2021\":\"2021\"}}}",
+  "value": "31.59",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy, and information service activities",
+   "period": "2021",
+   "unit": "percent of enterprises with 10+ persons employed using at least one AI technology (use, not provision)",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c14",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&indic_is=E_AI_TANY&unit=PC_ENT&nace_r2=J62_J63&time=2021",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:19Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c15",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&indic_is=E_AI_TANY&unit=PC_ENT&nace_r2=J62_J63&time=2024",
+  "quote": "\"value\":{\"0\":63.94},\"id\":[\"freq\",\"size_emp\",\"nace_r2\",\"indic_is\",\"unit\",\"geo\",\"time\"],\"size\":[1,1,1,1,1,1,1],\"dimension\":{\"freq\":{\"label\":\"Time frequency\",\"category\":{\"index\":{\"A\":0},\"label\":{\"A\":\"Annual\"}}},\"size_emp\":{\"label\":\"Size classes in number of persons employed\",\"category\":{\"index\":{\"GE10\":0},\"label\":{\"GE10\":\"10 persons employed or more\"}}},\"nace_r2\":{\"label\":\"Statistical classification of economic activities in the European Community (NACE Rev. 2)\",\"category\":{\"index\":{\"J62_J63\":0},\"label\":{\"J62_J63\":\"Computer programming, consultancy, and information service activities\"}}},\"indic_is\":{\"label\":\"Information society indicator\",\"category\":{\"index\":{\"E_AI_TANY\":0},\"label\":{\"E_AI_TANY\":\"Enterprises using at least one of the AI technologies: AI_TTM, AI_TSR, AI_TNLG, AI_TIR, AI_TML, AI_TPA, AI_TAR, E_AI_TPVSG\"}}},\"unit\":{\"label\":\"Unit of measure\",\"category\":{\"index\":{\"PC_ENT\":0},\"label\":{\"PC_ENT\":\"Percentage of enterprises\"}}},\"geo\":{\"label\":\"Geopolitical entity (reporting)\",\"category\":{\"index\":{\"DE\":0},\"label\":{\"DE\":\"Germany\"}}},\"time\":{\"label\":\"Time\",\"category\":{\"index\":{\"2024\":0},\"label\":{\"2024\":\"2024\"}}}",
+  "value": "63.94",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Computer programming, consultancy, and information service activities",
+   "period": "2024",
+   "unit": "percent of enterprises with 10+ persons employed using at least one AI technology (use, not provision)",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c15",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&lang=EN&geo=DE&indic_is=E_AI_TANY&unit=PC_ENT&nace_r2=J62_J63&time=2024",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:20Z",
+   "domain": "europa.eu"
+  }
+ },
+ {
+  "id": "market.c19",
+  "url": "https://datamatters.sidley.com/2026/06/22/eu-lawmakers-reach-provisional-agreement-to-delay-key-eu-ai-act-obligations/",
+  "quote": "2 December 2027: rules for stand-alone “high-risk” AI systems (contained in Annex III of the AI Act), e.g., AI systems used in HR and employment.",
+  "value": "2 December 2027",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Annex III",
+   "period": "2027",
+   "unit": "application date",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c19",
+   "url": "https://datamatters.sidley.com/2026/06/22/eu-lawmakers-reach-provisional-agreement-to-delay-key-eu-ai-act-obligations/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:49:36Z",
+   "domain": "sidley.com"
+  }
+ },
+ {
+  "id": "market.c20",
+  "url": "https://datamatters.sidley.com/2026/06/22/eu-lawmakers-reach-provisional-agreement-to-delay-key-eu-ai-act-obligations/",
+  "quote": "The application date for this obligation will be delayed until 2 December 2026 , for providers who have already placed their systems on the market before 2 August 2026.",
+  "value": "2 December 2026",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "watermarking",
+   "period": "2026",
+   "unit": "application date",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c20",
+   "url": "https://datamatters.sidley.com/2026/06/22/eu-lawmakers-reach-provisional-agreement-to-delay-key-eu-ai-act-obligations/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:49:36Z",
+   "domain": "sidley.com"
+  }
+ },
+ {
+  "id": "market.c21",
+  "url": "https://retail-news.de/bitkom-ki-unternehmen-deutschland-2026/",
+  "quote": "37 Prozent gehen inzwischen davon aus, unmittelbar betroffen zu sein.",
+  "value": "37",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "Unternehmen",
+   "period": "2026",
+   "unit": "percent of companies",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c21",
+   "url": "https://retail-news.de/bitkom-ki-unternehmen-deutschland-2026/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:02Z",
+   "domain": "retail-news.de"
+  }
+ },
+ {
+  "id": "market.c22",
+  "url": "https://retail-news.de/bitkom-ki-unternehmen-deutschland-2026/",
+  "quote": "Laut einer repräsentativen Bitkom-Befragung setzen inzwischen 57 Prozent der Unternehmen mit mindestens 20 Beschäftigten KI ein. Vor einem Jahr lag der Anteil noch bei 36 Prozent, 2024 sogar erst bei 20 Prozent.",
+  "value": "57",
+  "factor": "market_direction",
+  "strength": "talk",
+  "about": {
+   "entity": "Unternehmen mit mindestens 20 Beschäftigten",
+   "period": "2024-2026",
+   "unit": "percent of companies",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c22",
+   "url": "https://retail-news.de/bitkom-ki-unternehmen-deutschland-2026/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:02Z",
+   "domain": "retail-news.de"
+  }
+ },
+ {
+  "id": "market.c23",
+  "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+  "quote": "The European Commission estimated in an impact study that only 5-15% of applications would be subject to stricter rules.",
+  "value": "5-15%",
+  "factor": "qualified_buyers",
+  "strength": "talk",
+  "about": {
+   "entity": "European Commission",
+   "period": "pre-2024 estimate",
+   "unit": "percent of AI applications",
+   "geo": "EU27"
+  },
+  "agent_read": false,
+  "role": "market",
+  "check": {
+   "id": "market.c23",
    "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
    "via": "direct",
    "fetch": "OK",

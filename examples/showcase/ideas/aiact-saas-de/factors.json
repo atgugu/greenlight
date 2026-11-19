@@ -103,6 +103,10 @@
    "CAC taken from the 16-month all-company median payback"
   ],
   "note": "Sensitivity: 11-month payback gives about 4.5; the 26-month new-name CAC ratio case gives about 1.9.",
+  "range": [
+   0.8,
+   8
+  ],
   "role": "economics"
  },
  "cac_payback_months": {
@@ -117,6 +121,10 @@
    "benchmark median payback applied to a new entrant at the top of the under-$5K contract band"
   ],
   "note": "Range 11 to 26 months depending on which benchmark is applied. No named channel CAC found.",
+  "range": [
+   8,
+   30
+  ],
   "role": "economics"
  },
  "gross_margin_pct": {
@@ -140,6 +148,10 @@
    "support 1.5 hours per month at 50 EUR per hour"
   ],
   "note": "Benchmark median software margin is 80%; bottom-up estimate is lower because support time is included.",
+  "range": [
+   55,
+   85
+  ],
   "role": "economics"
  },
  "revenue_year3": {
@@ -157,6 +169,10 @@
    "price 5000 EUR per year, measured at mid-year-3 customer count"
   ],
   "note": "No reference class found for customers per month of comparable small products; searched only general SaaS benchmarks.",
+  "range": [
+   30000,
+   300000
+  ],
   "role": "economics"
  },
  "pricing_model_fit": {
@@ -196,6 +212,10 @@
    "2.0% interpolated between 0.69% at $21K median contract value and 5.4% at $552 median contract value; no benchmark found for the 5000 EUR band"
   ],
   "note": "Benchmarks are from 2015 surveys with unclear gross/net definitions.",
+  "range": [
+   0.7,
+   5.0
+  ],
   "role": "economics"
  },
  "legal_class": {
@@ -358,56 +378,7 @@
   "role": "build"
  },
  "qualified_buyers": {
-  "value": 3721,
-  "claims": [
-   "market.c1",
-   "market.c2",
-   "market.c3",
-   "market.c7",
-   "market.c8",
-   "market.c9",
-   "market.c15",
-   "market.c20",
-   "market.c21"
-  ],
-  "math": [
-   {
-    "expr": "5188+3925+2064+159+107+70",
-    "result": 11513
-   },
-   {
-    "expr": "(5188+3925+2064+159+107+70)*0.3232",
-    "result": 3721
-   }
-  ],
-  "assumptions": [
-   "Share of firms that ship AI features in a product is proxied by the share of firms in NACE J62-J63 with 10+ staff that use AI technologies for production processes (32.32 percent, DE, 2025); this is a proxy, not a measured count of AI providers.",
-   "All 10-249 staff firms in J62 and J582 are counted as possible buyers; contract-only developers are not separated out."
-  ],
-  "note": "Bottom-up from Eurostat sbs_sc_ovw (enterprise counts, DE, 2024) times an AI proxy share. Lower-bound check: even 1 percent of 11513 firms is above the 100 bar. Excluding the 10-19 staff band gives 1993. No independent top-down count of German software firms with AI products found.",
-  "role": "market"
- },
- "buyer_tier": {
-  "value": "small_business",
-  "claims": [
-   "market.c19",
-   "market.c1"
-  ],
-  "math": [
-   {
-    "expr": "9998.82*1000000/5188",
-    "result": 1927297.61
-   },
-   {
-    "expr": "5000/(9998.82*1000000/5188)",
-    "result": 0.0025943
-   }
-  ],
-  "note": "Buyers are firms with 10-249 staff; average turnover of the smallest band is about 1.9M EUR, so the 5000 EUR price is a managing-director or CTO purchase under about 0.3 percent of turnover.",
-  "role": "market"
- },
- "market_direction": {
-  "value": "growing",
+  "value": 3332,
   "claims": [
    "market.c1",
    "market.c2",
@@ -415,29 +386,86 @@
    "market.c4",
    "market.c5",
    "market.c6",
+   "market.c13",
+   "market.c21",
+   "market.c19",
+   "market.c20",
+   "market.c23"
+  ],
+  "math": [
+   {
+    "expr": "5188+3925+2064",
+    "result": 11177
+   },
+   {
+    "expr": "159+107+70",
+    "result": 336
+   },
+   {
+    "expr": "11177+336",
+    "result": 11513
+   },
+   {
+    "expr": "11513*0.7822",
+    "result": 9005.7
+   },
+   {
+    "expr": "9005.7*0.37",
+    "result": 3332
+   }
+  ],
+  "assumptions": [
+   "Bitkom 37 percent directly-affected share (all sectors, 20+ staff) applied to software firms with 10+ staff",
+   "AI use share (J62-J63, 10+ staff, use not provision) applied as the share of firms with AI features",
+   "no haircut for price fit at 5000 EUR per year"
+  ],
+  "note": "Eurostat sbs_sc_ovw ENT_NR 2024, J62 and J58.2, size classes 10-249, Germany; isoc_eb_ain2 AI use J62_J63; Bitkom via Retail-News. Own-development indicator empty for J62-J63.",
+  "role": "market"
+ },
+ "buyer_tier": {
+  "value": "small_business",
+  "claims": [
+   "market.c1",
+   "market.c2",
+   "market.c3",
+   "market.c4",
+   "market.c5",
+   "market.c6"
+  ],
+  "note": "Firms with 10-249 persons employed; owner or CTO signs a 5000 EUR per year tool.",
+  "role": "market"
+ },
+ "market_direction": {
+  "value": "flat",
+  "claims": [
    "market.c7",
    "market.c8",
    "market.c9",
    "market.c10",
    "market.c11",
    "market.c12",
-   "market.c13",
+   "market.c1",
+   "market.c2",
+   "market.c3",
+   "market.c4",
+   "market.c5",
+   "market.c6",
    "market.c14",
-   "market.c16",
-   "market.c17",
-   "market.c18"
+   "market.c15",
+   "market.c13",
+   "market.c22"
   ],
   "math": [
    {
-    "expr": "100697/95922",
-    "result": 1.04978
+    "expr": "5796+4003+1998+218+110+62",
+    "result": 12187
    },
    {
-    "expr": "(5188+3925+2064+159+107+70)/(5796+4003+1998+218+110+62)",
-    "result": 0.9447
+    "expr": "(11513-12187)/12187",
+    "result": -0.0553
    }
   ],
-  "note": "Count of 10-249 staff software firms is flat to slightly down (2021 to 2024); all J62 firms up about 5 percent; AI adoption in the sector up from 31.59 to 78.22 percent (2024 questionnaire change breaks comparability, 2021 to 2023 alone is up). Direction rests on adopter growth plus the dated regulatory deadlines, not on firm counts.",
+  "note": "Enterprise count J62+J58.2 at 10-249 staff 2021 vs 2024 is down 5.5 percent, treated as flat; demand driver (AI use) is rising. Single end-point change.",
   "role": "market"
  },
  "direct_competitors": {
@@ -558,5 +586,18 @@
   ],
   "note": "Counted: feature-parity German tool priced below plan (c1,c2); free Annex IV template (c3). Not counted: SME simplification (form not confirmed published), 5-15% scope (market arithmetic keeps count above 100), incumbent bundling (scored on its own row). Searched Secureframe/Drata pages (404/blocked), Commission simplified form (not found).",
   "role": "redteam"
+ },
+ "new_customers_per_month": {
+  "value": 1,
+  "claims": [],
+  "range": [
+   0.3,
+   3
+  ],
+  "assumptions": [
+   "1 new paying customer per month once selling; no sourced conversion or reply-rate benchmark for small German compliance SaaS was found"
+  ],
+  "note": "Searched for outreach reply and conversion benchmarks and for customers-per-month of small compliance SaaS; nothing matching a 5000 EUR per year price band was usable. Channel reach (BITMi, Bitkom member lists) is documented by the channels role but gives no conversion rate.",
+  "role": "economics"
  }
 }

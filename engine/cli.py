@@ -312,6 +312,21 @@ def cmd_evidence(a):
     cmd_score(a2)
 
 
+def cmd_source(a):
+    from . import sources as SRC
+    if a.kind == "hn":
+        _out(SRC.hn_search(a.query, kind=a.tags, n=a.n))
+    elif a.kind == "ted":
+        _out(SRC.ted_search(a.query, limit=a.n))
+    elif a.kind == "eurostat":
+        flt = dict(kv.split("=", 1) for kv in (a.filter or []))
+        d = SRC.eurostat(a.query, **flt)
+        d["rows"] = d["rows"][: a.n * 5]
+        _out(d)
+    elif a.kind == "wayback":
+        print(SRC.wayback(a.query) or "no snapshot")
+
+
 # ---------- score / board / next ----------
 
 def _model_block(idea: dict, entries: dict, grades: dict) -> dict:
@@ -511,6 +526,9 @@ def main(argv=None):
     s.add_argument("--pass", dest="pass_when", required=True, help='condition fixed now, e.g. ">=2"'); s.add_argument("--cost", type=float); s.add_argument("--weeks", type=float); s.set_defaults(f=cmd_experiment)
     s = sp.add_parser("evidence"); s.add_argument("slug"); s.add_argument("--factor", required=True); s.add_argument("--value", required=True)
     s.add_argument("--strength", choices=["talk", "intent", "money"], default="intent"); s.add_argument("--proof"); s.add_argument("--note"); s.add_argument("--log", action="store_true"); s.set_defaults(f=cmd_evidence)
+    s = sp.add_parser("source", help="keyless public sources (hn | ted | eurostat | wayback) whose rows code can re-check")
+    s.add_argument("kind", choices=["hn", "ted", "eurostat", "wayback"]); s.add_argument("query", help="search text, Eurostat table code, or URL")
+    s.add_argument("--tags", default="comment"); s.add_argument("-n", type=int, default=10); s.add_argument("--filter", action="append", help="Eurostat filter k=v"); s.set_defaults(f=cmd_source)
     s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--log", action="store_true", help="append the verdict and open predictions to ledger.jsonl"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
     s = sp.add_parser("next"); s.add_argument("slug"); s.add_argument("--screen", action="store_true", help="quick screen: demand, market, rules only"); s.set_defaults(f=cmd_next)
     s = sp.add_parser("board"); s.add_argument("--html", action="store_true"); s.set_defaults(f=cmd_board)

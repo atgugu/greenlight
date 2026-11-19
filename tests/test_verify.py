@@ -81,3 +81,9 @@ def test_legacy_real_match():
 def test_registrable():
     assert registrable("https://www.news.bbc.co.uk/x") == "bbc.co.uk"
     assert registrable("https://docs.ted.europa.eu/api") == "europa.eu"
+
+
+def test_json_flattening_is_quotable():
+    from engine.verify import json_to_text
+    t = json_to_text('{"a": {"comment_text": "I&#x27;d pay <i>€500</i> a month", "n": 4200}, "list": [1, 2.5]}')
+    assert "I'd pay" in t and "€500" in t and "4200" in t and "2.5" in t and "<i>" not in t

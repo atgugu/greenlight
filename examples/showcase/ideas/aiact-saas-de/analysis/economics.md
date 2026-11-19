@@ -22,6 +22,9 @@ MATH: 1 / 0.02 * (1 - 0.98 ** 30) * 5000 = 113629
 
 Pricing fit: 4 of 5 [E: annual billing and a €4,990-per-year price are already offered by a comparable product, c7, but cheaper tiers exist]. better_by_x is left unknown.
 
+New customers per month. I use 1 per month [E: assumption, no sourced reply or conversion rate for this price band], with an 80 percent interval of 0.3 to 3 [E: judgement]. At 0.3 per month year 3 revenue would be about 30k euros [E: derived].
+MATH: 0.3 / 0.02 * (1 - 0.98 ** 30) * 5000 = 34089
+
 ## Could not find
 A primary-source churn benchmark for the planned contract band specifically; the figure above is an interpolation. Lawyer hourly rates or consulting prices for AI Act work in Germany (search returned only secondary blogs), so no cost comparison against the main alternative could be built. Real hosting and model costs per customer. A reference rate for new customers per month for small compliance SaaS. Vendor churn or customer counts for competitors.
 

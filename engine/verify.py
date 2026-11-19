@@ -93,6 +93,31 @@ def _html_to_text(html: str) -> str:
     return soup.get_text(separator=" ", strip=True)
 
 
+def json_to_text(raw: str) -> str:
+    """Flatten a JSON API response to quotable text: strings (HTML-unescaped, tags stripped) and numbers in order."""
+    import html as _html
+    try:
+        obj = json.loads(raw)
+    except ValueError:
+        return raw
+    parts: list[str] = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                parts.append(str(k))
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str):
+            parts.append(re.sub(r"<[^>]+>", " ", _html.unescape(o)))
+        elif o is not None and not isinstance(o, bool):
+            parts.append(str(o))
+    walk(obj)
+    return " ".join(parts)
+
+
 def _pdf_to_text(data: bytes) -> str:
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(data)
@@ -123,7 +148,7 @@ def _wayback(url: str, requests) -> Optional[Page]:
             return None
         ctype = r2.headers.get("content-type", "")
         text = _pdf_to_text(r2.content) if "pdf" in ctype else (
-            r2.text if "json" in ctype or "text/plain" in ctype else _html_to_text(r2.text))
+            json_to_text(r2.text) if "json" in ctype else r2.text if "text/plain" in ctype else _html_to_text(r2.text))
         if len(text.strip()) < 200:
             return None
         return Page(url=url, status="OK", text=text, http_code=200, final_url=snap["url"],
@@ -165,11 +190,13 @@ def fetch(url: str, use_cache: bool = True, use_wayback: bool = True) -> Page:
     ctype = r.headers.get("content-type", "").lower()
     if "pdf" in ctype or url.lower().split("?")[0].endswith(".pdf"):
         text = _pdf_to_text(r.content)
-    elif "json" in ctype or "text/plain" in ctype:
+    elif "json" in ctype:
+        text = json_to_text(r.text)
+    elif "text/plain" in ctype:
         text = r.text
     else:
         text = _html_to_text(r.text)
-    if len(text.strip()) < 300:
+    if len(text.strip()) < 300 and "json" not in ctype:
         return Page(url=url, status="JS_REQUIRED", http_code=r.status_code, final_url=r.url, fetched_at=iso,
                     text=text, note="under 300 characters of text; probably rendered by JavaScript")
     low = text.lower()
