@@ -7,11 +7,11 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import factors as F, lint as L, render, score as S, state as ST, verify as V
+from . import factors as F, lint as L, render, report as R, score as S, state as ST, verify as V
 from .derive import derive
 
 ROLE_ORDER = ["demand", "market", "competition", "channels", "economics", "build", "rules"]
-JUDGE_ROLES = ["redteam"]
+SCREEN_ROLES = ["demand", "market", "rules"]
 
 
 def _h(a) -> Path:
@@ -219,6 +219,51 @@ def cmd_support(a):
     print(f"recorded {n} support verdicts")
 
 
+def cmd_answer(a):
+    h = _h(a)
+    reg = F.load()
+    f = reg.factors.get(a.factor)
+    if not f or f["assessor"] != "founder":
+        raise SystemExit(f"{a.factor} is not a founder factor; run `gl factors` and look for assessor=founder")
+    d = ST.idea_dir(h, a.slug)
+    entries = ST.read_json(d / "factors.json", {})
+    val = float(a.value) if a.value.replace(".", "", 1).isdigit() else a.value
+    entries[a.factor] = {"value": val, "note": a.note or "", "role": "founder", "at": ST.now()}
+    ST.write_json(d / "factors.json", entries)
+    print(f"recorded {a.factor} = {val}")
+
+
+def cmd_show(a):
+    h = _h(a)
+    idea = ST.load_idea(h, a.slug)
+    d = ST.idea_dir(h, a.slug)
+    pre = ST.read_json(d / "prereg.json", {})
+    st = ST.read_json(d / "state.json", {"roles": {}})
+    print(f"{idea['slug']}  scale {idea['scale']}  geo {idea.get('geo')}  price €{idea.get('price_eur_per_year')}/yr")
+    print(f"neutral: {idea['neutral']}")
+    print(f"pre-registered {pre.get('frozen_at', 'NOT YET')} hash {pre.get('hash', '-')}")
+    for k in pre.get("kill_conditions", []):
+        print(f"  kill {k['id']}: {k['text']}")
+    print("roles: " + (", ".join(f"{r}={v['status']}" for r, v in st["roles"].items()) or "none run"))
+    for e in ST.read_json(d / "experiments.json", []):
+        print(f"  experiment [{e['status']}] {e['text']}  pass if {e['pass']}")
+
+
+def cmd_lint_verdict(a):
+    h = _h(a)
+    d = ST.idea_dir(h, a.slug)
+    vp = d / "verdict.md"
+    if not vp.exists():
+        raise SystemExit(f"{vp} not found; write the verdict prose first")
+    card = ST.read_json(d / "scorecard.json", None)
+    if not card:
+        raise SystemExit("no scorecard yet; run gl score first")
+    analyses = [p.read_text(encoding="utf-8") for p in sorted((d / "analysis").glob("*.md"))] if (d / "analysis").exists() else []
+    v = L.lint_verdict(vp.read_text(encoding="utf-8"), card, ST.read_json(d / "claims.json", []), analyses)
+    _out({"ok": not v, "violations": v})
+    return 0 if not v else 1
+
+
 # ---------- score / board / next ----------
 
 def _evaluate(h: Path, slug: str):
@@ -278,14 +323,40 @@ def cmd_next(a):
     gl = f"python3 {root}/gl.py --home {h}"
     if not (d / "prereg.json").exists():
         return _out({"action": "shell", "run": f"{gl} prereg {a.slug}", "why": "freeze thresholds before research"})
-    todo = [r for r in ROLE_ORDER if r not in done]
+    todo = [r for r in (SCREEN_ROLES if a.screen else ROLE_ORDER) if r not in done]
     if todo:
         return _out({"action": "workflow", "name": "research", "args": {**base, "roles": todo}})
+    if a.screen:
+        return _out({"action": "shell", "run": f"{gl} score {a.slug}", "why": "screen evidence is in; compute the scorecard"})
     pending = sum(1 for c in claims if c.get("support", "unchecked") == "unchecked"
                   and (c.get("check") or {}).get("status") in ("VERIFIED", "UNFETCHABLE"))
     if pending or "redteam" not in done:
         return _out({"action": "workflow", "name": "judge", "args": {**base, "claimCount": pending, "redteam": "redteam" not in done}})
     return _out({"action": "shell", "run": f"{gl} score {a.slug}", "why": "all evidence checked; compute the scorecard"})
+
+
+def cmd_report(a):
+    h = _h(a)
+    reg = F.load()
+    d = ST.idea_dir(h, a.slug)
+    card = ST.read_json(d / "scorecard.json", None)
+    if not card:
+        raise SystemExit("no scorecard yet; run gl score first")
+    vp = d / "verdict.md"
+    analyses = {p.stem: p.read_text(encoding="utf-8") for p in sorted((d / "analysis").glob("*.md"))} if (d / "analysis").exists() else {}
+    page = R.report_html(card, reg.groups, reg.dimensions, ST.read_json(d / "claims.json", []),
+                         vp.read_text(encoding="utf-8") if vp.exists() else None, analyses, ST.now()[:10])
+    (d / "report.html").write_text(page, encoding="utf-8")
+    print(f"wrote {d / 'report.html'}")
+    if a.pdf:
+        import subprocess
+        chrome = shutil.which("google-chrome") or shutil.which("chromium")
+        if not chrome:
+            raise SystemExit("no Chrome/Chromium found for --pdf")
+        pdf = d / "report.pdf"
+        subprocess.run([chrome, "--headless", "--no-sandbox", f"--print-to-pdf={pdf}", "--no-pdf-header-footer", (d / "report.html").as_uri()],
+                       capture_output=True, timeout=90)
+        print(f"wrote {pdf}" if pdf.exists() else "PDF render failed; open report.html in a browser and print")
 
 
 RANK = {"GO": 0, "PIVOT": 1, "DEFER": 2, "NO-GO": 3}
@@ -310,6 +381,10 @@ def board_rows(h: Path) -> list[dict]:
 def cmd_board(a):
     h = _h(a)
     rows = board_rows(h)
+    if a.html:
+        (h / "board.html").write_text(R.board_html(rows, F.load().dimensions), encoding="utf-8")
+        print(f"wrote {h / 'board.html'}")
+        return
     if not rows:
         print("board is empty — add an idea with /greenlight:idea")
         return
@@ -359,9 +434,13 @@ def main(argv=None):
     s = sp.add_parser("submit"); s.add_argument("slug"); s.add_argument("role"); s.add_argument("result", help="path to result JSON, or - for stdin"); s.set_defaults(f=cmd_submit)
     s = sp.add_parser("claims"); s.add_argument("slug"); s.add_argument("--pending", action="store_true"); s.add_argument("--offset", type=int, default=0); s.add_argument("--limit", type=int, default=0); s.set_defaults(f=cmd_claims)
     s = sp.add_parser("support"); s.add_argument("slug"); s.add_argument("file"); s.set_defaults(f=cmd_support)
+    s = sp.add_parser("answer"); s.add_argument("slug"); s.add_argument("factor"); s.add_argument("value"); s.add_argument("--note"); s.set_defaults(f=cmd_answer)
+    s = sp.add_parser("show"); s.add_argument("slug"); s.set_defaults(f=cmd_show)
+    s = sp.add_parser("lint-verdict"); s.add_argument("slug"); s.set_defaults(f=cmd_lint_verdict)
+    s = sp.add_parser("report"); s.add_argument("slug"); s.add_argument("--pdf", action="store_true"); s.set_defaults(f=cmd_report)
     s = sp.add_parser("score"); s.add_argument("slug"); s.add_argument("--scale", choices=["L1", "L2", "L3"], help="re-score at another scale without saving"); s.set_defaults(f=cmd_score)
-    s = sp.add_parser("next"); s.add_argument("slug"); s.set_defaults(f=cmd_next)
-    s = sp.add_parser("board"); s.set_defaults(f=cmd_board)
+    s = sp.add_parser("next"); s.add_argument("slug"); s.add_argument("--screen", action="store_true", help="quick screen: demand, market, rules only"); s.set_defaults(f=cmd_next)
+    s = sp.add_parser("board"); s.add_argument("--html", action="store_true"); s.set_defaults(f=cmd_board)
     s = sp.add_parser("factors"); s.add_argument("--scale", default="L1"); s.set_defaults(f=cmd_factors)
     s = sp.add_parser("doctor"); s.set_defaults(f=cmd_doctor)
     a = p.parse_args(argv)

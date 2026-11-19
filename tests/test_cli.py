@@ -107,3 +107,27 @@ def test_board_ranks(ws, capsys):
     submit(ws, capsys, result()); cli.main(["score", "t1"]); capsys.readouterr()
     cli.main(["board"])
     assert "t1" in capsys.readouterr().out
+
+
+def test_answer_and_lint_verdict(ws, capsys):
+    submit(ws, capsys, result()); cli.main(["score", "t1"]); capsys.readouterr()
+    cli.main(["answer", "t1", "would_use_it", "4"]); capsys.readouterr()
+    vp = ws / "ideas/t1/verdict.md"
+    vp.write_text("## Killer finding\nThe plan costs 49 EUR per user per month [c:market.c1].\n## Base rate\nx\n## Strongest case for\nx\n"
+                  "## Strongest case against\nx\n## Next four weeks\nx\n## Cheapest experiment\nx\n")
+    assert cli.main(["lint-verdict", "t1"]) == 0; capsys.readouterr()
+    vp.write_text(vp.read_text() + "Revenue will reach €90M [c:nope].\n")
+    assert cli.main(["lint-verdict", "t1"]) == 1
+    out = capsys.readouterr().out
+    assert "untraced_number" in out and "dangling_claim" in out
+
+
+def test_report_and_board_html_render_and_escape(ws, capsys):
+    r = result()
+    r["claims"][0]["quote"] = "the Pro plan costs 49 EUR per user per month"
+    submit(ws, capsys, r); cli.main(["score", "t1"]); capsys.readouterr()
+    (ws / "ideas/t1/verdict.md").write_text("## Killer finding\n<script>alert(1)</script> costs 49 EUR [c:market.c1]\n")
+    cli.main(["report", "t1"]); cli.main(["board", "--html"]); capsys.readouterr()
+    rep = (ws / "ideas/t1/report.html").read_text()
+    assert "<script>alert" not in rep and "&lt;script&gt;" in rep and "claim-market.c1" in rep
+    assert "t1" in (ws / "board.html").read_text()

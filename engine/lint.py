@@ -108,3 +108,51 @@ def lint_result(role: str, result: dict, reg: Registry) -> list[dict]:
         v.append({"kind": "missing_rows", "detail": "no row for: " + ", ".join(sorted(missing))
                   + " (give a value, or value null with a note saying what was searched)"})
     return v
+
+
+VERDICT_HEADINGS = ["killer finding", "base rate", "strongest case for", "strongest case against", "next four weeks", "cheapest experiment"]
+
+
+def _num_set(texts: list[str]) -> set:
+    out = set()
+    for t in texts:
+        for n in extract_numbers(t):
+            for v in n.values:
+                out.add(round(v, 6))
+    return out
+
+
+def lint_verdict(md: str, card: dict, claims: list[dict], analyses: list[str]) -> list[dict]:
+    """The prose verdict may state only numbers that appear in the scorecard, a claim, or an analysis,
+    plus numbers it derives on a MATH line. Every [c:ID] must exist."""
+    v = []
+    low = md.lower()
+    for h in VERDICT_HEADINGS:
+        if not re.search(rf"^#+\s.*{re.escape(h)}", low, re.M):
+            v.append({"kind": "missing_section", "detail": h})
+    for pat in BANNED:
+        m = re.search(pat, low)
+        if m:
+            v.append({"kind": "banned_phrase", "detail": m.group(0)})
+    for m in SCRATCH.finditer(md):
+        v.append({"kind": "scratch_reasoning", "detail": m.group(0).strip()[:60]})
+    ids = {c["id"] for c in claims}
+    for cid in re.findall(r"\[c:([^\]]+)\]", md):
+        if cid not in ids:
+            v.append({"kind": "dangling_claim", "detail": cid})
+    known = _num_set([str(r.get("value", "")) for r in card.get("rows", [])]
+                     + [f"{c.get('value', '')} {c.get('quote', '')}" for c in claims] + analyses)
+    for m in MATH_LINE.finditer(md):
+        if not math_ok(m.group(1), float(re.sub(r"[kKmM%,\s]", "", m.group(2)) or "nan") * (1e3 if m.group(2).strip().lower().endswith("k") else 1e6 if m.group(2).strip().lower().endswith("m") else 1)):
+            v.append({"kind": "math_mismatch", "detail": m.group(0).strip()})
+        known |= _num_set([m.group(2)])
+    seen = 0
+    for s in _sentences(md):
+        for n in extract_numbers(s):
+            if not (n.currency or n.percent or n.magnitude):
+                continue
+            if not any(round(x, 6) in known for x in n.values):
+                seen += 1
+                if seen <= 6:
+                    v.append({"kind": "untraced_number", "detail": f"{n.raw!r} in: {s.strip()[:110]}"})
+    return v
