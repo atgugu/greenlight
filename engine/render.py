@@ -24,7 +24,7 @@ def _val(v, unit) -> str:
     return str(v)
 
 
-def scorecard_text(card: dict, reg: Registry, date: str = "") -> str:
+def scorecard_text(card: dict, reg: Registry, date: str = "", abridged: bool = False) -> str:
     W = 104
     out = []
     head = f"GREENLIGHT  {card['idea']}  ·  {SCALE_NAME.get(card['scale'], card['scale'])}  ·  {card['geo']}" + (f"  ·  {date}" if date else "")
@@ -40,6 +40,11 @@ def scorecard_text(card: dict, reg: Registry, date: str = "") -> str:
     out.append("WHY       " + "; ".join(card["reasons"]))
     out.append("─" * W)
     rows = [r for r in card["rows"] if r["kind"] == "gate"]
+    omitted = 0
+    if abridged:   # keep what decides the verdict: GO / NO-GO rows and anything tagged BLOCKER or FATAL
+        keep = [r for r in rows if r["result"] in ("GO", "NOGO") or r["tag"] in ("BLOCKER", "FATAL")]
+        omitted = len(rows) - len(keep)
+        rows = keep
     for gid, title in reg.groups.items():
         grp = [r for r in rows if r["group"] == gid]
         if not grp:
@@ -52,6 +57,8 @@ def scorecard_text(card: dict, reg: Registry, date: str = "") -> str:
             tag = f" [{r['tag']}]" if r["tag"] and r["result"] in ("NOGO", "WATCH") and r["tag"] != "RISK" else ""
             out.append(f"  {r['label'][:40]:<40}{_val(r['value'], r['unit'])[:10]:<12}{(r['bar'] or '')[:22]:<24}"
                        f"{RES[r['result']]:<8}{r['grade']:<14}{r['strength'] or '-'}{tag}")
+    if omitted:
+        out.append(f"  ... {omitted} more gates (WATCH or unknown) omitted from this excerpt; full scorecard in the report")
     out.append("─" * W)
     dims = card["dimensions"]
     out.append("DIMENSIONS  " + " · ".join(f"{d} {LIGHT[dims[d]]}" for d in reg.dimensions))

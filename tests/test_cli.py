@@ -223,3 +223,13 @@ def test_parallel_submits_do_not_lose_updates(ws, capsys, monkeypatch):
     assert set(st["roles"]) == set(roles)
     facs = json.loads((ws / "ideas/t1/factors.json").read_text())
     assert all(f in facs for f in roles.values())
+
+
+def test_abridged_scorecard_keeps_decisive_rows(ws, capsys):
+    from engine import render, factors as F
+    _write_entries(ws)
+    cli.main(["score", "t1"]); capsys.readouterr()
+    card = json.loads((ws / "ideas/t1/scorecard.json").read_text())
+    full = render.scorecard_text(card, F.load(), "d")
+    short = render.scorecard_text(card, F.load(), "d", abridged=True)
+    assert len(short) < len(full) and "VERDICT" in short and "DIMENSIONS" in short

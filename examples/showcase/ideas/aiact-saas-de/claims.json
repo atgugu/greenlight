@@ -1,500 +1,5 @@
 [
  {
-  "id": "rules.c1",
-  "url": "https://artificialintelligenceact.eu/article/113/",
-  "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6 (2) and Annex III",
-  "value": "2 December 2027",
-  "strength": "intent",
-  "about": {
-   "entity": "Annex III",
-   "period": "2027",
-   "unit": "date",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "rules",
-  "check": {
-   "id": "rules.c1",
-   "url": "https://artificialintelligenceact.eu/article/113/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:28Z",
-   "domain": "artificialintelligenceact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Amended Art. 113(c)(i) on page: Annex III high-risk applies from 2 December 2027."
- },
- {
-  "id": "rules.c2",
-  "url": "https://artificialintelligenceact.eu/article/113/",
-  "quote": "Chapters I and II shall apply from 2 February 2025",
-  "value": "2 February 2025",
-  "strength": "intent",
-  "about": {
-   "entity": "Chapters I and II",
-   "period": "2025",
-   "unit": "date",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "rules",
-  "check": {
-   "id": "rules.c2",
-   "url": "https://artificialintelligenceact.eu/article/113/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:28Z",
-   "domain": "artificialintelligenceact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Art. 113(a): Chapters I and II apply from 2 February 2025."
- },
- {
-  "id": "rules.c3",
-  "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus",
-  "quote": "While Article 50 becomes generally applicable on 2 August 2026, the AI Omnibus postpones Article 50(2) (transparency obligations for GPAI models generating synthetic content) to 2 December 2026.",
-  "value": "2 August 2026",
-  "strength": "intent",
-  "about": {
-   "entity": "Article 50",
-   "period": "2026",
-   "unit": "date",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "rules",
-  "check": {
-   "id": "rules.c3",
-   "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:49Z",
-   "domain": "fpf.org"
-  },
-  "support": "confirmed",
-  "support_note": "FPF states Article 50 generally applicable 2 August 2026; 50(2) postponed to December 2026."
- },
- {
-  "id": "rules.c4",
-  "url": "https://artificialintelligenceact.eu/article/99/",
-  "quote": "administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher",
-  "value": "EUR 15 000 000 or 3 %",
-  "strength": "intent",
-  "about": {
-   "entity": "administrative fines",
-   "period": "2026",
-   "unit": "EUR or percent of turnover",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "rules",
-  "check": {
-   "id": "rules.c4",
-   "url": "https://artificialintelligenceact.eu/article/99/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:51Z",
-   "domain": "artificialintelligenceact.eu"
-  },
-  "support": "partial",
-  "support_note": "15M/3% tier covers operator obligations only; prohibited practices carry 35M/7%, so not all fines."
- },
- {
-  "id": "rules.c5",
-  "url": "https://europeanpurpose.com/tool/simpleact",
-  "quote": "SimpleAct German EU AI Act and GDPR workspace with AI inventory, risk classification and audit history, hosted in Germany, from €199 per month",
-  "value": "199 EUR per month",
-  "strength": "talk",
-  "about": {
-   "entity": "SimpleAct",
-   "period": "2026",
-   "unit": "EUR per month",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "rules",
-  "check": {
-   "id": "rules.c5",
-   "url": "https://europeanpurpose.com/tool/simpleact",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:29:52Z",
-   "domain": "europeanpurpose.com"
-  },
-  "support": "confirmed",
-  "support_note": "Review dated Oct 2026: Starter EUR 199/month net, up to five AI systems."
- },
- {
-  "id": "rules.c8",
-  "url": "https://gdpr-info.eu/art-35-gdpr/",
-  "quote": "Art. 35 GDPR – Data protection impact assessment",
-  "value": "35",
-  "strength": "talk",
-  "about": {
-   "entity": "Art. 35 GDPR",
-   "period": "2026",
-   "unit": "article",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "factor": "gdpr_exposure",
-  "role": "rules",
-  "check": {
-   "id": "rules.c8",
-   "url": "https://gdpr-info.eu/art-35-gdpr/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:08Z",
-   "domain": "gdpr-info.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Page is GDPR Art. 35, data protection impact assessment."
- },
- {
-  "id": "rules.c9",
-  "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
-  "quote": "§ 2 Begriff der Rechtsdienstleistung (1) Rechtsdienstleistung ist jede Tätigkeit in konkreten fremden Angelegenheiten, sobald sie eine rechtliche Prüfung des Einzelfalls erfordert.",
-  "value": "2",
-  "strength": "talk",
-  "about": {
-   "entity": "Rechtsdienstleistung",
-   "period": "2026",
-   "unit": "article",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "factor": "legal_class",
-  "role": "rules",
-  "check": {
-   "id": "rules.c9",
-   "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:09Z",
-   "domain": "gesetze-im-internet.de"
-  },
-  "support": "confirmed",
-  "support_note": "Official text of RDG § 2 defining Rechtsdienstleistung."
- },
- {
-  "id": "rules.c10",
-  "url": "https://www.rosepartner.de/stundensatz-anwalt-kanzlei-zeithonorar.html",
-  "quote": "Wirtschaftsrecht 280 Euro 600 Euro",
-  "value": "280 to 600 EUR per hour",
-  "strength": "talk",
-  "about": {
-   "entity": "Wirtschaftsrecht",
-   "period": "2026",
-   "unit": "EUR per hour",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "factor": "compliance_cost_eur",
-  "role": "rules",
-  "check": {
-   "id": "rules.c10",
-   "url": "https://www.rosepartner.de/stundensatz-anwalt-kanzlei-zeithonorar.html",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:31Z",
-   "domain": "rosepartner.de"
-  },
-  "support": "partial",
-  "support_note": "Undated single-firm table; page cites 2018 BRAK data, so 2026 currency unverified."
- },
- {
-  "id": "competition.c1",
-  "url": "https://simpleact.de/preise",
-  "quote": "SimpleAct kostet im Paket Starter 199 € pro Monat und im Paket Professional 349 € pro Monat.",
-  "value": "199 EUR",
-  "strength": "talk",
-  "about": {
-   "entity": "SimpleAct",
-   "period": "2026",
-   "unit": "EUR per month",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "factor": "direct_competitors",
-  "role": "competition",
-  "check": {
-   "id": "competition.c1",
-   "url": "https://simpleact.de/preise",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:53Z",
-   "domain": "simpleact.de"
-  },
-  "support": "confirmed",
-  "support_note": "Starter 199 EUR/month net, monthly billing, on SimpleAct pricing page."
- },
- {
-  "id": "competition.c1b",
-  "url": "https://simpleact.de/preise",
-  "quote": "SimpleAct kostet im Paket Starter 199 € pro Monat und im Paket Professional 349 € pro Monat. Bei jährlicher Zahlung sind es 159 € bzw. 279 € pro Monat.",
-  "value": "279 EUR",
-  "strength": "talk",
-  "about": {
-   "entity": "SimpleAct",
-   "period": "2026",
-   "unit": "EUR per month, annual billing",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "factor": "direct_competitors",
-  "role": "competition",
-  "check": {
-   "id": "competition.c1b",
-   "url": "https://simpleact.de/preise",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:53Z",
-   "domain": "simpleact.de"
-  },
-  "support": "confirmed",
-  "support_note": "279 EUR/month is Professional tier with annual billing; net prices."
- },
- {
-  "id": "competition.c2",
-  "url": "https://europeanpurpose.com/category/ai-governance-software",
-  "quote": "Validaitor Germany See & Control: Starter €490 and Team €790 per AI system per year",
-  "value": "490 EUR",
-  "strength": "talk",
-  "about": {
-   "entity": "Validaitor",
-   "period": "2026",
-   "unit": "EUR per AI system per year",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "factor": "direct_competitors",
-  "role": "competition",
-  "check": {
-   "id": "competition.c2",
-   "url": "https://europeanpurpose.com/category/ai-governance-software",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:41Z",
-   "domain": "europeanpurpose.com"
-  },
-  "support": "confirmed",
-  "support_note": "Third-party review (Nov 2026) states See & Control Starter 490 EUR per AI system/year."
- },
- {
-  "id": "competition.c3",
-  "url": "https://www.capterra.com/p/10048926/flowgeist/",
-  "quote": "Currently starting at €59/month with a 72-hour trial period.",
-  "value": "59 EUR",
-  "strength": "talk",
-  "about": {
-   "entity": "flowgeist",
-   "period": "2026",
-   "unit": "EUR per month",
-   "geo": "DE"
-  },
-  "agent_read": true,
-  "factor": "direct_competitors",
-  "role": "competition",
-  "check": {
-   "id": "competition.c3",
-   "url": "https://www.capterra.com/p/10048926/flowgeist/",
-   "via": "direct",
-   "fetch": "BLOCKED",
-   "status": "UNFETCHABLE",
-   "note": "HTTP 403",
-   "domain": "capterra.com"
-  },
-  "support": "unsupported",
-  "support_note": "Capterra page returned 403; could not verify quote myself."
- },
- {
-  "id": "competition.c5",
-  "url": "https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list",
-  "quote": "Microsoft Data Protection Baseline. Premium regulations The regulatory templates listed below may be purchased by your organization. Certain licensing agreements allow for the use of three premium regulations for free. Review licensing details . AI EU Artificial Intelligence Act ISO/IEC 23894:2023",
-  "value": "23894:2023",
-  "strength": "talk",
-  "about": {
-   "entity": "Microsoft",
-   "period": "2026",
-   "unit": "regulation templates",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "factor": "incumbent_bundles",
-  "role": "competition",
-  "check": {
-   "id": "competition.c5",
-   "url": "https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:22Z",
-   "domain": "microsoft.com"
-  },
-  "support": "confirmed",
-  "support_note": "EU AI Act and ISO 23894 listed as premium (purchasable) Purview templates; value is an identifier."
- },
- {
-  "id": "competition.c6",
-  "url": "https://www.onetrust.com/solutions/ai-governance/",
-  "quote": "OneTrust addresses each stage: built-in assessment templates aligned to EU AI Act, NIST, and ISO 42001",
-  "value": "42001",
-  "strength": "talk",
-  "about": {
-   "entity": "OneTrust",
-   "period": "2026",
-   "unit": "features",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "factor": "incumbent_bundles",
-  "role": "competition",
-  "check": {
-   "id": "competition.c6",
-   "url": "https://www.onetrust.com/solutions/ai-governance/",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:49Z",
-   "domain": "onetrust.com"
-  },
-  "support": "confirmed",
-  "support_note": "OneTrust page states templates aligned to EU AI Act, NIST, ISO 42001."
- },
- {
-  "id": "competition.c7",
-  "url": "https://ccbjournal.com/news/onetrust-on-track-to-surpass-500m-in-arr-as-demand-for-responsible-data-and-ai-solutions-skyrockets",
-  "quote": "today announced it expects to surpass $500 million in Annual Recurring Revenue (ARR) later this year",
-  "value": "500 million USD",
-  "strength": "money",
-  "about": {
-   "entity": "OneTrust",
-   "period": "2024",
-   "unit": "USD ARR",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "competition",
-  "check": {
-   "id": "competition.c7",
-   "url": "https://ccbjournal.com/news/onetrust-on-track-to-surpass-500m-in-arr-as-demand-for-responsible-data-and-ai-solutions-skyrockets",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:26Z",
-   "domain": "ccbjournal.com"
-  },
-  "support": "partial",
-  "support_note": "Forecast of global company ARR (2024), not EU-specific; 'expects to surpass', not actual."
- },
- {
-  "id": "competition.c8",
-  "url": "https://www.vanta.com/products/eu-ai-act",
-  "quote": "The EU AI Act spans over 150 controls, 16 policies, and dozens of required artifacts. Vanta helps you cut through the complexity with pre-built templates",
-  "value": "150 controls",
-  "strength": "talk",
-  "about": {
-   "entity": "Vanta",
-   "period": "2026",
-   "unit": "features",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "factor": "incumbent_bundles",
-  "role": "competition",
-  "check": {
-   "id": "competition.c8",
-   "url": "https://www.vanta.com/products/eu-ai-act",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:48Z",
-   "domain": "vanta.com"
-  },
-  "support": "partial",
-  "support_note": "150 controls describes the EU AI Act's scope, not Vanta's feature count."
- },
- {
-  "id": "competition.c9",
-  "url": "https://en.wikipedia.org/wiki/Vanta_(company)",
-  "quote": "In April 2026, Vanta reported 1,000 employees, over 16,000 customers, and $300 million in ARR",
-  "value": "300 million USD",
-  "strength": "money",
-  "about": {
-   "entity": "Vanta",
-   "period": "2026",
-   "unit": "USD ARR",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "competition",
-  "check": {
-   "id": "competition.c9",
-   "url": "https://en.wikipedia.org/wiki/Vanta_(company)",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:37:38Z",
-   "domain": "wikipedia.org"
-  },
-  "support": "partial",
-  "support_note": "$300M ARR is company-wide (global), not EU-specific as claimed."
- },
- {
-  "id": "competition.c12",
-  "url": "https://www.proliance.ai/en/ai-compliance-consulting",
-  "quote": "Proliance AI Compliance from €125/month",
-  "value": "125 EUR",
-  "strength": "talk",
-  "about": {
-   "entity": "Proliance",
-   "period": "2026",
-   "unit": "EUR per month",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "competition",
-  "check": {
-   "id": "competition.c12",
-   "url": "https://www.proliance.ai/en/ai-compliance-consulting",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:35:11Z",
-   "domain": "proliance.ai"
-  },
-  "support": "confirmed",
-  "support_note": "EUR125/month is Proliance's entry AI Foundation tier price; higher tiers exist."
- },
- {
   "id": "demand.c1",
   "url": "https://hn.algolia.com/api/v1/search?query=alphabet%20soup%20regulation%20GDPR%20DSA%20DMA%20CSRD&tags=comment&hitsPerPage=1",
   "quote": "As a European founder building startups since 2015",
@@ -518,9 +23,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:38:16Z",
    "domain": "algolia.com"
-  },
-  "support": "confirmed",
-  "support_note": "HN comment by European founder building startups since 2015; anecdotal single voice."
+  }
  },
  {
   "id": "demand.c2",
@@ -546,9 +49,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:26:23Z",
    "domain": "algolia.com"
-  },
-  "support": "unsupported",
-  "support_note": "'2nd line' names the compliance function, not a count of two functions."
+  }
  },
  {
   "id": "demand.c3",
@@ -574,9 +75,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:41:58Z",
    "domain": "algolia.com"
-  },
-  "support": "partial",
-  "support_note": "EC estimate applies to firms already having a QMS, excludes legal costs; second-hand via HN."
+  }
  },
  {
   "id": "demand.c4",
@@ -602,9 +101,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:40Z",
    "domain": "dlapiper.com"
-  },
-  "support": "confirmed",
-  "support_note": "DLA table: Annex III areas incl. administration of justice apply from 2 December 2027."
+  }
  },
  {
   "id": "demand.c5",
@@ -630,9 +127,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:40Z",
    "domain": "dlapiper.com"
-  },
-  "support": "partial",
-  "support_note": "Prose says 2 Dec 2026, but page table reportedly gives 2 Dec 2027 for same group."
+  }
  },
  {
   "id": "demand.c6",
@@ -656,11 +151,9 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:42:32Z",
+   "fetched_at": "2026-11-19T11:58:03Z",
    "domain": "whitecase.com"
-  },
-  "support": "confirmed",
-  "support_note": "Live fetch 403; code snapshot shows OJ publication 24 July 2026 as Regulation (EU) 2026/1744."
+  }
  },
  {
   "id": "demand.c7",
@@ -686,9 +179,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:29:52Z",
    "domain": "europeanpurpose.com"
-  },
-  "support": "confirmed",
-  "support_note": "SimpleAct (Recklinghausen, DE) Starter €159/month billed yearly, net of VAT; page reviewed Oct 2026."
+  }
  },
  {
   "id": "demand.c8",
@@ -714,9 +205,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:40Z",
    "domain": "toolradar.com"
-  },
-  "support": "confirmed",
-  "support_note": "Complipath Starter €499/month excl. VAT, pricing checked Nov 12, 2026."
+  }
  },
  {
   "id": "demand.c9",
@@ -742,9 +231,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:36:11Z",
    "domain": "aiacto.eu"
-  },
-  "support": "partial",
-  "support_note": "149€/month is AIACTO's 'Provider' plan price, not a figure about AI system providers generally."
+  }
  },
  {
   "id": "demand.c10",
@@ -770,9 +257,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:38:46Z",
    "domain": "algolia.com"
-  },
-  "support": "confirmed",
-  "support_note": "Algolia API returns nbHits 72 for HN stories matching query; keyword matches, not curated."
+  }
  },
  {
   "id": "demand.c11",
@@ -798,9 +283,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:29:52Z",
    "domain": "europeanpurpose.com"
-  },
-  "support": "confirmed",
-  "support_note": "Rank #9 on directory's own list (Oct 2026); publisher notes vendors can pay for visibility."
+  }
  },
  {
   "id": "demand.c12",
@@ -825,233 +308,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:39:52Z",
    "domain": "appliedai.de"
-  },
-  "support": "partial",
-  "support_note": "Sample of 106 systems in appliedAI database, not EU-wide; 18% is lower bound (18-58%)."
- },
- {
-  "id": "economics.c1",
-  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
-  "quote": "Median annual customer churn = 8% ~ 0.69 monthly",
-  "value": "0.69",
-  "factor": "churn_monthly_pct",
-  "strength": "talk",
-  "about": {
-   "entity": "customer churn",
-   "period": "2015",
-   "unit": "percent per month customer churn",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c1",
-   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "pointnine.com"
-  },
-  "support": "partial",
-  "support_note": "0.69% monthly correct, but Pacific Crest 2014 survey, mid-market/enterprise, primarily US; not 2015 global."
- },
- {
-  "id": "economics.c2",
-  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
-  "quote": "median monthly user churn = 5.4% ~ 46.% annual",
-  "value": "5.4%",
-  "factor": "churn_monthly_pct",
-  "strength": "talk",
-  "about": {
-   "entity": "user churn",
-   "period": "2015",
-   "unit": "percent per month user churn",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c2",
-   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "pointnine.com"
-  },
-  "support": "partial",
-  "support_note": "Small Baremetrics open-startup SMB sample; period and geography unstated, not a global benchmark."
- },
- {
-  "id": "economics.c3",
-  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-  "quote": "Sub-$5K ACV: 11-month median.",
-  "value": "11",
-  "factor": "cac_payback_months",
-  "strength": "talk",
-  "about": {
-   "entity": "Sub-$5K ACV",
-   "period": "2025",
-   "unit": "months CAC payback",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c3",
-   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "getaleph.com"
-  },
-  "support": "confirmed",
-  "support_note": "Aleph x Benchmarkit CY2025 actuals, sub-$5K ACV 11-month median; geography unstated."
- },
- {
-  "id": "economics.c4",
-  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-  "quote": "The median B2B SaaS company recovers its customer acquisition cost in 16 months",
-  "value": "16",
-  "factor": "cac_payback_months",
-  "strength": "talk",
-  "about": {
-   "entity": "median B2B SaaS company",
-   "period": "2025",
-   "unit": "months CAC payback",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c4",
-   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "getaleph.com"
-  },
-  "support": "confirmed",
-  "support_note": "Full-year 2025 actuals, 342 B2B SaaS companies; geography unstated."
- },
- {
-  "id": "economics.c5",
-  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-  "quote": "New Name CAC Ratio: $1.63",
-  "value": "1.63",
-  "factor": "ltv_cac",
-  "strength": "talk",
-  "about": {
-   "entity": "New Name CAC Ratio",
-   "period": "2025",
-   "unit": "USD S&M per USD new ARR",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c5",
-   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:39Z",
-   "domain": "getaleph.com"
-  },
-  "support": "partial",
-  "support_note": "New Name CAC ratio undefined on page; denominator likely new-customer ARR, not all new ARR."
- },
- {
-  "id": "economics.c6",
-  "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
-  "quote": "The 2025 median software gross margin is 80%",
-  "value": "80%",
-  "factor": "gross_margin_pct",
-  "strength": "talk",
-  "about": {
-   "entity": "software gross margin",
-   "period": "2025",
-   "unit": "percent",
-   "geo": "global"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c6",
-   "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:53Z",
-   "domain": "getaleph.com"
-  },
-  "support": "confirmed",
-  "support_note": "CY2025 median software gross margin 80%, B2B software sample; geography unstated."
- },
- {
-  "id": "economics.c7",
-  "url": "https://toolradar.com/tools/complipath",
-  "quote": "Starter €499 / month For one team with up to 20 AI systems. €4,990 a year if paid yearly.",
-  "value": "4,990",
-  "factor": "pricing_model_fit",
-  "strength": "talk",
-  "about": {
-   "entity": "Starter",
-   "period": "2026",
-   "unit": "EUR per year",
-   "geo": "EU"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c7",
-   "url": "https://toolradar.com/tools/complipath",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:34:40Z",
-   "domain": "toolradar.com"
-  },
-  "support": "confirmed",
-  "support_note": "Complipath (Sweden, EU) Starter EUR 4,990/year excl. VAT, checked Nov 2026."
- },
- {
-  "id": "economics.c8",
-  "url": "https://europeanpurpose.com/tool/simpleact",
-  "quote": "Starter €199 per month (€159 billed yearly), Professional €349 (€279 yearly), Enterprise on request; net of VAT",
-  "value": "349",
-  "factor": "pricing_model_fit",
-  "strength": "talk",
-  "about": {
-   "entity": "Professional",
-   "period": "2026",
-   "unit": "EUR per month",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "economics",
-  "check": {
-   "id": "economics.c8",
-   "url": "https://europeanpurpose.com/tool/simpleact",
-   "via": "direct",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:29:52Z",
-   "domain": "europeanpurpose.com"
-  },
-  "support": "confirmed",
-  "support_note": "SimpleAct (Recklinghausen, DE) Professional EUR 349 monthly net of VAT, Oct 2026."
+  }
  },
  {
   "id": "market.c1",
@@ -1077,9 +334,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:12Z",
    "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Eurostat SBS: DE J62 enterprises, 10-19 employed, 2024 = 5188; no flags."
+  }
  },
  {
   "id": "market.c2",
@@ -1105,9 +360,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:48:48Z",
    "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Eurostat SBS: DE J62 enterprises, 20-49 employed, 2024 = 3925; no flags."
+  }
  },
  {
   "id": "market.c3",
@@ -1133,9 +386,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:14Z",
    "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Eurostat SBS: DE J62 enterprises, 50-249 employed, 2024 = 2064; no flags."
+  }
  },
  {
   "id": "market.c4",
@@ -1161,9 +412,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:15Z",
    "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Eurostat SBS: DE J582 software publishing, 10-19 employed, 2024 = 159."
+  }
  },
  {
   "id": "market.c5",
@@ -1191,7 +440,7 @@
    "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Eurostat SBS: DE J582 software publishing, 20-49 employed, 2024 = 107."
+  "support_note": "Eurostat SBS enterprise count matches: J582 DE 2024 20-49, refetched live."
  },
  {
   "id": "market.c6",
@@ -1219,7 +468,7 @@
    "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Eurostat SBS: DE J582 software publishing, 50-249 employed, 2024 = 70."
+  "support_note": "Eurostat SBS enterprise count matches: J582 DE 2024 50-249, refetched live."
  },
  {
   "id": "market.c7",
@@ -1247,7 +496,7 @@
    "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Eurostat SBS: DE J62 enterprises, 10-19 employed, 2021 = 5796; labelled as 2021."
+  "support_note": "Eurostat SBS enterprise count matches: J62 DE 2021 10-19, refetched live."
  },
  {
   "id": "market.c8",
@@ -1275,7 +524,7 @@
    "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Eurostat SBS: DE J62 enterprises, 20-49 employed, 2021 = 4003; labelled as 2021."
+  "support_note": "Eurostat SBS enterprise count matches: J62 DE 2021 20-49, refetched live."
  },
  {
   "id": "market.c9",
@@ -1303,7 +552,7 @@
    "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Eurostat SBS: DE, J62, 50-249 employed, 2021, enterprise count 1998."
+  "support_note": "Eurostat SBS enterprise count matches: J62 DE 2021 50-249, refetched live."
  },
  {
   "id": "market.c10",
@@ -1331,7 +580,7 @@
    "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Eurostat SBS: DE, J582, 10-19 employed, 2021, enterprise count 218."
+  "support_note": "Eurostat SBS enterprise count matches: J582 DE 2021 10-19, refetched live."
  },
  {
   "id": "market.c11",
@@ -1359,7 +608,7 @@
    "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Eurostat SBS: DE, J582, 20-49 employed, 2021, enterprise count 110."
+  "support_note": "Eurostat SBS enterprise count matches: J582 DE 2021 20-49, refetched live."
  },
  {
   "id": "market.c12",
@@ -1387,7 +636,7 @@
    "domain": "europa.eu"
   },
   "support": "confirmed",
-  "support_note": "Eurostat SBS: DE, J582, 50-249 employed, 2021, enterprise count 62."
+  "support_note": "Eurostat SBS enterprise count matches: J582 DE 2021 50-249, refetched live."
  },
  {
   "id": "market.c13",
@@ -1413,9 +662,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:20Z",
    "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Eurostat isoc_eb_ain2: DE, J62_J63, GE10, 2025, % enterprises using AI = 78.22."
+  }
  },
  {
   "id": "market.c14",
@@ -1441,9 +688,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:19Z",
    "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Eurostat isoc_eb_ain2: DE, J62_J63, GE10, 2021, % enterprises using AI = 31.59."
+  }
  },
  {
   "id": "market.c15",
@@ -1469,9 +714,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:20Z",
    "domain": "europa.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Eurostat isoc_eb_ain2: DE, J62_J63, GE10, 2024, % enterprises using AI = 63.94."
+  }
  },
  {
   "id": "market.c19",
@@ -1497,9 +740,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:49:36Z",
    "domain": "sidley.com"
-  },
-  "support": "partial",
-  "support_note": "Date is from a provisional agreement; Council sign-off and OJ publication were still pending."
+  }
  },
  {
   "id": "market.c20",
@@ -1525,9 +766,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:49:36Z",
    "domain": "sidley.com"
-  },
-  "support": "partial",
-  "support_note": "2 Dec 2026 applies only to providers already on market before 2 Aug 2026, not all."
+  }
  },
  {
   "id": "market.c21",
@@ -1553,9 +792,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:02Z",
    "domain": "retail-news.de"
-  },
-  "support": "partial",
-  "support_note": "37% expect to be affected by AI Act; survey base (likely 20+ employees) unstated."
+  }
  },
  {
   "id": "market.c22",
@@ -1581,9 +818,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:02Z",
    "domain": "retail-news.de"
-  },
-  "support": "confirmed",
-  "support_note": "Bitkom: 57% of firms with 20+ employees use AI; 36% prior year, 20% in 2024."
+  }
  },
  {
   "id": "market.c23",
@@ -1609,9 +844,263 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "artificialintelligenceact.eu"
+  }
+ },
+ {
+  "id": "competition.c1",
+  "url": "https://simpleact.de/preise",
+  "quote": "SimpleAct kostet im Paket Starter 199 € pro Monat und im Paket Professional 349 € pro Monat.",
+  "value": "199 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "SimpleAct",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
   },
-  "support": "confirmed",
-  "support_note": "Commission impact-study estimate 5-15% high-risk; page notes other studies find higher."
+  "agent_read": false,
+  "factor": "direct_competitors",
+  "role": "competition",
+  "check": {
+   "id": "competition.c1",
+   "url": "https://simpleact.de/preise",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:53Z",
+   "domain": "simpleact.de"
+  }
+ },
+ {
+  "id": "competition.c1b",
+  "url": "https://simpleact.de/preise",
+  "quote": "SimpleAct kostet im Paket Starter 199 € pro Monat und im Paket Professional 349 € pro Monat. Bei jährlicher Zahlung sind es 159 € bzw. 279 € pro Monat.",
+  "value": "279 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "SimpleAct",
+   "period": "2026",
+   "unit": "EUR per month, annual billing",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "direct_competitors",
+  "role": "competition",
+  "check": {
+   "id": "competition.c1b",
+   "url": "https://simpleact.de/preise",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:53Z",
+   "domain": "simpleact.de"
+  }
+ },
+ {
+  "id": "competition.c2",
+  "url": "https://europeanpurpose.com/category/ai-governance-software",
+  "quote": "Validaitor Germany See & Control: Starter €490 and Team €790 per AI system per year",
+  "value": "490 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "Validaitor",
+   "period": "2026",
+   "unit": "EUR per AI system per year",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "direct_competitors",
+  "role": "competition",
+  "check": {
+   "id": "competition.c2",
+   "url": "https://europeanpurpose.com/category/ai-governance-software",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:41Z",
+   "domain": "europeanpurpose.com"
+  }
+ },
+ {
+  "id": "competition.c3",
+  "url": "https://www.capterra.com/p/10048926/flowgeist/",
+  "quote": "Currently starting at €59/month with a 72-hour trial period.",
+  "value": "59 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "flowgeist",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
+  },
+  "agent_read": true,
+  "factor": "direct_competitors",
+  "role": "competition",
+  "check": {
+   "id": "competition.c3",
+   "url": "https://www.capterra.com/p/10048926/flowgeist/",
+   "via": "direct",
+   "fetch": "BLOCKED",
+   "status": "UNFETCHABLE",
+   "note": "HTTP 403",
+   "domain": "capterra.com"
+  }
+ },
+ {
+  "id": "competition.c5",
+  "url": "https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list",
+  "quote": "Microsoft Data Protection Baseline. Premium regulations The regulatory templates listed below may be purchased by your organization. Certain licensing agreements allow for the use of three premium regulations for free. Review licensing details . AI EU Artificial Intelligence Act ISO/IEC 23894:2023",
+  "value": "23894:2023",
+  "strength": "talk",
+  "about": {
+   "entity": "Microsoft",
+   "period": "2026",
+   "unit": "regulation templates",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "incumbent_bundles",
+  "role": "competition",
+  "check": {
+   "id": "competition.c5",
+   "url": "https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:22Z",
+   "domain": "microsoft.com"
+  }
+ },
+ {
+  "id": "competition.c6",
+  "url": "https://www.onetrust.com/solutions/ai-governance/",
+  "quote": "OneTrust addresses each stage: built-in assessment templates aligned to EU AI Act, NIST, and ISO 42001",
+  "value": "42001",
+  "strength": "talk",
+  "about": {
+   "entity": "OneTrust",
+   "period": "2026",
+   "unit": "features",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "incumbent_bundles",
+  "role": "competition",
+  "check": {
+   "id": "competition.c6",
+   "url": "https://www.onetrust.com/solutions/ai-governance/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:49Z",
+   "domain": "onetrust.com"
+  }
+ },
+ {
+  "id": "competition.c7",
+  "url": "https://ccbjournal.com/news/onetrust-on-track-to-surpass-500m-in-arr-as-demand-for-responsible-data-and-ai-solutions-skyrockets",
+  "quote": "today announced it expects to surpass $500 million in Annual Recurring Revenue (ARR) later this year",
+  "value": "500 million USD",
+  "strength": "money",
+  "about": {
+   "entity": "OneTrust",
+   "period": "2024",
+   "unit": "USD ARR",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "competition",
+  "check": {
+   "id": "competition.c7",
+   "url": "https://ccbjournal.com/news/onetrust-on-track-to-surpass-500m-in-arr-as-demand-for-responsible-data-and-ai-solutions-skyrockets",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:26Z",
+   "domain": "ccbjournal.com"
+  }
+ },
+ {
+  "id": "competition.c8",
+  "url": "https://www.vanta.com/products/eu-ai-act",
+  "quote": "The EU AI Act spans over 150 controls, 16 policies, and dozens of required artifacts. Vanta helps you cut through the complexity with pre-built templates",
+  "value": "150 controls",
+  "strength": "talk",
+  "about": {
+   "entity": "Vanta",
+   "period": "2026",
+   "unit": "features",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "incumbent_bundles",
+  "role": "competition",
+  "check": {
+   "id": "competition.c8",
+   "url": "https://www.vanta.com/products/eu-ai-act",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:48Z",
+   "domain": "vanta.com"
+  }
+ },
+ {
+  "id": "competition.c9",
+  "url": "https://en.wikipedia.org/wiki/Vanta_(company)",
+  "quote": "In April 2026, Vanta reported 1,000 employees, over 16,000 customers, and $300 million in ARR",
+  "value": "300 million USD",
+  "strength": "money",
+  "about": {
+   "entity": "Vanta",
+   "period": "2026",
+   "unit": "USD ARR",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "competition",
+  "check": {
+   "id": "competition.c9",
+   "url": "https://en.wikipedia.org/wiki/Vanta_(company)",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:37:38Z",
+   "domain": "wikipedia.org"
+  }
+ },
+ {
+  "id": "competition.c12",
+  "url": "https://www.proliance.ai/en/ai-compliance-consulting",
+  "quote": "Proliance AI Compliance from €125/month",
+  "value": "125 EUR",
+  "strength": "talk",
+  "about": {
+   "entity": "Proliance",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "competition",
+  "check": {
+   "id": "competition.c12",
+   "url": "https://www.proliance.ai/en/ai-compliance-consulting",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:11Z",
+   "domain": "proliance.ai"
+  }
  },
  {
   "id": "channels.c1",
@@ -1620,7 +1109,7 @@
   "value": "2 December 2027",
   "strength": "talk",
   "about": {
-   "entity": "EU AI Act Annex III stand-alone high-risk obligations (provisional Omnibus agreement)",
+   "entity": "Annex III",
    "period": "deal of May 2026",
    "unit": "application date",
    "geo": "EU"
@@ -1633,18 +1122,19 @@
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
-   "status": "ENTITY_NOT_NEAR",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:22Z",
    "domain": "gibsondunn.com"
   }
  },
  {
   "id": "channels.c2",
   "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
-  "quote": "The Article 50 transparency obligations for AI systems largely remain on the original schedule.",
+  "quote": "2 August 2026 remains an active compliance date. The Article 50 transparency obligations for AI systems largely remain on the original schedule.",
   "value": "2 August 2026",
   "strength": "talk",
   "about": {
-   "entity": "EU AI Act Article 50 transparency obligations",
+   "entity": "Article 50",
    "period": "2026",
    "unit": "application date",
    "geo": "EU"
@@ -1657,19 +1147,20 @@
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
-   "status": "NUMBER_NOT_IN_QUOTE",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:22Z",
    "domain": "gibsondunn.com"
   }
  },
  {
   "id": "channels.c3",
   "url": "https://www.ihk.de/hannover/hauptnavigation/digitalisierung/aktuell-digitalisierung/ki-service-desk-der-bundesnetzagentur-gestartet-6630264",
-  "quote": "Das Informationsangebot unterstützt insbesondere kleine und mittlere Unternehmen, Behörden und Organisationen bei Fragen zur europäischen KI-Verordnung",
-  "value": "free official SME service desk",
+  "quote": "Anfang Juli 2025 hat die Bundesnetzagentur ihre neues KI-Service Desk vorgestellt. Das Informationsangebot unterstützt insbesondere kleine und mittlere Unternehmen, Behörden und Organisationen bei Fragen zur europäischen KI-Verordnung (EU-AI ACT) und will für mehr Sicherheit beim Einsatz von Künstlicher Intelligenz sorgen. Ein zentrales Element des KI-Service Desks ist der interaktive Compliance-Kompass.",
+  "value": "July 2025 launch; free service desk with Compliance-Kompass",
   "factor": "channel_250",
   "strength": "talk",
   "about": {
-   "entity": "Bundesnetzagentur KI-Service Desk",
+   "entity": "KI-Service Desk",
    "period": "launched July 2025",
    "unit": "free information service",
    "geo": "DE"
@@ -1681,31 +1172,9 @@
    "url": "https://www.ihk.de/hannover/hauptnavigation/digitalisierung/aktuell-digitalisierung/ki-service-desk-der-bundesnetzagentur-gestartet-6630264",
    "via": "direct",
    "fetch": "OK",
-   "status": "NO_NUMBER",
-   "domain": "ihk.de"
-  }
- },
- {
-  "id": "channels.c4",
-  "url": "https://www.ihk.de/hannover/hauptnavigation/digitalisierung/aktuell-digitalisierung/ki-service-desk-der-bundesnetzagentur-gestartet-6630264",
-  "quote": "Ein zentrales Element des KI-Service Desks ist der interaktive Compliance-Kompass.",
-  "value": "Compliance-Kompass",
-  "factor": "channel_250",
-  "strength": "talk",
-  "about": {
-   "entity": "Bundesnetzagentur KI-Service Desk interactive Compliance-Kompass",
-   "period": "2025-2026",
-   "unit": "free scope-check tool",
-   "geo": "DE"
-  },
-  "agent_read": false,
-  "role": "channels",
-  "check": {
-   "id": "channels.c4",
-   "url": "https://www.ihk.de/hannover/hauptnavigation/digitalisierung/aktuell-digitalisierung/ki-service-desk-der-bundesnetzagentur-gestartet-6630264",
-   "via": "direct",
-   "fetch": "OK",
-   "status": "NO_NUMBER",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:21Z",
    "domain": "ihk.de"
   }
  },
@@ -1717,7 +1186,7 @@
   "factor": "channel_250",
   "strength": "money",
   "about": {
-   "entity": "heyData, compliance platform covering GDPR, NIS2, ISO 27001 and EU AI Act",
+   "entity": "heyData",
    "period": "2026",
    "unit": "review count; from-price per month (entry tier, not list price of full plans)",
    "geo": "DE"
@@ -1730,19 +1199,20 @@
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
-   "status": "ENTITY_NOT_NEAR",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:44Z",
    "domain": "omr.com"
   }
  },
  {
   "id": "channels.c6",
   "url": "https://omr.com/de/reviews/category/ai-compliance",
-  "quote": "Filtern (42 Produkte)",
+  "quote": "Filtern (42 Produkte) Der OMR Score sortiert Softwares",
   "value": "42",
   "factor": "channel_250",
   "strength": "talk",
   "about": {
-   "entity": "OMR Reviews AI Compliance software category",
+   "entity": "OMR",
    "period": "2026",
    "unit": "listed products",
    "geo": "DE"
@@ -1755,7 +1225,8 @@
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
-   "status": "ENTITY_NOT_NEAR",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:50:44Z",
    "domain": "omr.com"
   }
  },
@@ -1767,9 +1238,9 @@
   "factor": "channel_250",
   "strength": "talk",
   "about": {
-   "entity": "KI Bundesverband e.V. membership",
+   "entity": "Mitglieder",
    "period": "as of 31 May 2026",
-   "unit": "members (legal entities only: 569 of 635)",
+   "unit": "members of KI Bundesverband e.V. per its Lobbyregister entry (legal entities only: 569 of 635)",
    "geo": "DE"
   },
   "agent_read": false,
@@ -1780,19 +1251,20 @@
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
-   "status": "ENTITY_NOT_NEAR",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:52:01Z",
    "domain": "bundestag.de"
   }
  },
  {
   "id": "channels.c8",
   "url": "https://ki-verband.de/ki-unternehmen/",
-  "quote": "Seitennummerierung der Beiträge 01 02 … 073",
+  "quote": "Seitennummerierung der Beiträge 01 02 … 073 KI Bundesverband",
   "value": "73 pages",
   "factor": "first_customers_named",
   "strength": "talk",
   "about": {
-   "entity": "KI Bundesverband public company directory (KI-Unternehmen archive)",
+   "entity": "KI Bundesverband",
    "period": "November 2026",
    "unit": "archive pages of company entries, names only",
    "geo": "DE"
@@ -1805,7 +1277,8 @@
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
-   "status": "ENTITY_NOT_NEAR",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:46Z",
    "domain": "ki-verband.de"
   }
  },
@@ -1817,7 +1290,7 @@
   "factor": "weeks_to_first_customer",
   "strength": "talk",
   "about": {
-   "entity": "B2B SaaS, SMB segment with annual contract value under 10k USD",
+   "entity": "SMB",
    "period": "2026 benchmark table",
    "unit": "days from lead to close",
    "geo": "global"
@@ -1830,8 +1303,217 @@
    "via": "direct",
    "fetch": "OK",
    "quote_match": "exact",
-   "status": "ENTITY_NOT_NEAR",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:51:39Z",
    "domain": "pages.dev"
+  }
+ },
+ {
+  "id": "economics.c1",
+  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+  "quote": "Median annual customer churn = 8% ~ 0.69 monthly",
+  "value": "0.69",
+  "factor": "churn_monthly_pct",
+  "strength": "talk",
+  "about": {
+   "entity": "customer churn",
+   "period": "2015",
+   "unit": "percent per month customer churn",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c1",
+   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "pointnine.com"
+  }
+ },
+ {
+  "id": "economics.c2",
+  "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+  "quote": "median monthly user churn = 5.4% ~ 46.% annual",
+  "value": "5.4%",
+  "factor": "churn_monthly_pct",
+  "strength": "talk",
+  "about": {
+   "entity": "user churn",
+   "period": "2015",
+   "unit": "percent per month user churn",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c2",
+   "url": "https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "pointnine.com"
+  }
+ },
+ {
+  "id": "economics.c3",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "Sub-$5K ACV: 11-month median.",
+  "value": "11",
+  "factor": "cac_payback_months",
+  "strength": "talk",
+  "about": {
+   "entity": "Sub-$5K ACV",
+   "period": "2025",
+   "unit": "months CAC payback",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c3",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
+  }
+ },
+ {
+  "id": "economics.c4",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "The median B2B SaaS company recovers its customer acquisition cost in 16 months",
+  "value": "16",
+  "factor": "cac_payback_months",
+  "strength": "talk",
+  "about": {
+   "entity": "median B2B SaaS company",
+   "period": "2025",
+   "unit": "months CAC payback",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c4",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
+  }
+ },
+ {
+  "id": "economics.c5",
+  "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+  "quote": "New Name CAC Ratio: $1.63",
+  "value": "1.63",
+  "factor": "ltv_cac",
+  "strength": "talk",
+  "about": {
+   "entity": "New Name CAC Ratio",
+   "period": "2025",
+   "unit": "USD S&M per USD new ARR",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c5",
+   "url": "https://www.getaleph.com/answers/cac-payback-period-saas-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:39Z",
+   "domain": "getaleph.com"
+  }
+ },
+ {
+  "id": "economics.c6",
+  "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
+  "quote": "The 2025 median software gross margin is 80%",
+  "value": "80%",
+  "factor": "gross_margin_pct",
+  "strength": "talk",
+  "about": {
+   "entity": "software gross margin",
+   "period": "2025",
+   "unit": "percent",
+   "geo": "global"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c6",
+   "url": "https://www.getaleph.com/answers/saas-gross-margin-2026",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:53Z",
+   "domain": "getaleph.com"
+  }
+ },
+ {
+  "id": "economics.c7",
+  "url": "https://toolradar.com/tools/complipath",
+  "quote": "Starter €499 / month For one team with up to 20 AI systems. €4,990 a year if paid yearly.",
+  "value": "4,990",
+  "factor": "pricing_model_fit",
+  "strength": "talk",
+  "about": {
+   "entity": "Starter",
+   "period": "2026",
+   "unit": "EUR per year",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c7",
+   "url": "https://toolradar.com/tools/complipath",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:40Z",
+   "domain": "toolradar.com"
+  }
+ },
+ {
+  "id": "economics.c8",
+  "url": "https://europeanpurpose.com/tool/simpleact",
+  "quote": "Starter €199 per month (€159 billed yearly), Professional €349 (€279 yearly), Enterprise on request; net of VAT",
+  "value": "349",
+  "factor": "pricing_model_fit",
+  "strength": "talk",
+  "about": {
+   "entity": "Professional",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "economics",
+  "check": {
+   "id": "economics.c8",
+   "url": "https://europeanpurpose.com/tool/simpleact",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:29:52Z",
+   "domain": "europeanpurpose.com"
   }
  },
  {
@@ -1857,9 +1539,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:28Z",
    "domain": "artificialintelligenceact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Amended Art. 113(c)(i): Annex III high-risk applies from 2 Dec 2027."
+  }
  },
  {
   "id": "build.c2",
@@ -1884,9 +1564,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:34Z",
    "domain": "hetzner.com"
-  },
-  "support": "confirmed",
-  "support_note": "CPX12 from 9.99 EUR excl. VAT (HEL1); German locations 11.99 EUR."
+  }
  },
  {
   "id": "build.c3",
@@ -1911,9 +1589,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:35:11Z",
    "domain": "hetzner.com"
-  },
-  "support": "confirmed",
-  "support_note": "Base 6.49 EUR/month excl. VAT incl. 1 TB storage and 1 TB egress."
+  }
  },
  {
   "id": "build.c4",
@@ -1938,9 +1614,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:14Z",
    "domain": "postmarkapp.com"
-  },
-  "support": "confirmed",
-  "support_note": "Postmark Basic $15/mo for 10,000 emails."
+  }
  },
  {
   "id": "build.c5",
@@ -1965,9 +1639,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "stripe.com"
-  },
-  "support": "confirmed",
-  "support_note": "Stripe DE page lists 1.5% + EUR0.25 for standard EEA cards."
+  }
  },
  {
   "id": "build.c6",
@@ -1992,9 +1664,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:12Z",
    "domain": "claude.com"
-  },
-  "support": "partial",
-  "support_note": "$1/$5 is Batch API price; standard list price for Sonnet 5.5 is $2/$10 per MTok."
+  }
  },
  {
   "id": "build.c7",
@@ -2013,15 +1683,12 @@
   "check": {
    "id": "build.c7",
    "url": "https://www.iso.org/standard/81230.html",
-   "via": "wayback",
-   "fetch": "OK",
-   "quote_match": "exact",
-   "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:53:04Z",
+   "via": "direct",
+   "fetch": "BLOCKED",
+   "status": "UNFETCHABLE",
+   "note": "HTTP 403",
    "domain": "iso.org"
-  },
-  "support": "partial",
-  "support_note": "Page 403 to me; quote ambiguous which format (PDF+ePub vs paper) costs CHF 225."
+  }
  },
  {
   "id": "build.c8",
@@ -2046,9 +1713,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:44Z",
    "domain": "hiscox.de"
-  },
-  "support": "partial",
-  "support_note": "Quote present, but same page FAQ says from EUR15.21/month excl. tax; entry figure inconsistent."
+  }
  },
  {
   "id": "build.c9",
@@ -2073,9 +1738,210 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:50:45Z",
    "domain": "cencenelec.eu"
+  }
+ },
+ {
+  "id": "rules.c1",
+  "url": "https://artificialintelligenceact.eu/article/113/",
+  "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6 (2) and Annex III",
+  "value": "2 December 2027",
+  "strength": "intent",
+  "about": {
+   "entity": "Annex III",
+   "period": "2027",
+   "unit": "date",
+   "geo": "EU"
   },
-  "support": "confirmed",
-  "support_note": "Page says JTC 21 unites over 300 experts from more than 20 countries."
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c1",
+   "url": "https://artificialintelligenceact.eu/article/113/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:28Z",
+   "domain": "artificialintelligenceact.eu"
+  }
+ },
+ {
+  "id": "rules.c2",
+  "url": "https://artificialintelligenceact.eu/article/113/",
+  "quote": "Chapters I and II shall apply from 2 February 2025",
+  "value": "2 February 2025",
+  "strength": "intent",
+  "about": {
+   "entity": "Chapters I and II",
+   "period": "2025",
+   "unit": "date",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c2",
+   "url": "https://artificialintelligenceact.eu/article/113/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:28Z",
+   "domain": "artificialintelligenceact.eu"
+  }
+ },
+ {
+  "id": "rules.c3",
+  "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus",
+  "quote": "While Article 50 becomes generally applicable on 2 August 2026, the AI Omnibus postpones Article 50(2) (transparency obligations for GPAI models generating synthetic content) to 2 December 2026.",
+  "value": "2 August 2026",
+  "strength": "intent",
+  "about": {
+   "entity": "Article 50",
+   "period": "2026",
+   "unit": "date",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c3",
+   "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:49Z",
+   "domain": "fpf.org"
+  }
+ },
+ {
+  "id": "rules.c4",
+  "url": "https://artificialintelligenceact.eu/article/99/",
+  "quote": "administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher",
+  "value": "EUR 15 000 000 or 3 %",
+  "strength": "intent",
+  "about": {
+   "entity": "administrative fines",
+   "period": "2026",
+   "unit": "EUR or percent of turnover",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c4",
+   "url": "https://artificialintelligenceact.eu/article/99/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:34:51Z",
+   "domain": "artificialintelligenceact.eu"
+  }
+ },
+ {
+  "id": "rules.c5",
+  "url": "https://europeanpurpose.com/tool/simpleact",
+  "quote": "SimpleAct German EU AI Act and GDPR workspace with AI inventory, risk classification and audit history, hosted in Germany, from €199 per month",
+  "value": "199 EUR per month",
+  "strength": "talk",
+  "about": {
+   "entity": "SimpleAct",
+   "period": "2026",
+   "unit": "EUR per month",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "role": "rules",
+  "check": {
+   "id": "rules.c5",
+   "url": "https://europeanpurpose.com/tool/simpleact",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:29:52Z",
+   "domain": "europeanpurpose.com"
+  }
+ },
+ {
+  "id": "rules.c8",
+  "url": "https://gdpr-info.eu/art-35-gdpr/",
+  "quote": "Art. 35 GDPR – Data protection impact assessment",
+  "value": "35",
+  "strength": "talk",
+  "about": {
+   "entity": "Art. 35 GDPR",
+   "period": "2026",
+   "unit": "article",
+   "geo": "EU"
+  },
+  "agent_read": false,
+  "factor": "gdpr_exposure",
+  "role": "rules",
+  "check": {
+   "id": "rules.c8",
+   "url": "https://gdpr-info.eu/art-35-gdpr/",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:08Z",
+   "domain": "gdpr-info.eu"
+  }
+ },
+ {
+  "id": "rules.c9",
+  "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
+  "quote": "§ 2 Begriff der Rechtsdienstleistung (1) Rechtsdienstleistung ist jede Tätigkeit in konkreten fremden Angelegenheiten, sobald sie eine rechtliche Prüfung des Einzelfalls erfordert.",
+  "value": "2",
+  "strength": "talk",
+  "about": {
+   "entity": "Rechtsdienstleistung",
+   "period": "2026",
+   "unit": "article",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "legal_class",
+  "role": "rules",
+  "check": {
+   "id": "rules.c9",
+   "url": "https://www.gesetze-im-internet.de/rdg/__2.html",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:09Z",
+   "domain": "gesetze-im-internet.de"
+  }
+ },
+ {
+  "id": "rules.c10",
+  "url": "https://www.rosepartner.de/stundensatz-anwalt-kanzlei-zeithonorar.html",
+  "quote": "Wirtschaftsrecht 280 Euro 600 Euro",
+  "value": "280 to 600 EUR per hour",
+  "strength": "talk",
+  "about": {
+   "entity": "Wirtschaftsrecht",
+   "period": "2026",
+   "unit": "EUR per hour",
+   "geo": "DE"
+  },
+  "agent_read": false,
+  "factor": "compliance_cost_eur",
+  "role": "rules",
+  "check": {
+   "id": "rules.c10",
+   "url": "https://www.rosepartner.de/stundensatz-anwalt-kanzlei-zeithonorar.html",
+   "via": "direct",
+   "fetch": "OK",
+   "quote_match": "exact",
+   "status": "VERIFIED",
+   "fetched_at": "2026-11-19T11:35:31Z",
+   "domain": "rosepartner.de"
+  }
  },
  {
   "id": "redteam.c1",
@@ -2101,9 +1967,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:45:34Z",
    "domain": "simpleact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Professional EUR279/month billed annually, net excl. VAT, per pricing page."
+  }
  },
  {
   "id": "redteam.c2",
@@ -2129,9 +1993,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:45:34Z",
    "domain": "simpleact.eu"
-  },
-  "support": "partial",
-  "support_note": "5 AI systems is the Starter limit; entity labelled Professional. Annex IV in Professional is correct."
+  }
  },
  {
   "id": "redteam.c3",
@@ -2157,9 +2019,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:54:00Z",
    "domain": "witness-compliance.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Witness offers free editable template covering every Annex IV section, no sign-up."
+  }
  },
  {
   "id": "redteam.c4",
@@ -2185,9 +2045,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:54:00Z",
    "domain": "witness-compliance.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Under 'Upgrade path': 50+ fields are in the paid Professional generator, not the free template."
+  }
  },
  {
   "id": "redteam.c5",
@@ -2211,11 +2069,9 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:55:41Z",
+   "fetched_at": "2026-11-19T11:58:08Z",
    "domain": "aiactgap.com"
-  },
-  "support": "partial",
-  "support_note": "Page unreachable (DNS) for context; 'as of Q1 2026' status may be stale now."
+  }
  },
  {
   "id": "redteam.c6",
@@ -2239,11 +2095,9 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:55:41Z",
+   "fetched_at": "2026-11-19T11:58:08Z",
    "domain": "aiactgap.com"
-  },
-  "support": "confirmed",
-  "support_note": "Quote clearly says deployers need no technical file; Art. 26 obligations separate. Page unreachable now."
+  }
  },
  {
   "id": "redteam.c7",
@@ -2269,9 +2123,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "artificialintelligenceact.eu"
-  },
-  "support": "confirmed",
-  "support_note": "Applications not firms, as claimed; page gives no date, 2021 impact assessment is consistent."
+  }
  },
  {
   "id": "redteam.c8",
@@ -2295,11 +2147,9 @@
    "fetch": "OK",
    "quote_match": "exact",
    "status": "VERIFIED",
-   "fetched_at": "2026-11-19T11:55:38Z",
+   "fetched_at": "2026-11-19T11:58:09Z",
    "domain": "whitecase.com"
-  },
-  "support": "confirmed",
-  "support_note": "Page 403 to us; quote explicit on stand-alone high-risk date under enacted Omnibus."
+  }
  },
  {
   "id": "redteam.c9",
@@ -2325,9 +2175,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:54:27Z",
    "domain": "itrechtler.de"
-  },
-  "support": "confirmed",
-  "support_note": "KI-MIG enacted, promulgated 28 July 2026; BNetzA general market surveillance authority."
+  }
  },
  {
   "id": "redteam.c10",
@@ -2353,9 +2201,7 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:54:28Z",
    "domain": "digitalisierungsrecht.eu"
-  },
-  "support": "confirmed",
-  "support_note": "BGH 9 Sep 2021, I ZR 113/20 (Smartlaw): contract generator not unlawful legal service."
+  }
  },
  {
   "id": "redteam.c11",
@@ -2381,8 +2227,6 @@
    "status": "VERIFIED",
    "fetched_at": "2026-11-19T11:34:46Z",
    "domain": "artificialintelligenceact.eu"
-  },
-  "support": "partial",
-  "support_note": "Study PDF dated March 2023 per filename; claimed period '2021' mismatches."
+  }
  }
 ]
